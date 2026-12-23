@@ -570,7 +570,7 @@ details.ptr summary::-webkit-details-marker{display:none}
         <div class="liq-bar"><i id="liqLongBar" style="background:var(--green);width:0%"></i></div>
         <div id="liqLongRows"></div></div>
     </div>
-    <p class="note">Ye <b>live estimate</b> hai — har baar page khulne par taaza open interest + taker buy/sell data se banta hai (source: OKX public data), har 60 second auto-refresh. Asli liquidation price koi exchange public nahi karta, isliye ye andaza hai, guarantee nahi. Cluster matlab wahan phanse hue traders ka size bada hai — price wahan jaye to forced buy/sell ki bheed lag sakti hai.</p>
+    <p class="note">Ye <b>live estimate</b> hai — har baar page khulne par taaza open interest + taker buy/sell data se banta hai (source: live exchange public data — Gate.io / Binance / OKX, jo uss time chale), har 60 second auto-refresh. Asli liquidation price koi exchange public nahi karta, isliye ye andaza hai, guarantee nahi. Cluster matlab wahan phanse hue traders ka size bada hai — price wahan jaye to forced buy/sell ki bheed lag sakti hai.</p>
   </section>
 
   <!-- SESSIONS: India time me duniya kab khulti hai -->
@@ -1082,28 +1082,66 @@ details.ptr summary::-webkit-details-marker{display:none}
 </script>
 
 <script>
-/* Liquidation estimate: OKX public OI + taker volume + candles, live per visitor */
+/* Liquidation estimate: live OI + taker buy/sell + candles, multi-source fallback per visitor.
+   Primary Gate.io (CORS * verified), then Binance Futures, then OKX. Freshness-checked: stale data rejected. */
 (function(){
   var coin='BTC',win=24,cache={},busy=false;
   var LEVS=[[10,.30],[25,.30],[50,.22],[75,.10],[100,.08]];
   function $(id){return document.getElementById(id);}
   function money(n){return n>=1e9?'$'+(n/1e9).toFixed(2)+'B':'$'+(n/1e6).toFixed(1)+'M';}
   function price(n){return '$'+Number(n).toLocaleString('en-US',{maximumFractionDigits:n<10000?2:0,minimumFractionDigits:n<10000?2:0});}
-  function get(u){return fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(j){if(j.code!=='0')throw new Error(j.msg);return j.data;});}
-  function fetchCoin(c){
-    var inst=c+'-USDT-SWAP';
+  function get(u){return fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}
+  function finish(rows,source){ /* rows: [tsMs, oiUsd, close, takerBuy, takerSell] newest first */
+    rows=rows.filter(function(r){return r[1]>0&&r[2]>0&&(r[3]+r[4])>0;}).sort(function(a,b){return b[0]-a[0];});
+    if(rows.length<12)throw new Error(source+' kam data');
+    if(Date.now()-rows[0][0]>3*3600*1000)throw new Error(source+' purana data');
+    var oi={},ca={},tv={},ts=[];
+    rows.forEach(function(r){ts.push(r[0]);oi[r[0]]=r[1];ca[r[0]]=r[2];tv[r[0]]=[r[3],r[4]];});
+    return {ts:ts,oi:oi,ca:ca,tv:tv,price:rows[0][2],totalOI:rows[0][1],source:source};
+  }
+  function fetchGate(c){
+    return get('https://api.gateio.ws/api/v4/futures/usdt/contract_stats?contract='+c+'_USDT&interval=1h&limit=60')
+    .then(function(d){
+      if(!Array.isArray(d))throw new Error('gate');
+      return finish(d.map(function(r){return [r.time*1000,+r.open_interest_usd,+r.mark_price,+r.long_taker_size,+r.short_taker_size];}),'Gate.io');
+    });
+  }
+  function fetchBinance(c){
+    var sym=c+'USDT';
     return Promise.all([
-      get('https://www.okx.com/api/v5/rubik/stat/contracts/open-interest-history?instId='+inst+'&period=1H'),
-      get('https://www.okx.com/api/v5/market/history-candles?instId='+inst+'&bar=1H&limit=60'),
-      get('https://www.okx.com/api/v5/rubik/stat/taker-volume?ccy='+c+'&instType=CONTRACTS&period=1H')
+      get('https://fapi.binance.com/futures/data/openInterestHist?symbol='+sym+'&period=1h&limit=60'),
+      get('https://fapi.binance.com/futures/data/takerlongshortRatio?symbol='+sym+'&period=1h&limit=60'),
+      get('https://fapi.binance.com/fapi/v1/klines?symbol='+sym+'&interval=1h&limit=60')
+    ]).then(function(res){
+      var oi={},tv={},ca={};
+      res[0].forEach(function(r){oi[r.timestamp]=+r.sumOpenInterestValue;});
+      res[1].forEach(function(r){tv[r.timestamp]=[+r.buyVol,+r.sellVol];});
+      res[2].forEach(function(r){ca[r[0]]=+r[4];});
+      var rows=Object.keys(oi).filter(function(t){return ca[t]&&tv[t];})
+        .map(function(t){return [+t,oi[t],ca[t],tv[t][0],tv[t][1]];});
+      return finish(rows,'Binance');
+    });
+  }
+  function fetchOKX(c){
+    var inst=c+'-USDT-SWAP';
+    function ok(u){return get(u).then(function(j){if(j.code!=='0')throw new Error(j.msg);return j.data;});}
+    return Promise.all([
+      ok('https://www.okx.com/api/v5/rubik/stat/contracts/open-interest-history?instId='+inst+'&period=1H'),
+      ok('https://www.okx.com/api/v5/market/history-candles?instId='+inst+'&bar=1H&limit=60'),
+      ok('https://www.okx.com/api/v5/rubik/stat/taker-volume?ccy='+c+'&instType=CONTRACTS&period=1H')
     ]).then(function(res){
       var oi={},ca={},tv={};
       res[0].forEach(function(r){oi[r[0]]=parseFloat(r[3]);});
       res[1].forEach(function(r){ca[r[0]]=parseFloat(r[4]);});
       res[2].forEach(function(r){tv[r[0]]=[parseFloat(r[1]),parseFloat(r[2])];});
-      var ts=Object.keys(oi).filter(function(t){return ca[t]&&tv[t];}).sort(function(a,b){return b-a;});
-      return {ts:ts,oi:oi,ca:ca,tv:tv,price:ca[ts[0]],totalOI:oi[ts[0]]};
+      var rows=Object.keys(oi).filter(function(t){return ca[t]&&tv[t];})
+        .map(function(t){return [+t,oi[t],ca[t],tv[t][0],tv[t][1]];});
+      return finish(rows,'OKX');
     });
+  }
+  function fetchCoin(c){
+    return fetchGate(c).catch(function(){return fetchBinance(c);})
+      .catch(function(){return fetchOKX(c);});
   }
   function compute(d,W){
     var hrs=d.ts.slice(0,W),vol=0;hrs.forEach(function(t){vol+=d.tv[t][0]+d.tv[t][1];});
@@ -1140,23 +1178,24 @@ details.ptr summary::-webkit-details-marker{display:none}
         return '<div class="liq-row"><span>'+price(row.p)+'</span><span>'+money(row.v)+' · '+((row.p/d.price-1)*100).toFixed(2)+'%</span></div>';
       }).join('');
     });
-    $('liqUpdated').textContent=coin+' · '+win+'h window · abhi ka price '+price(d.price)+' · updated '+new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit',second:'2-digit'})+' IST · har 60s auto-refresh';
+    $('liqUpdated').textContent=coin+' · '+win+'h window · abhi ka price '+price(d.price)+' · source '+d.source+' live · updated '+new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit',second:'2-digit'})+' IST · har 60s auto-refresh';
   }
   function load(force){
     if(busy)return;busy=true;
     var btn=$('liqRefresh');if(btn)btn.classList.add('spinning');
     var jobs=['BTC','ETH'].map(function(c){
-      if(cache[c]&&!force)return Promise.resolve();
-      return fetchCoin(c).then(function(d){cache[c]=d;});
+      if(cache[c]&&!force)return Promise.resolve(true);
+      return fetchCoin(c).then(function(d){cache[c]=d;return true;},function(){return false;});
     });
-    Promise.all(jobs).then(render).catch(function(){
-      $('liqUpdated').textContent='Live data abhi nahi aaya — Refresh dabao, dobara try hoga.';
+    Promise.all(jobs).then(function(){
+      if(cache[coin])render();
+      else $('liqUpdated').textContent='Live data abhi nahi aaya — Refresh dabao, dobara try hoga.';
     }).then(function(){busy=false;if(btn)btn.classList.remove('spinning');});
   }
   document.querySelectorAll('[data-liq-coin]').forEach(function(b){b.addEventListener('click',function(){
     coin=b.getAttribute('data-liq-coin');
     document.querySelectorAll('[data-liq-coin]').forEach(function(x){x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',x===b);});
-    render();});});
+    if(cache[coin])render();else load(false);});});
   document.querySelectorAll('[data-liq-win]').forEach(function(b){b.addEventListener('click',function(){
     win=+b.getAttribute('data-liq-win');
     document.querySelectorAll('[data-liq-win]').forEach(function(x){x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',x===b);});

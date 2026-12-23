@@ -24,50 +24,7 @@
   }
 })();
 </script>
-<noscript><style>html.i18n-pending body{visibility:visible}
-/* live ticker + movement + sessions (24 Dec aesthetic update) */
-.ticker{display:flex;align-items:stretch;background:var(--panel);color:var(--panel-ink);border-bottom:1px solid var(--line);overflow:hidden}
-.ticker-label{flex:none;display:flex;align-items:center;gap:8px;padding:10px 14px;font-weight:800;font-size:12px;letter-spacing:.14em;color:var(--gold2);border-right:1px solid rgba(227,179,65,.35);z-index:2;background:var(--panel)}
-.live-dot{width:9px;height:9px;border-radius:50%;background:#3ecf8e;animation:pulseDot 1.4s ease-in-out infinite}
-@keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.72)}}
-.ticker-updated{font-weight:600;letter-spacing:0;color:#c9b48c;font-size:11px;white-space:nowrap}
-.ticker-viewport{overflow:hidden;flex:1;display:flex;align-items:center;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
-.ticker-track{display:flex;width:max-content;animation:tickScroll 28s linear infinite;will-change:transform}
-.ticker:hover .ticker-track{animation-play-state:paused}
-@keyframes tickScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.ticker-half{display:flex}
-.tick-item{display:flex;align-items:baseline;gap:9px;padding:10px 26px;white-space:nowrap;font-size:14px}
-.tick-item b{letter-spacing:.06em}
-.tick-item .t-price{font-weight:700;font-variant-numeric:tabular-nums lining-nums}
-.tick-item .t-chg{font-weight:700;font-size:12px}
-.t-up{color:#3ecf8e}.t-down{color:#ff8a80}.t-flat{color:#c9b48c}
-.hero{position:relative}
-.hero-chart{margin-top:34px;max-width:620px}
-.hero-chart svg{width:100%;height:auto;display:block}
-.hero-chart .candle{animation:candleFloat 3.2s ease-in-out infinite}
-@keyframes candleFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-.hero-chart .trendline{stroke-dasharray:900;stroke-dashoffset:900;animation:drawLine 3.4s ease forwards .3s}
-@keyframes drawLine{to{stroke-dashoffset:0}}
-.card,.benefit,.sess-card{transition:transform .25s ease,box-shadow .25s ease}
-@media(hover:hover){.card:hover,.benefit:hover,.sess-card:hover{transform:translateY(-4px)}}
-.js-reveal .reveal{opacity:0;transform:translateY(26px)}
-.js-reveal .reveal.in{opacity:1;transform:none;transition:opacity .7s ease,transform .7s ease}
-.price-box{position:relative;overflow:hidden}
-.price-box::before{content:"";position:absolute;inset:-40% -20%;background:radial-gradient(circle at 50% 0%,rgba(227,179,65,.28),transparent 55%);animation:glowShift 6s ease-in-out infinite alternate;pointer-events:none}
-@keyframes glowShift{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
-.sess-grid{display:grid;gap:14px}
-@media(min-width:720px){.sess-grid{grid-template-columns:repeat(2,1fr)}}
-.sess-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow);position:relative;overflow:hidden}
-.sess-card::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--line)}
-.sess-card.is-open::after{background:var(--green)}
-.sess-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.sess-card h3{margin:0;font-size:18px;font-weight:700}
-.sess-time{color:var(--gold);font-weight:800;font-size:15px;margin:8px 0 6px;font-variant-numeric:tabular-nums lining-nums}
-.sess-card p{margin:0;color:var(--muted);line-height:1.6;font-size:14px}
-.sess-badge{flex:none;font-size:11px;font-weight:800;letter-spacing:.1em;padding:5px 11px;border-radius:999px;background:var(--bg2);color:var(--muted)}
-.sess-card.is-open .sess-badge{background:var(--green-soft);color:var(--green);animation:pulseDot 1.6s ease-in-out infinite}
-.sess-count{margin-top:12px;font-weight:700;font-size:13px;color:var(--ink)}
-</style></noscript>
+<noscript><style>html.i18n-pending body{visibility:visible}</style></noscript>
 <title>The Payroll Trader — Advanced Live Session | Compounding Calculator</title>
 <meta name="description" content="Sunday Advanced Price Action Live Session on Zoom — bilkul beginners ke liye nahi, basic se upar ka level. Saath me market sentiment, BTC ETH Gold prices, event calendar aur free Compounding Calculator ₹ $ € me.">
 <meta name="keywords" content="compounding calculator, power of compounding, advanced price action live session, crypto live class hindi, market sentiment">
@@ -340,6 +297,62 @@ details.ptr summary::-webkit-details-marker{display:none}
 .foot-links{text-align:center;margin-top:22px}
 .foot-links button{background:transparent;border:none;color:var(--muted);font-weight:700;font-size:14px;padding:13px 10px;min-height:44px;text-decoration:underline;text-underline-offset:4px}
 .policy-body p{color:var(--muted);line-height:1.75;font-size:15px}
+/* live ticker + movement + sessions (24 Dec aesthetic update) */
+.ticker{display:flex;align-items:stretch;background:var(--panel);color:var(--panel-ink);border-bottom:1px solid var(--line);overflow:hidden}
+.ticker-label{flex:none;display:flex;align-items:center;gap:8px;padding:10px 14px;font-weight:800;font-size:12px;letter-spacing:.14em;color:var(--gold2);border-right:1px solid rgba(227,179,65,.35);z-index:2;background:var(--panel)}
+.live-dot{width:9px;height:9px;border-radius:50%;background:#3ecf8e;animation:pulseDot 1.4s ease-in-out infinite}
+@keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.72)}}
+.ticker-updated{font-weight:600;letter-spacing:0;color:#c9b48c;font-size:11px;white-space:nowrap}
+.ticker-viewport{overflow:hidden;flex:1;display:flex;align-items:center;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.ticker-track{display:flex;width:max-content;animation:tickScroll 28s linear infinite;will-change:transform}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes tickScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker-half{display:flex}
+.tick-item{display:flex;align-items:baseline;gap:9px;padding:10px 26px;white-space:nowrap;font-size:14px}
+.tick-item b{letter-spacing:.06em}
+.tick-item .t-price{font-weight:700;font-variant-numeric:tabular-nums lining-nums}
+.tick-item .t-chg{font-weight:700;font-size:12px}
+.t-up{color:#3ecf8e}.t-down{color:#ff8a80}.t-flat{color:#c9b48c}
+.hero{position:relative}
+.hero-chart{margin-top:34px;max-width:620px}
+.hero-chart svg{width:100%;height:auto;display:block}
+.hero-chart .candle{animation:candleFloat 3.2s ease-in-out infinite}
+@keyframes candleFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.hero-chart .trendline{stroke-dasharray:900;stroke-dashoffset:900;animation:drawLine 3.4s ease forwards .3s}
+@keyframes drawLine{to{stroke-dashoffset:0}}
+.card,.benefit,.sess-card{transition:transform .25s ease,box-shadow .25s ease}
+@media(hover:hover){.card:hover,.benefit:hover,.sess-card:hover{transform:translateY(-4px)}}
+.js-reveal .reveal{opacity:0;transform:translateY(26px)}
+.js-reveal .reveal.in{opacity:1;transform:none;transition:opacity .7s ease,transform .7s ease}
+.price-box{position:relative;overflow:hidden}
+.price-box::before{content:"";position:absolute;inset:-40% -20%;background:radial-gradient(circle at 50% 0%,rgba(227,179,65,.28),transparent 55%);animation:glowShift 6s ease-in-out infinite alternate;pointer-events:none}
+@keyframes glowShift{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
+.sess-grid{display:grid;gap:14px}
+@media(min-width:720px){.sess-grid{grid-template-columns:repeat(2,1fr)}}
+.sess-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.sess-card::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--line)}
+.sess-card.is-open::after{background:var(--green)}
+.sess-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sess-card h3{margin:0;font-size:18px;font-weight:700}
+.sess-time{color:var(--gold);font-weight:800;font-size:15px;margin:8px 0 6px;font-variant-numeric:tabular-nums lining-nums}
+.sess-card p{margin:0;color:var(--muted);line-height:1.6;font-size:14px}
+.sess-badge{flex:none;font-size:11px;font-weight:800;letter-spacing:.1em;padding:5px 11px;border-radius:999px;background:var(--bg2);color:var(--muted)}
+.sess-card.is-open .sess-badge{background:var(--green-soft);color:var(--green);animation:pulseDot 1.6s ease-in-out infinite}
+.sess-count{margin-top:12px;font-weight:700;font-size:13px;color:var(--ink)}
+/* mobile ticker hardening: single line, no wrap at 360px */
+.ticker{flex-wrap:nowrap;white-space:nowrap;max-width:100vw}
+.ticker-label{flex:0 0 auto;white-space:nowrap}
+.live-dot{flex:0 0 auto}
+.ticker-viewport{flex:1 1 auto;min-width:0}
+.ticker-track{flex-wrap:nowrap}
+.ticker-half{flex:0 0 auto;flex-wrap:nowrap}
+.tick-item{flex:0 0 auto}
+@media(max-width:560px){
+  .ticker-label{padding:9px 10px;gap:6px;font-size:11px}
+  .ticker-updated{font-size:10px;max-width:96px;overflow:hidden;text-overflow:ellipsis}
+  .tick-item{padding:9px 18px;font-size:13px;gap:7px}
+}
+
 </style>
 </head>
 <body>

@@ -303,11 +303,11 @@ details.ptr summary::-webkit-details-marker{display:none}
 .live-dot{width:9px;height:9px;border-radius:50%;background:#3ecf8e;animation:pulseDot 1.4s ease-in-out infinite}
 @keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.72)}}
 .ticker-updated{font-weight:600;letter-spacing:0;color:#c9b48c;font-size:11px;white-space:nowrap}
-.ticker-viewport{overflow:hidden;flex:1;display:flex;align-items:center;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
-.ticker-track{display:flex;width:max-content;animation:tickScroll 28s linear infinite;will-change:transform}
+.ticker-viewport{overflow:hidden;flex:1;display:flex;align-items:center}
+.ticker-track{display:flex;flex:0 0 auto;width:max-content;min-width:max-content;animation:tickScroll 42s linear infinite;will-change:transform}
 .ticker:hover .ticker-track{animation-play-state:paused}
 @keyframes tickScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.ticker-half{display:flex}
+.ticker-half{display:flex;flex:0 0 auto;min-width:max-content}
 .tick-item{display:flex;align-items:baseline;gap:9px;padding:10px 26px;white-space:nowrap;font-size:14px}
 .tick-item b{letter-spacing:.06em}
 .tick-item .t-price{font-weight:700;font-variant-numeric:tabular-nums lining-nums}
@@ -908,10 +908,10 @@ details.ptr summary::-webkit-details-marker{display:none}
 (function(){
   var LANG='hi';
   var TXT={
-    hi:{loading:'live load ho raha hai…',updated:'updated ',fail:'live price abhi load nahi hua — thodi der me phir try hoga',open:'OPEN',closed:'CLOSED',opensIn:'khulne me ',closesIn:'band hone me ',activeNow:'Sabse zyada movement abhi chal raha hai',activeIn:'Sabse zyada movement shuru hone me ',h:' ghante ',m:' min'},
-    en:{loading:'loading live…',updated:'updated ',fail:'live price could not load — will retry shortly',open:'OPEN',closed:'CLOSED',opensIn:'opens in ',closesIn:'closes in ',activeNow:'Peak movement is on right now',activeIn:'Peak movement starts in ',h:'h ',m:'m'},
-    ja:{loading:'ライブ読み込み中…',updated:'更新 ',fail:'ライブ価格を読み込めませんでした — まもなく再試行します',open:'オープン',closed:'クローズ',opensIn:'開始まで ',closesIn:'終了まで ',activeNow:'今が最も活発な時間です',activeIn:'最も活発な時間まで ',h:'時間 ',m:'分'},
-    zh:{loading:'实时加载中…',updated:'更新于 ',fail:'实时价格加载失败——稍后重试',open:'开放中',closed:'已收盘',opensIn:'距开盘 ',closesIn:'距收盘 ',activeNow:'现在正是最活跃时段',activeIn:'距最活跃时段 ',h:'小时 ',m:'分钟'}
+    hi:{loading:'live load ho raha hai…',updated:'updated ',fail:'retry…',open:'OPEN',closed:'CLOSED',opensIn:'khulne me ',closesIn:'band hone me ',activeNow:'Sabse zyada movement abhi chal raha hai',activeIn:'Sabse zyada movement shuru hone me ',h:' ghante ',m:' min'},
+    en:{loading:'loading live…',updated:'updated ',fail:'retry…',open:'OPEN',closed:'CLOSED',opensIn:'opens in ',closesIn:'closes in ',activeNow:'Peak movement is on right now',activeIn:'Peak movement starts in ',h:'h ',m:'m'},
+    ja:{loading:'ライブ読み込み中…',updated:'更新 ',fail:'再試行…',open:'オープン',closed:'クローズ',opensIn:'開始まで ',closesIn:'終了まで ',activeNow:'今が最も活発な時間です',activeIn:'最も活発な時間まで ',h:'時間 ',m:'分'},
+    zh:{loading:'实时加载中…',updated:'更新于 ',fail:'重试…',open:'开放中',closed:'已收盘',opensIn:'距开盘 ',closesIn:'距收盘 ',activeNow:'现在正是最活跃时段',activeIn:'距最活跃时段 ',h:'小时 ',m:'分钟'}
   };
   function T(){return TXT[LANG]||TXT.hi;}
 
@@ -937,9 +937,9 @@ details.ptr summary::-webkit-details-marker{display:none}
     Promise.all(jobs).then(function(res){
       var any=res.some(Boolean),u=document.getElementById('tickerUpdated');
       if(any){lastOk=true;
-        u.textContent=T().updated+new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit',second:'2-digit'})+' IST';
+        u.textContent=new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit',second:'2-digit'})+' IST';
       }else if(!lastOk){u.textContent=T().fail;
-        document.querySelectorAll('.t-chg').forEach(function(c){c.textContent=T().fail;});
+        document.querySelectorAll('.t-chg').forEach(function(c){c.textContent='· 24h';});
       }
     });
   }

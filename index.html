@@ -1,0 +1,922 @@
+<!doctype html>
+<html lang="hi" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>
+/* Auto language: India/Hindi -> Hinglish, Japanese -> 日本語, Chinese -> 中文, English/others -> English */
+(function(){
+  var list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'en'];
+  var lang='en';
+  for(var i=0;i<list.length;i++){
+    var l=String(list[i]).toLowerCase();
+    if(l.indexOf('hi')===0||/-in$/.test(l)){lang='hi';break;}
+    if(l.indexOf('ja')===0){lang='ja';break;}
+    if(l.indexOf('zh')===0){lang='zh';break;}
+    if(l.indexOf('en')===0){lang='en';break;}
+  }
+  window.__tptLang=lang;
+  document.documentElement.lang=(lang==='zh'?'zh-CN':lang);
+  if(lang!=='hi'){
+    document.documentElement.classList.add('i18n-pending');
+    setTimeout(function(){document.documentElement.classList.remove('i18n-pending');},1500);
+  }
+})();
+</script>
+<noscript><style>html.i18n-pending body{visibility:visible}</style></noscript>
+<title>The Payroll Trader — Crypto Chart Basics | Compounding Calculator</title>
+<meta name="description" content="Salary walo ke liye crypto chart education simple Hinglish me. Market sentiment, BTC ETH Gold prices, event calendar aur free Compounding Calculator ₹ $ € me.">
+<meta name="keywords" content="compounding calculator, power of compounding, crypto course hindi, bitcoin chart basics, market sentiment">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Noor Bezul Hasan">
+<meta name="theme-color" content="#050505">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Payroll Trader">
+<meta property="og:title" content="The Payroll Trader — Crypto Chart Basics | Compounding Calculator">
+<meta property="og:description" content="Salary walo ke liye crypto chart education simple Hinglish me. Market sentiment, BTC ETH Gold prices, event calendar aur free Compounding Calculator ₹ $ € me.">
+<meta property="og:locale" content="hi_IN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="The Payroll Trader — Crypto Chart Basics | Compounding Calculator">
+<meta name="twitter:description" content="Salary walo ke liye crypto chart education simple Hinglish me. Market sentiment, BTC ETH Gold prices, event calendar aur free Compounding Calculator ₹ $ € me.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Course","name":"Crypto Chart Basics — Salary Walo Ke Liye","description":"Beginner crypto chart education in simple Hinglish: candlestick, BOS, Market Shift, Liquidity Sweep, risk management and compounding. Education only, no tips.","provider":{"@type":"Organization","name":"The Payroll Trader","sameAs":"https://www.instagram.com/thepayrolltrader/"}}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Crect x='14' y='30' width='8' height='20' rx='2' fill='%231e9e6a'/%3E%3Crect x='28' y='20' width='8' height='26' rx='2' fill='%23e3b341'/%3E%3Crect x='42' y='10' width='8' height='30' rx='2' fill='%231e9e6a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Compounding Calculator — The Payroll Trader","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Free monthly compounding calculator in INR, USD and EUR. Power of Compounding simple Hinglish me."}
+</script>
+<style>
+:root{
+  --bg:#fdf6e9;--bg2:#f7ead2;--card:#fffdf7;--ink:#211a12;--muted:#6f5f47;
+  --line:#e8dcc4;--gold:#b9821e;--gold2:#e3b341;--green:#178a5c;--green-soft:#e2f4ea;
+  --red:#cf4a45;--btn:#211a12;--btn-ink:#fdf6e9;--header:rgba(253,246,233,.94);
+  --shadow:0 16px 40px rgba(120,88,30,.10);--panel:#211a12;--panel-ink:#fdf6e9;
+}
+[data-theme="dark"]{
+  --bg:#050505;--bg2:#111111;--card:#0d0d0d;--ink:#f5efe2;--muted:#a89c85;
+  --line:#26221a;--gold:#e3b341;--gold2:#e3b341;--green:#3ecf8e;--green-soft:#0e2a1e;
+  --red:#ff8a80;--btn:#e3b341;--btn-ink:#111111;--header:rgba(5,5,5,.94);
+  --shadow:0 16px 40px rgba(0,0,0,.55);--panel:#161310;--panel-ink:#fdf6e9;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP","Noto Sans SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1,"lnum" 1;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;transition:background .3s,color .3s;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+html.i18n-pending body{visibility:hidden}
+button,input{font:inherit;font-variant-numeric:tabular-nums lining-nums}svg text{font-family:inherit}button{cursor:pointer;min-height:44px}a{color:inherit}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+h1,h2,h3,h4{font-family:inherit;letter-spacing:-.02em;font-variant-numeric:tabular-nums lining-nums}
+.sec{padding:72px 0 8px}
+.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.sec h2{font-size:clamp(28px,6vw,40px);margin:12px 0 14px;font-weight:700;line-height:1.15}
+.sec h2 em{color:var(--gold);font-style:normal}
+.lead{color:var(--muted);font-size:16px;line-height:1.65;max-width:620px;margin:0 0 30px}
+.note{font-size:13px;color:var(--muted);line-height:1.65;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:999px;padding:16px 30px;font-weight:700;font-size:16px;text-decoration:none;background:var(--btn);color:var(--btn-ink);transition:transform .15s}
+.btn:active{transform:scale(.98)}
+.btn-ghost{background:transparent;border:1.5px solid var(--ink);color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* header + theme toggle */
+.topbar{position:sticky;top:0;z-index:40;background:var(--header);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+@media(max-width:640px){.topbar{position:static}html{scroll-padding-top:16px}}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:-.01em;font-size:17px;text-decoration:none;white-space:nowrap}
+.brand span{color:var(--gold)}
+.theme-toggle{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+.theme-toggle button{border:none;background:transparent;color:var(--muted);font-weight:700;font-size:13px;padding:9px 16px;border-radius:999px;min-height:44px;white-space:nowrap}
+.theme-toggle button.active{background:var(--btn);color:var(--btn-ink)}
+.lang-toggle{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px;flex-wrap:wrap}
+.lang-toggle button{border:none;background:transparent;color:var(--muted);font-weight:700;font-size:13px;padding:9px 12px;border-radius:999px;min-height:44px;white-space:nowrap}
+.lang-toggle button.active{background:var(--gold);color:#111}
+.nav{display:flex;gap:2px;justify-content:center;padding:0 0 10px;flex-wrap:wrap}
+.nav a{padding:13px 12px;border-radius:999px;font-weight:700;font-size:13px;color:var(--muted);text-decoration:none}
+.nav a:hover{color:var(--ink)}
+
+/* hero — one idea */
+.hero{padding:64px 0 20px;text-align:left}
+.hero h1{font-size:clamp(34px,8vw,54px);line-height:1.08;margin:16px 0 18px;font-weight:800}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero .sub{color:var(--muted);font-size:clamp(16px,2.6vw,19px);line-height:1.7;margin:0 0 30px;max-width:560px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.trust{margin-top:22px;color:var(--muted);font-size:14px;font-weight:700}
+.trust b{color:var(--ink)}
+
+/* market rows */
+.rows{overflow:hidden}
+.row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:22px 24px;border-top:1px solid var(--line)}
+.row:first-child{border-top:none}
+.row .name{font-weight:600;font-size:16px;line-height:1.35}
+.row .name small{display:block;color:var(--muted);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-top:3px}
+.row .right{text-align:right}
+.row .price{font-size:24px;font-weight:700;letter-spacing:-.01em;line-height:1.2;font-variant-numeric:tabular-nums lining-nums}
+.row .chg{font-weight:600;font-size:13px;line-height:1.4;color:var(--green)}
+
+/* sentiment — fixed reading */
+.meter{padding:34px 24px;text-align:center;margin-top:22px}
+.gauge{max-width:420px;margin:0 auto;width:100%;height:auto;display:block}
+.verdict{font-size:clamp(26px,6vw,34px);font-weight:700;letter-spacing:-.02em;line-height:1.2;margin:8px 0 4px}
+.verdict em{color:var(--green);font-style:normal}
+.score{color:var(--muted);font-size:15px}.score b{color:var(--ink);font-size:17px}
+.reasons{list-style:none;margin:26px auto 0;padding:0;max-width:520px;text-align:left}
+.reasons li{display:flex;gap:12px;padding:13px 0;border-top:1px solid var(--line);line-height:1.6;font-size:15px;color:var(--muted)}
+.reasons li b{color:var(--ink)}
+.reasons .dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--green);margin-top:7px}
+
+/* calendar */
+.cal-row{display:flex;gap:18px;padding:20px 24px;border-top:1px solid var(--line);align-items:baseline}
+.cal-row:first-child{border-top:none}
+.cal-date{flex:none;width:74px;font-weight:700;color:var(--gold);font-size:15px;line-height:1.35}
+.cal-date small{display:block;color:var(--muted);font-weight:700;font-size:12px}
+.cal-main h3{margin:0 0 4px;font-size:17px;font-weight:700;line-height:1.35}
+.cal-main p{margin:0;color:var(--muted);line-height:1.6;font-size:14px}
+.imp{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-left:8px;vertical-align:2px;white-space:nowrap}
+.imp.high{background:var(--red);color:#fff}
+[data-theme="dark"] .imp.high{color:#111}
+.imp.med{background:var(--bg2);color:var(--gold)}
+
+/* course selling */
+.benefits{display:grid;gap:14px;margin-bottom:22px}
+@media(min-width:720px){.benefits{grid-template-columns:repeat(3,1fr)}}
+.benefit{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.benefit .big{font-size:26px;color:var(--gold);font-weight:800;letter-spacing:-.01em;line-height:1.2}
+.benefit h3{margin:8px 0 6px;font-size:17px;font-weight:700}
+.benefit p{margin:0;color:var(--muted);line-height:1.6;font-size:14px}
+.course-card{overflow:hidden}
+.course-main{padding:30px 26px}
+.modules{list-style:none;margin:8px 0 0;padding:0}
+.modules li{display:flex;gap:16px;padding:15px 0;border-top:1px solid var(--line);font-size:15px;align-items:baseline}
+.modules li:first-child{border-top:none}
+.modules .n{color:var(--gold);font-weight:700;font-size:15px;flex:none;font-variant-numeric:tabular-nums lining-nums}
+.modules span{color:var(--muted)}
+.modules .free{margin-left:auto;flex:none;background:var(--green-soft);color:var(--green);font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+.price-box{background:var(--panel);color:var(--panel-ink);padding:32px 26px;text-align:center}
+.price-box .strike{opacity:.6;text-decoration:line-through;font-weight:700}
+.price-box .price{font-size:44px;font-weight:800;letter-spacing:-.02em;line-height:1.15;font-variant-numeric:tabular-nums lining-nums}
+.price-box .price small{font-size:14px;font-weight:500;opacity:.7}
+.perks{list-style:none;padding:0;margin:18px auto 24px;line-height:2.1;font-size:15px;text-align:left;max-width:380px}
+.perks li::before{content:"✓ ";color:var(--gold2);font-weight:700}
+.price-box .btn{background:var(--gold2);color:#111;width:100%;max-width:400px;font-size:17px;padding:18px}
+.price-box .note{color:#c9b48c}
+.cert{border:2px solid var(--gold);border-radius:18px;padding:24px 18px;text-align:center;margin-top:22px;background:var(--card)}
+.cert h4{font-size:20px;font-weight:700;margin:0 0 4px}
+.cert p{color:var(--muted);margin:4px 0;font-size:14px;line-height:1.6}
+.cert .cname{font-size:22px;font-weight:700;border-bottom:1px solid var(--line);display:inline-block;padding:2px 18px;margin:8px 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 22px;margin-top:12px}
+summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}
+details p{color:var(--muted);line-height:1.7;margin:10px 0 2px;font-size:15px}
+
+/* calculator */
+.calc{overflow:hidden}
+@media(min-width:820px){.calc{display:grid;grid-template-columns:1fr 1fr}}
+.calc-in{padding:28px 26px}
+.cur-row{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.lab{font-size:12px;letter-spacing:.15em;text-transform:uppercase;font-weight:700;color:var(--muted);display:block}
+.cur-btn{width:58px;height:52px;border-radius:16px;border:1.5px solid var(--line);background:var(--bg);font-size:24px;font-weight:700;color:var(--muted)}
+.cur-btn.active{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+.field{margin-bottom:20px}
+.amount{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:16px;background:var(--bg);padding:4px 16px;margin-top:8px}
+.amount:focus-within{border-color:var(--gold)}
+.amount .sym{font-size:22px;color:var(--gold);font-weight:700;line-height:1}
+.amount input{border:none;background:transparent;font-size:22px;font-weight:700;letter-spacing:-.01em;width:100%;padding:12px 0;outline:none;color:var(--ink);font-variant-numeric:tabular-nums}
+.slider-row{display:flex;align-items:center;gap:14px;margin-top:6px}
+.slider-row input[type=range]{flex:1;accent-color:var(--gold);height:44px;margin:0;min-width:0}
+.slider-val{font-size:20px;font-weight:700;min-width:96px;text-align:right;line-height:1.2;font-variant-numeric:tabular-nums lining-nums}
+.slider-val small{font-size:13px;color:var(--muted);font-weight:600}
+.calc-out{background:var(--panel);color:var(--panel-ink);padding:28px 26px;display:flex;flex-direction:column}
+.calc-out .lab{color:#c9b48c}
+.final{font-size:clamp(32px,7vw,44px);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:8px 0 4px;font-variant-numeric:tabular-nums lining-nums}
+.final-sub{color:#e8d9b8;font-size:15px;line-height:1.6;margin:0 0 18px}
+.final-sub b{color:var(--gold2)}
+.out-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.out-box{background:rgba(253,246,233,.07);border:1px solid rgba(253,246,233,.14);border-radius:16px;padding:14px 16px}
+.out-box span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#c9b48c;font-weight:700;display:block;margin-bottom:5px}
+.out-box b{font-size:17px;font-variant-numeric:tabular-nums lining-nums}
+#growthChart{width:100%;height:auto;display:block;margin-top:auto}
+.calc-out .note{color:#b7a37e}
+
+/* about + footer */
+.about{padding:36px 26px;text-align:center}
+.avatar{width:72px;height:72px;border-radius:50%;background:var(--btn);color:var(--gold2);font-size:30px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+[data-theme="dark"] .avatar{color:#111}
+.about h3{font-size:24px;font-weight:700;margin:0 0 4px}
+.handle{color:var(--gold);font-weight:700;margin-bottom:14px}
+.about p{color:var(--muted);line-height:1.75;max-width:540px;margin:0 auto 24px}
+footer{margin-top:70px;border-top:1px solid var(--line);padding:30px 0 48px}
+.disclaimer{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:20px;font-size:14px;line-height:1.75;color:var(--muted)}
+.disclaimer b{color:var(--ink)}
+.foot-line{text-align:center;color:var(--muted);font-size:13px;margin-top:20px;line-height:1.9}
+.foot-line a{font-weight:700}
+
+/* payment sheet */
+.sheet-wrap{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55)}
+.sheet-wrap.open{display:flex}
+.sheet{background:var(--card);color:var(--ink);width:100%;max-width:480px;border-radius:28px 28px 0 0;padding:28px 24px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-height:92vh;overflow-y:auto}
+@media(min-width:640px){.sheet-wrap{align-items:center}.sheet{border-radius:28px}}
+.sheet h3{font-size:22px;font-weight:700;margin:0 0 4px}
+.sheet .close{float:right;border:none;background:var(--bg2);color:var(--ink);width:44px;height:44px;border-radius:50%;font-size:17px}
+.upi-id{text-align:center;font-weight:700;background:var(--bg);border:1px dashed var(--gold);border-radius:12px;padding:14px;margin:18px 0;word-break:break-all}
+.steps{color:var(--muted);line-height:1.9;font-size:15px;padding-left:20px;margin:0 0 20px}
+input[type=text],input[type=tel]{width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font-size:16px;margin:8px 0 16px}
+.hidden{display:none!important}
+
+/* sentiment rich */
+.login-btn{border:1.5px solid var(--gold);background:transparent;color:var(--gold);font-weight:700;border-radius:999px;padding:9px 18px;min-height:44px}
+.scale{display:flex;gap:3px;margin:22px 0 8px}
+.scale div{flex:1;height:14px;border-radius:4px;position:relative}
+.scale .on{outline:2px solid var(--ink);outline-offset:2px}
+.scale-labels span{flex:1;text-align:center;line-height:1.3}.scale-labels{display:flex;justify-content:space-between;gap:2px;font-size:9px;font-weight:600;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.chip{border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:9px 14px;font-size:13px;font-weight:700}
+.chip b{color:var(--gold)}
+.regime{padding:24px;margin-top:18px}
+.regime h3{margin:0 0 8px;font-size:20px;font-weight:700;line-height:1.35}
+.regime p{color:var(--muted);line-height:1.7;margin:0}
+.region-toggle{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px;width:fit-content;margin-top:18px}
+.region-toggle button{border:none;background:transparent;color:var(--muted);font-weight:700;font-size:14px;padding:9px 24px;border-radius:999px;min-height:44px;white-space:nowrap}
+.region-toggle button.active{background:var(--gold);color:#111}
+.region-toggle button[data-region="in"]::after{content:" +";font-weight:800}
+.region-toggle button[data-region="in"].active::after{content:" −"}
+.region-head{font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.3;margin:30px 0 0}
+.region-head-in{margin-top:38px;padding-top:28px;border-top:1px solid var(--line)}
+.ptrs{display:grid;gap:10px;margin-top:18px}
+@media(min-width:720px){.ptrs{grid-template-columns:1fr 1fr}}
+details.ptr{margin-top:0;padding:0;overflow:hidden;border-radius:18px}
+details.ptr summary{list-style:none;padding:16px 18px;display:grid;grid-template-columns:24px minmax(0,1fr) auto;grid-template-areas:"info name val" "info tag tag";column-gap:12px;row-gap:8px;align-items:center}
+details.ptr summary::-webkit-details-marker{display:none}
+.ptr .pname{grid-area:name;font-weight:600;font-size:15px;line-height:1.35}
+.ptr .pval{grid-area:val;font-size:17px;font-weight:700;letter-spacing:-.01em;line-height:1.2;text-align:right;font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+.ptr .pval small{font-size:14px;font-weight:600;color:var(--muted)}
+.tag{grid-area:tag;justify-self:end;min-width:88px;text-align:center;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1.2;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.tag.bull{background:var(--green-soft);color:var(--green)}
+.tag.bear{background:rgba(207,74,69,.15);color:var(--red)}
+.tag.neu{background:var(--bg2);color:var(--gold)}
+.ptr-body{padding:2px 18px 16px 54px;color:var(--muted);line-height:1.65;font-size:14px}
+.ptr-body .pf{display:flex;gap:16px;font-weight:700;color:var(--ink);margin-bottom:8px;flex-wrap:wrap}
+.ptr-body .aff{margin-top:8px}.ptr-body .aff b{color:var(--gold)}
+.info-i{grid-area:info;align-self:center;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;line-height:1}
+.login-steps{display:grid;gap:12px;margin-top:18px}
+@media(min-width:720px){.login-steps{grid-template-columns:1fr 1fr}}
+.lstep{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.lstep .n{color:var(--gold);font-size:20px;font-weight:800;line-height:1.2}
+.lstep h3{margin:6px 0;font-size:16px;font-weight:700}.lstep p{margin:0;color:var(--muted);line-height:1.65;font-size:14px}
+.wa-box{border:2px solid var(--green);border-radius:22px;padding:22px 20px;margin:18px 0 6px;background:var(--green-soft)}
+.wa-box h4{font-size:20px;font-weight:700;margin:0 0 6px;line-height:1.3}
+.wa-box p{color:var(--muted);line-height:1.65;margin:0 0 14px;font-size:15px}
+.wa-box input[type=tel],.wa-box input[type=text]{font-size:19px;font-weight:700;padding:16px;margin:8px 0 14px}
+.wa-btn{width:100%;background:var(--green);color:#fff;font-size:18px;padding:19px}
+[data-theme="dark"] .wa-btn{color:#06281a}
+.or-line{display:flex;align-items:center;gap:14px;color:var(--muted);font-weight:700;font-size:13px;margin:20px 0 6px}
+.or-line::before,.or-line::after{content:"";flex:1;border-top:1px solid var(--line)}
+.email-toggle{width:100%;background:transparent;border:1.5px solid var(--line);color:var(--muted);border-radius:999px;font-weight:700;font-size:14px;padding:12px;min-height:44px}
+.dash-note{border:1.5px dashed var(--gold);border-radius:20px;padding:20px 22px;margin-top:18px;background:var(--bg2)}
+.dash-note h3{margin:0 0 6px;font-size:20px}
+.dash-note p{margin:0;color:var(--muted);line-height:1.7;font-size:15px}
+.modules .vid{flex:none;background:var(--bg2);color:var(--gold);font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;margin-left:auto}
+.modules .free{margin-left:0}
+.foot-links{text-align:center;margin-top:22px}
+.foot-links button{background:transparent;border:none;color:var(--muted);font-weight:700;font-size:14px;padding:13px 10px;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.policy-body p{color:var(--muted);line-height:1.75;font-size:15px}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="topbar-in">
+      <a class="brand" href="#top">The Payroll <span>Trader</span></a>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <button class="login-btn" data-open-login aria-haspopup="dialog">Student Login</button>
+      <div class="lang-toggle" role="group" aria-label="Language chuno — Hinglish, English, Japanese, Chinese">
+        <button data-lang="hi" aria-pressed="true">Hinglish</button>
+        <button data-lang="en" aria-pressed="false">English</button>
+        <button data-lang="ja" aria-pressed="false">日本語</button>
+        <button data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+      <div class="theme-toggle" role="group" aria-label="Theme chuno — Dark Black ya Cream">
+        <button id="themeDark" class="active" aria-pressed="true">● Dark Black</button>
+        <button id="themeCream" aria-pressed="false">○ Cream</button>
+      </div>
+      </div>
+    </div>
+    <nav class="nav" aria-label="Main">
+      <a href="#market">Market</a>
+      <a href="#sentiment">Sentiment</a>
+      <a href="#login-guide">Login</a>
+      <a href="#calendar">Calendar</a>
+      <a href="#course">Course</a>
+      <a href="#compounding-calculator">Calculator</a>
+      <a href="#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <!-- HERO: ek screen, ek vaada, ek CTA -->
+  <section class="hero">
+    <div class="eyebrow">Noor Bezul Hasan · @thepayrolltrader</div>
+    <h1>Salary aati hai.<br><em>Samajh bhi aayegi.</em></h1>
+    <p class="sub">Agle 60 second me tumhe samajh aa jayega — aaj market upar kyun hai, aane wale bade events kab hain, aur chhoti monthly growth time ke saath kitni badi ban sakti hai. Simple Hinglish me, bina bhaari English ke.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#course">Course dekho →</a>
+      <a class="btn btn-ghost" href="#market">Aaj ka market</a>
+    </div>
+    <p class="trust"><b>Roz 1 reel</b> · Instagram, YouTube, Facebook · <b>100% Hinglish</b> · Sirf crypto education</p>
+    <p class="note">Theme <b>Dark Black</b> primary hai — sabko yahi khulega. Jo chahe upar se <b>Cream</b> (light, white nahi) me badal sakta hai, mobile, tab, PC sab pe.</p>
+  </section>
+
+  <!-- MARKET: sirf 3 cheezein, saaf -->
+  <section class="sec" id="market">
+    <div class="eyebrow">Aaj Ka Market</div>
+    <h2>Sirf teen cheezein.<br><em>Bas, itna hi.</em></h2>
+    <p class="lead">Bitcoin, Ethereum aur Gold — yahi teen poore mood ko bata dete hain. Neeche ke prices real hain, andaza nahi.</p>
+
+    <div class="card rows">
+      <div class="row">
+        <div class="name">Bitcoin<small>BTC · Delta Exchange</small></div>
+        <div class="right"><div class="price">$46,928</div><div class="chg">▲ +3.80% · 24 ghante</div></div>
+      </div>
+      <div class="row">
+        <div class="name">Ethereum<small>ETH · Delta Exchange</small></div>
+        <div class="right"><div class="price">$1,512</div><div class="chg">▲ +2.73% · 24 ghante</div></div>
+      </div>
+      <div class="row">
+        <div class="name">Gold<small>XAUT · Delta Exchange</small></div>
+        <div class="right"><div class="price">$3,596.42</div><div class="chg">▲ +0.44% · 24 ghante</div></div>
+      </div>
+    </div>
+    <p class="note">Source: <b>Delta Exchange</b> · 24 Dec 2026, raat 12:26 IST ka snapshot. Ye live tick-by-tick price nahi hai — asli website me yahan live price chalega.</p>
+
+    <!-- SENTIMENT: rich dial + saare pointers -->
+    <div class="card meter" id="sentiment">
+      <div class="eyebrow">Market Sentiment · Global Macro Bias</div>
+      <svg class="gauge" viewBox="0 0 400 215" role="img" aria-label="Global Macro Bias dial: Mildly Bearish, 42 percent">
+        <path d="M30 190 A170 170 0 0 1 90 78" fill="none" stroke="#cf4a45" stroke-width="26" stroke-linecap="round"/>
+        <path d="M102 66 A170 170 0 0 1 160 40" fill="none" stroke="#e07a3f" stroke-width="26" stroke-linecap="round"/>
+        <path d="M172 36 A170 170 0 0 1 228 36" fill="none" stroke="#e3b341" stroke-width="26" stroke-linecap="round"/>
+        <path d="M240 40 A170 170 0 0 1 298 66" fill="none" stroke="#7fb069" stroke-width="26" stroke-linecap="round"/>
+        <path d="M310 78 A170 170 0 0 1 370 190" fill="none" stroke="#178a5c" stroke-width="26" stroke-linecap="round"/>
+        <g transform="rotate(-14.4 200 190)"><line x1="200" y1="190" x2="200" y2="62" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></g>
+        <circle cx="200" cy="190" r="13" fill="currentColor"/>
+        <text x="18" y="212" font-size="14" font-weight="700" fill="#cf4a45">BEARISH</text>
+        <text x="158" y="24" font-size="14" font-weight="700" fill="#b9821e">NEUTRAL</text>
+        <text x="308" y="212" font-size="14" font-weight="700" fill="#178a5c">BULLISH</text>
+      </svg>
+      <div class="verdict">Mildly <em style="color:var(--red)">Bearish</em> · 42%</div>
+      <div class="score">Global Macro Bias — duniya bhar ki badi khabrein mila ke ek number</div>
+      <div class="scale" aria-label="7 level scale, abhi Mildly Bearish par hai">
+        <div style="background:#cf4a45"></div><div style="background:#e07a3f"></div><div class="on" style="background:#e8a13a"></div><div style="background:#e3b341"></div><div style="background:#a8b95a"></div><div style="background:#5da86e"></div><div style="background:#178a5c"></div>
+      </div>
+      <div class="scale-labels"><span>Strong Bearish</span><span>Bearish</span><span>Mildly Bearish</span><span>Neutral</span><span>Mildly Bullish</span><span>Bullish</span><span>Strong Bullish</span></div>
+      <p class="note" style="text-align:left"><b>Scale kaise padhein:</b> 55 se upar = <b>tailwind</b>, hawa peeche se dhakel rahi hai, upar jaana aasan. 45 se neeche = <b>headwind</b>, hawa saamne se hai, upar jaana mushkil. Abhi <b>42%</b> hai — matlab halki saamne wali hawa. Ghabrane ki baat nahi, lekin jaldbazi ki bhi nahi.</p>
+      <div class="chips" style="justify-content:center">
+        <span class="chip">Risk: <b>Sambhal ke</b></span>
+        <span class="chip">Liquidity: <b>Neutral</b></span>
+        <span class="chip">Inflation: <b>Garam</b></span>
+        <span class="chip">Growth: <b>Theek hai</b></span>
+        <span class="chip">Recession: <b>Kam chance (14%)</b></span>
+      </div>
+    </div>
+
+    <div class="card regime">
+      <div class="eyebrow">Current Regime · Abhi Ka Mahaul</div>
+      <h3>Halka Risk-Off, lekin system shaant</h3>
+      <p>Mehengai aur uncha rate dabav bana rahe hain, duniya ki tension bhi zyada hai — isiliye bias bearish taraf hai. Lekin naukri, growth aur bank sab theek hain, recession ka chance kam hai. Matlab: <b>crash wala mahaul nahi hai, bas tez bhaagne wala bhi nahi hai.</b> Aise time pe plan se chalna hi samajhdari hai.</p>
+    </div>
+
+    <h3 style="font-size:22px;font-weight:700;margin:36px 0 4px">Saare pointers, ek-ek karke</h3>
+    <p class="lead" style="margin-bottom:6px">Har card pe <b>i</b> dabao — simple Hinglish me matlab khul jayega. Beginner mode: koi bhaari English nahi.</p>
+    <div class="region-toggle" role="group" aria-label="US pointers hamesha, India neeche kholo ya band karo">
+      <button data-region="us" class="active" aria-pressed="true" aria-controls="ptrsUS">US</button>
+      <button data-region="in" aria-pressed="false" aria-expanded="false" aria-controls="ptrsIN">India</button>
+    </div>
+    <p class="note" style="margin-top:10px">US pointers hamesha khule rahenge. India dabao to India ke pointers US ke neeche khul jayenge — dono ek saath dikhenge. India dobara dabao to sirf India band ho jayega.</p>
+    <h4 class="region-head hidden" id="headUS">US</h4>
+    <div class="ptrs" id="ptrsUS">
+      <details class="ptr"><summary><span class="info-i" aria-hidden="true">i</span><span class="pname">Mehengai (Inflation CPI)</span><span class="pval">3.4% <small>↓</small></span><span class="tag bear">Bearish</span></summary><div class="ptr-body"><div class="pf"><span>Prev: <b>3.6%</b></span><span>Forecast: <b>3.2%</b></span><span>Trend: ↓</span></div>Mehengai abhi bhi garam hai. Mehengai zyada matlab Fed rate jaldi kam nahi karega, aur paisa market me aaram se nahi ghumega.<div class="aff"><b>Affects:</b> Crypto, Gold, Dollar</div></div></details>
+      <details class="ptr"><summary><span class="info-i" aria-hidden="true">i</span><span class="pname">Interest Rate (Fed)</span><span class="pval">3.50–3.75% <small>→</small></span><span class="tag bear">Bearish</span></summary><div class="ptr-body"><div class="pf"><span>Prev: <b>3.75–4.00%</b></span><span>Forecast: <b>3.50–3.75%</b></span><span>Trend: →</span></div>Rate uncha hai matlab udhaar mehenga. Bade player risk lene se pehle do baar sochte hain.<div class="aff"><b>Affects:</b> Crypto, Stocks, Gold</div></div></details>
+      <details class="ptr"><summary><span class="info-i" aria-hidden="true">i</span><span class="pname">GDP Growth</span><span class="pval">1.5% <small>↑</small></span><span class="tag bull">Bullish</span></summary><div class="ptr-body"><div class="pf"><span>Prev: <b>1.2%</b></span><span>Forecast: <b>1.8%</b></span><span>Trend: ↑</span></div>Economy badh rahi hai, ruki nahi hai. Growth hai to company aur market dono ko sahara milta hai.<div class="aff"><b>Affects:</b> Stocks, Crypto</div></div></details>
+      <details class="ptr"><summary><span class="info-i" aria-hidden="true">i</span><span class="pname">Naukri (Labour NFP)</span><span class="pval">162K <small>↑</small></span><span class="tag bull">Bullish</span></summary><div class="ptr-body"><div class="pf"><span>Prev: <b>118K</b></span><span>Forecast: <b>150K</b></span><span>Trend: ↑</span></div>162 hazaar nayi naukriyan — logon ke paas kaam hai, kharcha chal raha hai. Recession ka dar kam hota hai.<div class="aff"><b>Affects:</b> Dollar, Stocks, Crypto</div></div></details>
+      <details class="ptr"><summary><span class="info-i" aria-hidden="true">i</span><span class="pname">Banking Stress</span><span class="pval">22/100 <small>↓</small></span><span class="tag bull">Bullish</span></summary><div class="ptr-body"><div class="pf"><span>Prev: <b>26/100</b></span><span>Forecast: <b>20/100</b></span><span>Trend: ↓</span></div>Bankon pe dabav kam hai (100 me sirf 22). Bank shaant matlab system me koi bada khatra nahi.<div class="aff"><b>Affects:</b> Poora market</div></div></details>
+      <details class="ptr"><summary><span class="info-i" aria-hidden="true">i</span><span class="pname">Liquidity (Paisa Flow)</span><span class="pval">$5.85T <small>→</small></span><span class="tag neu">Neutral</span></summary><div class="ptr-body"><div class="pf"><span>Prev: <b>$5.82T</b></span><span>Forecast: <b>$5.90T</b></span><span>Trend: →</span></div>Market me ghum raha paisa na zyada hai na kam. Na hawa tez hai, na bilkul band.<div class="aff"><b>Affects:</b> Crypto, Stocks</div></div></details>
+      <details class="ptr"><summary><span class="info-i" aria-hidden="true">i</span><span class="pname">Credit (HY Spread)</span><span class="pval">2.70% <small>↓</small></span><span class="tag bull">Bullish</span></summary><div class="ptr-body"><div class="pf"><span>Prev: <b>2.85%</b></span><span>Forecast: <b>2.60%</b></span><span>Trend: ↓</span></div>Companyon ko udhaar aaram se mil raha hai. Credit shaant hai matlab dar kam hai.<div class="aff"><b>Affects:</b> Stocks, Crypto</div></div></details>
+      <details class="ptr"><summary><span class="info-i" aria-hidden="true">i</span><span class="pname">Consumer Confidence</span><span class="pval">89.4 <small>↓</small></span><span class="tag bear">Bearish</span></summary><div class="ptr-body"><div class="pf"><span>Prev: <b>92.1</b></span><span>Forecast: <b>88.0</b></span><span>Trend: ↓</span></div>Aam aadmi ka bharosa kamzor hai. Log kharcha rok dein to economy dheemi padti hai.<div class="aff"><b>Affects:</b> Stocks, Dollar</div></div></details>
+      <details class="ptr"><summary><span class="info-i" aria-hidden="true">i</span><span class="pname">Manufacturing PMI</span><span class="pval">54.6 <small>→</small></span><span class="tag neu">Neutral</span></summary><div class="ptr-body"><div class="pf"><span>Prev: <b>54.2</b></span><span>Forecast: <b>54.8</b></span><span>Trend: →</span></div>Factory wala kaam 50 se upar hai matlab badh raha hai, lekin josh zyada nahi hai.<div class="aff"><b>Affects:</b> Dollar, Stocks</div></div></details>
+      <details class="ptr"><summary><span class="info-i" aria-hidden="true">i</span><span class="pname">Services PMI</span><span class="pval">55.4 <small>↑</small></span><span class="tag bull">Bullish</span></summary><div class="ptr-body"><div class="pf"><span>Prev: <b>54.9</b></span><span>Forecast: <b>55.0</b></span><span>Trend: ↑</span></div>Service sector (bank, hotel, IT type kaam) achha chal raha hai — economy ka bada hissa yahi hai.<div class="aff"><b>Affects:</b> Stocks, Dollar</div></div></details>
+      <details class="ptr"><summary><span class="info-i" aria-hidden="true">i</span><span class="pname">Housing (Ghar Bikri)</span><span class="pval">3.98M <small>↓</small></span><span class="tag bear">Bearish</span></summary><div class="ptr-body"><div class="pf"><span>Prev: <b>4.12M</b></span><span>Forecast: <b>4.05M</b></span><span>Trend: ↓</span></div>Ghar ki bikri kamzor hai. Rate uncha hai isiliye log ghar lene se ruk rahe hain.<div class="aff"><b>Affects:</b> Dollar, Stocks</div></div></details>
+      <details class="ptr"><summary><span class="info-i" aria-hidden="true">i</span><span class="pname">Recession Chance</span><span class="pval">14% <small>↓</small></span><span class="tag bull">Bullish</span></summary><div class="ptr-body"><div class="pf"><span>Prev: <b>18%</b></span><span>Forecast: <b>12%</b></span><span>Trend: ↓</span></div>Mandi aane ka chance sirf 14% hai. Matlab abhi badi girne wali baat nahi hai.<div class="aff"><b>Affects:</b> Poora market</div></div></details>
+      <details class="ptr"><summary><span class="info-i" aria-hidden="true">i</span><span class="pname">Geopolitical Tension</span><span class="pval">82/100 <small>↑</small></span><span class="tag bear">Bearish</span></summary><div class="ptr-body"><div class="pf"><span>Prev: <b>78/100</b></span><span>Forecast: <b>80/100</b></span><span>Trend: ↑</span></div>Duniya me tension bahut zyada hai (82/100). Ladai-jhagde ki khabar market ko dara deti hai.<div class="aff"><b>Affects:</b> Gold, Oil, Crypto</div></div></details>
+      <details class="ptr"><summary><span class="info-i" aria-hidden="true">i</span><span class="pname">VIX (Dar Index)</span><span class="pval">17.1 <small>→</small></span><span class="tag neu">Neutral</span></summary><div class="ptr-body"><div class="pf"><span>Prev: <b>16.8</b></span><span>Forecast: <b>18.0</b></span><span>Trend: →</span></div>Dar ka meter beech me hai. Na panic hai, na bilkul be-fikri.<div class="aff"><b>Affects:</b> Stocks, Crypto</div></div></details>
+      <details class="ptr"><summary><span class="info-i" aria-hidden="true">i</span><span class="pname">Dollar Index (DXY)</span><span class="pval">99.09 <small>↑</small></span><span class="tag bear">Bearish</span></summary><div class="ptr-body"><div class="pf"><span>Prev: <b>98.42</b></span><span>Forecast: <b>98.50</b></span><span>Trend: ↑</span></div>Dollar mazboot hai. Dollar upar jaaye to crypto aur gold pe dabav aata hai, kyunki woh dollar me bikte hain.<div class="aff"><b>Affects:</b> BTC, ETH, Gold</div></div></details>
+      <details class="ptr"><summary><span class="info-i" aria-hidden="true">i</span><span class="pname">Bond 10Y Yield</span><span class="pval">4.972% <small>↑</small></span><span class="tag bear">Bearish</span></summary><div class="ptr-body"><div class="pf"><span>Prev: <b>4.85%</b></span><span>Forecast: <b>4.75%</b></span><span>Trend: ↑</span></div>Sarkari bond pe lagbhag 5% mil raha hai bina risk ke. Phir bade player crypto jaisa risk kyun lein? Isiliye dabav hai.<div class="aff"><b>Affects:</b> Crypto, Gold, Stocks</div></div></details>
+    </div>
+    <div class="hidden" id="ptrsIN">
+    <h4 class="region-head region-head-in">India</h4>
+    <div class="ptrs">
+      <details class="ptr"><summary><span class="info-i" aria-hidden="true">i</span><span class="pname">Mehengai India (CPI)</span><span class="pval">6.17% <small>↑</small></span><span class="tag bear">Bearish</span></summary><div class="ptr-body"><div class="pf"><span>Prev: <b>6.09%</b></span><span>Forecast: <b>6.3%</b></span><span>Trend: ↑</span></div>Nov 2026 me mehengai 6.17% hai, RBI ke 4% target se kaafi upar. Mehengai garam matlab RBI rate kam karne ki jaldi nahi karega.<div class="aff"><b>Affects:</b> RBI Rate, Rupee, Gold</div></div></details>
+      <details class="ptr"><summary><span class="info-i" aria-hidden="true">i</span><span class="pname">Interest Rate (RBI Repo)</span><span class="pval">6.00% <small>↑</small></span><span class="tag bear">Bearish</span></summary><div class="ptr-body"><div class="pf"><span>Prev: <b>5.50%</b></span><span>Forecast: <b>6.00%</b></span><span>Trend: ↑</span></div>RBI ka repo rate 6.00% hai — bankon ko udhaar mehenga, matlab loan bhi mehenga. Agli MPC meeting Feb 2027 me hai, wahi agla faisla hoga.<div class="aff"><b>Affects:</b> Loan, Rupee, Gold</div></div></details>
+      <details class="ptr"><summary><span class="info-i" aria-hidden="true">i</span><span class="pname">GDP Growth India</span><span class="pval">7.9% <small>↑</small></span><span class="tag bull">Bullish</span></summary><div class="ptr-body"><div class="pf"><span>Prev: <b>7.1%</b></span><span>Forecast: <b>7.5%</b></span><span>Trend: ↑</span></div>Q2 FY27 me India ki growth 7.9% rahi. Poore saal ka andaza bhi 7.1% se badha ke 7.5% kar diya gaya hai — economy tez chal rahi hai.<div class="aff"><b>Affects:</b> Rupee, Jobs, Market Mood</div></div></details>
+      <details class="ptr"><summary><span class="info-i" aria-hidden="true">i</span><span class="pname">Khaana Mehengai (Food Inflation)</span><span class="pval">9.04% <small>↑</small></span><span class="tag bear">Bearish</span></summary><div class="ptr-body"><div class="pf"><span>Prev: <b>8.94%</b></span><span>Forecast: <b>8.80%</b></span><span>Trend: ↑</span></div>Khaane-peene ki cheezein 9.04% mehngi hui hain — yehi mehengai aam aadmi ko sabse zyada chubhti hai, aur CPI ko upar rakhti hai.<div class="aff"><b>Affects:</b> CPI, RBI Rate, Ghar Budget</div></div></details>
+      <details class="ptr"><summary><span class="info-i" aria-hidden="true">i</span><span class="pname">Rupee (USD/INR)</span><span class="pval">₹89.20 <small>↑</small></span><span class="tag bear">Bearish</span></summary><div class="ptr-body"><div class="pf"><span>Prev: <b>₹88.65</b></span><span>Forecast: <b>₹90.00</b></span><span>Trend: ↑</span></div>Ek dollar ke badle ₹89.20 dene pad rahe hain — rupee kamzor hai. Rupee kamzor matlab bahar se aane wali cheez aur gold mehenga.<div class="aff"><b>Affects:</b> Gold, Import, Crypto</div></div></details>
+      <details class="ptr"><summary><span class="info-i" aria-hidden="true">i</span><span class="pname">Factory Production (IIP)</span><span class="pval">5.2% <small>↑</small></span><span class="tag bull">Bullish</span></summary><div class="ptr-body"><div class="pf"><span>Prev: <b>4.6%</b></span><span>Forecast: <b>5.0%</b></span><span>Trend: ↑</span></div>Factoryon me production 5.2% badha hai. Factory chal rahi hai matlab naukri aur demand dono ko sahara mil raha hai.<div class="aff"><b>Affects:</b> Jobs, GDP, Rupee</div></div></details>
+      <details class="ptr"><summary><span class="info-i" aria-hidden="true">i</span><span class="pname">Forex Reserves</span><span class="pval">$702B <small>↑</small></span><span class="tag bull">Bullish</span></summary><div class="ptr-body"><div class="pf"><span>Prev: <b>$695B</b></span><span>Forecast: <b>$710B</b></span><span>Trend: ↑</span></div>RBI ke paas $702 billion ka reserve hai — mushkil time ke liye rakha hua paisa. Reserve zyada matlab rupee ko girne se rokne ki taakat zyada.<div class="aff"><b>Affects:</b> Rupee, Dollar</div></div></details>
+      <details class="ptr"><summary><span class="info-i" aria-hidden="true">i</span><span class="pname">Bank Credit Growth</span><span class="pval">11.4% <small>→</small></span><span class="tag neu">Neutral</span></summary><div class="ptr-body"><div class="pf"><span>Prev: <b>11.1%</b></span><span>Forecast: <b>11.5%</b></span><span>Trend: →</span></div>Bank loan 11.4% ki raftaar se badh raha hai — na bahut tez, na ruka hua. Log aur company dono udhaar leke kaam badha rahe hain.<div class="aff"><b>Affects:</b> GDP, Jobs, Market Mood</div></div></details>
+    </div>
+    </div>
+    <p class="note">Data snapshot: US macro pointers 24 Dec 2026 ko liye gaye (source: public macro data, iitianmacro.ai/terminal par dikhne wale free pointers se liye gaye numbers); India pointers RBI/MOSPI ke Dec 2026 snapshot se hain. Ye live tick nahi hai — asli website me ye roz update hoga. Prev matlab pichli baar ka number, Forecast matlab aage ka andaza — dono har card me diye hain. Sentiment sirf mahaul batata hai, future nahi — ye buy/sell ki salah bilkul nahi hai.</p>
+  </section>
+
+  <!-- CALENDAR: kab, kya, kyun -->
+  <section class="sec" id="calendar">
+    <div class="eyebrow">Event Calendar</div>
+    <h2>Kab kya aane wala hai,<br><em>saaf saaf.</em></h2>
+    <p class="lead">Kuch khabrein poora market hila deti hain. Ye aane wale bade events hain — date ke saath, simple matlab ke saath.</p>
+    <div class="card rows">
+      <div class="cal-row"><div class="cal-date">24 Dec<small>2026</small></div><div class="cal-main"><h3>US Market Early Close<span class="imp med">Christmas Eve</span></h3><p>America ka market aaj jaldi band hoga. Halchal kam rahegi.</p></div></div>
+      <div class="cal-row"><div class="cal-date">25 Dec<small>2026</small></div><div class="cal-main"><h3>Markets Band<span class="imp med">Christmas</span></h3><p>US, UK aur Europe ke markets band. Crypto chalta rahega, lekin volume patla hoga.</p></div></div>
+      <div class="cal-row"><div class="cal-date">30 Dec<small>2026</small></div><div class="cal-main"><h3>FOMC Minutes<span class="imp high">Bada Event</span></h3><p>Fed ki meeting ki andar ki baat bahar aayegi — rate aage kya hoga, iska ishara milega.</p></div></div>
+      <div class="cal-row"><div class="cal-date">31 Dec<small>2026</small></div><div class="cal-main"><h3>US Jobless Claims<span class="imp med">Medium</span></h3><p>America me kitne logon ne berozgari bhatta manga — economy ki sehat ka signal.</p></div></div>
+      <div class="cal-row"><div class="cal-date">8 Jan<small>2027</small></div><div class="cal-main"><h3>US Jobs Report<span class="imp high">Bada Event</span></h3><p>Mahine ki sabse badi naukri wali report. Dollar, gold, crypto — sab hil sakta hai.</p></div></div>
+      <div class="cal-row"><div class="cal-date">13 Jan<small>2027</small></div><div class="cal-main"><h3>US CPI — Mehengai<span class="imp high">Bada Event</span></h3><p>Mehengai badhi ya ghari? Isi se Fed ke rate ka andaza lagta hai.</p></div></div>
+      <div class="cal-row"><div class="cal-date">27 Jan<small>2027</small></div><div class="cal-main"><h3>FOMC Rate Decision<span class="imp high">Sabse Bada</span></h3><p>Fed rate badhayega, ghataega ya wahi rakhega — poora market isi din ka intezaar karta hai.</p></div></div>
+    </div>
+    <p class="note">Laal wala = bada event, us din tez halchal ho sakti hai. Aise din jaldbazi nahi — pehle samjho, phir socho.</p>
+  </section>
+
+  <!-- COURSE: bechna hai, saaf tareeke se -->
+  <section class="sec" id="course">
+    <div class="eyebrow">Course</div>
+    <h2>Chart dekh ke darr lagta hai?<br><em>Wahi darr khatam karte hain.</em></h2>
+    <p class="lead">Ek hi course. Salary wale bande ke liye, zero se. Na 50 course ki list, na confusion — bas step by step chart padhna, bilkul reels wale style me: real chart, haath se draw karke.</p>
+
+    <div class="benefits">
+      <div class="benefit"><div class="big">60 sec</div><h3>Chhote lessons</h3><p>Har lesson chhota aur seedha. Lunch break me bhi ek concept clear ho jayega.</p></div>
+      <div class="benefit"><div class="big">100%</div><h3>Hinglish me</h3><p>Bhaari English nahi. Jaise dost samjhata hai, waise hi — BOS, Market Shift, Liquidity Sweep.</p></div>
+      <div class="benefit"><div class="big">Mobile</div><h3>Phone par hi</h3><p>Laptop ki zaroorat nahi. UPI se pay karo, course phone par turant khul jayega.</p></div>
+    </div>
+
+    <div class="card course-card">
+      <div class="course-main">
+        <div class="eyebrow">Beginner · Sirf Crypto · Hinglish</div>
+        <h3 style="font-size:clamp(24px,5vw,32px);font-weight:700;margin:10px 0 6px;line-height:1.2">Crypto Chart Basics — Salary Walo Ke Liye</h3>
+        <ul class="modules">
+          <li><span class="n">01</span><div>Candlestick kya hoti hai <span>— candle padhna seekho</span></div><span class="vid">▶ Video</span><span class="free">FREE preview</span></li>
+          <li><span class="n">02</span><div>BOS aur Market Shift <span>— trend kab sach me badalta hai</span></div><span class="vid">▶ Video</span></li>
+          <li><span class="n">03</span><div>Liquidity Sweep <span>— bade player ka jaal pehchano</span></div><span class="vid">▶ Video</span></li>
+          <li><span class="n">04</span><div>Support, Resistance aur POI <span>— sahi jagah pehchano</span></div><span class="vid">▶ Video</span></li>
+          <li><span class="n">05</span><div>Risk Management <span>— paisa bachana hi pehli jeet hai</span></div><span class="vid">▶ Video</span></li>
+          <li><span class="n">06</span><div>Compounding aur Plan <span>— salary se system banao</span></div><span class="vid">▶ Video</span></li>
+        </ul>
+        <p class="note">Upload-ready structure: har module ke saamne video lesson ki jagah ready hai. Noor kal se ek-ek karke videos upload karega, student ko yahi list me dikhega.</p>
+      </div>
+      <div class="price-box">
+        <div class="strike">₹2,999</div>
+        <div class="price">₹999 <small>example price</small></div>
+        <ul class="perks">
+          <li>Lifetime access, mobile pe dekho</li>
+          <li>UPI payment — PhonePe, GPay, Paytm</li>
+          <li>Payment clear = course turant khul gaya</li>
+          <li>Course complete = Certificate</li>
+          <li>Sirf crypto education, koi tip nahi</li>
+        </ul>
+        <button class="btn" id="buyBtn" aria-haspopup="dialog">Enroll Karo — UPI se →</button>
+        <p class="note">Demo flow hai — dabake dekho payment ka experience kaisa hoga. Asli paisa nahi katega.</p>
+      </div>
+    </div>
+
+    <div class="cert">
+      <div class="eyebrow">Certificate Preview</div>
+      <h4>Certificate of Completion</h4>
+      <p>The Payroll Trader ki taraf se</p>
+      <div class="cname">Tumhara Naam</div>
+      <p>ne <b>Crypto Chart Basics — Salary Walo Ke Liye</b> course complete kiya.</p>
+      <p style="font-weight:700;color:var(--gold)">Noor Bezul Hasan · The Payroll Trader</p>
+    </div>
+
+    <div id="login-guide">
+    <h3 style="font-size:22px;font-weight:700;margin:40px 0 6px">Student Login kaise kaam karega?</h3>
+    <p class="lead" style="margin-bottom:6px">Sawal sahi hai: login ID-password kahan aayega, student kahan login karega, aur tumhe (Noor ko) kaise pata chalega? Poora flow ye hai:</p>
+    <div class="login-steps">
+      <div class="lstep"><div class="n">1</div><h3>Student pay karega</h3><p>Upar Enroll button se UPI payment. Payment ke time student apna <b>WhatsApp number</b> dega — wahi uski pehchan hogi. Email/Gmail chahe to dusre option ke liye de sakta hai.</p></div>
+      <div class="lstep"><div class="n">2</div><h3>WhatsApp OTP se login</h3><p>Payment clear hote hi system khud student ka account bana dega. Login ka sabse bada aur aasan tareeka <b>WhatsApp number + OTP</b> hoga — password yaad rakhne ki tension hi nahi. Email/Gmail dusra chhota option rahega.</p></div>
+      <div class="lstep"><div class="n">3</div><h3>Yahi website pe login</h3><p>Student wapas isi website pe aayega, upar <b>"Student Login"</b> button dabayega, WhatsApp number daalega, OTP aayega, wahi daalte hi course khul jayega. Alag app ki zaroorat nahi.</p></div>
+      <div class="lstep"><div class="n">4</div><h3>Tumhe sab dikhega</h3><p>Tumhare paas ek <b>admin panel</b> hoga — kitne student aaye, kisne kitna pay kiya, kaun course dekh raha hai. Paisa seedha tumhare bank/UPI me, beech me koi nahi.</p></div>
+    </div>
+    <div class="dash-note">
+      <h3>Saara login data ek organized dashboard me</h3>
+      <p>Kaun kab login kiya, kisne WhatsApp se aaya, kisne email se, kisne course kharida aur kaun sirf free demo dekh raha hai — <b>sab kuch ek hi dashboard me saaf, organized list me dikhega.</b> Idhar-udhar dhundhna nahi padega, ek nazar me poori class samajh aa jayegi.</p>
+    </div>
+    <p style="margin-top:20px"><button class="btn" data-open-login aria-haspopup="dialog">Login demo dekho →</button></p>
+    <p class="note">Ye example website hai, isiliye login demo hai — asli ID-password yahan kaam nahi karega. Asli website me ye flow payment system (jaise Razorpay/TagMango free plan) se jud jayega.</p>
+    </div>
+
+    <h3 style="font-size:22px;font-weight:700;margin:40px 0 6px">Sawal jawab</h3>
+    <details><summary>Main bilkul beginner hoon, chalega?</summary><p>Haan, course zero se shuru hota hai. Pehla lesson candlestick se hai — usse pehle kuch aana zaroori nahi.</p></details>
+    <details><summary>Payment kaise hoga?</summary><p>UPI se — PhonePe, GPay ya Paytm. Payment clear hote hi course tumhare phone par khul jayega, intezaar nahi karna padega.</p></details>
+    <details><summary>Kya isme buy/sell ki tip milegi?</summary><p>Nahi. Ye sirf education hai — chart samajhna sikhaya jayega, tip nahi di jayegi. Profit ki koi guarantee nahi hoti, aur jo guarantee de, usse bachke rehna.</p></details>
+    <details><summary>Indian share market sikhaya jayega?</summary><p>Nahi. Sirf crypto concepts — Bitcoin, Ethereum, Gold ke chart. Indian market hum nahi sikhate.</p></details>
+    <details><summary>Certificate milega?</summary><p>Haan. Course complete karne par tumhare naam ka certificate milega, upar preview dekh sakte ho.</p></details>
+  </section>
+
+  <!-- CALCULATOR -->
+  <section class="sec" id="compounding-calculator">
+    <div class="eyebrow">Free Tool · ₹ $ €</div>
+    <h2>Compounding Calculator</h2>
+    <p class="lead"><b>Power of Compounding</b> matlab growth par bhi growth. Apni rakam daalo, mahine ki growth chuno, dekho time ke saath kya banta hai. Symbol dabao — hisaab turant convert.</p>
+
+    <div class="card calc">
+      <div class="calc-in">
+        <div class="cur-row" role="group" aria-label="Currency chuno">
+          <span class="lab" style="margin-right:2px">Currency</span>
+          <button class="cur-btn active" data-cur="INR" aria-label="Indian Rupees">₹</button>
+          <button class="cur-btn" data-cur="USD" aria-label="US Dollar">$</button>
+          <button class="cur-btn" data-cur="EUR" aria-label="Euro">€</button>
+        </div>
+        <div class="field">
+          <label class="lab" for="startAmt">Shuruaat ki rakam</label>
+          <div class="amount"><span class="sym" data-sym>₹</span><input id="startAmt" type="number" inputmode="numeric" min="0" value="10000"></div>
+        </div>
+        <div class="field">
+          <label class="lab" for="monthlyAmt">Har mahine aur add? (optional)</label>
+          <div class="amount"><span class="sym" data-sym>₹</span><input id="monthlyAmt" type="number" inputmode="numeric" min="0" value="2000"></div>
+        </div>
+        <div class="field">
+          <label class="lab" for="growthPct">Har mahine growth</label>
+          <div class="slider-row">
+            <input type="range" id="growthPct" min="0" max="10" step="0.5" value="3">
+            <div class="slider-val"><span id="growthOut">3%</span> <small>/mahina</small></div>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:4px">
+          <label class="lab" for="months">Kitne mahine?</label>
+          <div class="slider-row">
+            <input type="range" id="months" min="1" max="120" step="1" value="36">
+            <div class="slider-val"><span id="monthsOut">36</span> <small id="yearsOut">3 saal</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="calc-out" aria-live="polite">
+        <span class="lab">Itne time baad hoga</span>
+        <div class="final" id="finalAmt">₹0</div>
+        <p class="final-sub" id="finalSub"></p>
+        <div class="out-grid">
+          <div class="out-box"><span>Tumne kul lagaya</span><b id="totalIn">₹0</b></div>
+          <div class="out-box"><span>Compounding se badha</span><b id="growthAmt">₹0</b></div>
+        </div>
+        <svg id="growthChart" viewBox="0 0 520 200" role="img" aria-label="Growth chart"></svg>
+        <p class="note" id="rateNote"></p>
+      </div>
+    </div>
+    <p class="note">Ye example growth hai samjhane ke liye — asli market me har mahine fix growth ki <b>koi guarantee nahi</b> hoti, loss bhi hota hai. Conversion andaza rate par hai (₹83 ≈ $1, ₹90 ≈ €1).</p>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="sec" id="about">
+    <div class="eyebrow">About</div>
+    <h2>Employee se trader tak<br>ka safar.</h2>
+    <div class="card about">
+      <div class="avatar">N</div>
+      <h3>Noor Bezul Hasan</h3>
+      <div class="handle">@thepayrolltrader</div>
+      <p>Main bhi salary wali duniya se aaya hoon. Isiliye yahan koi bhaari English nahi, koi dikhawa nahi — sirf chart aur paise ki samajh simple Hinglish me, taaki har salary wala banda apne paise ke baare me khud soch sake.</p>
+      <a class="btn" href="https://www.instagram.com/thepayrolltrader/" target="_blank" rel="noopener">Instagram par roz ki reel dekho →</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="disclaimer">
+      <b>Disclaimer — pehle ye padho:</b> Ye website sirf <b>education</b> ke liye hai. Ye financial advice nahi hai, buy/sell ki tip nahi hai, aur profit ki koi guarantee nahi hai. Yahan sirf <b>crypto</b> concepts sikhaye jate hain — Indian share market nahi sikhaya jata. Market prices Delta Exchange ke 24 Dec 2026, 12:26 AM IST snapshot se hain. Paisa lagane se pehle apni research khud karo.
+    </div>
+    <div class="foot-links">
+      <button data-policy="privacy">Privacy</button>
+      <button data-policy="terms">Terms</button>
+      <button data-policy="refund">Refund</button>
+      <button data-policy="disclaimer">Disclaimer</button>
+      <div class="note" style="margin-top:2px">(demo links — asli policy launch ke time final hogi)</div>
+    </div>
+    <div class="foot-line">
+      The Payroll Trader · Noor Bezul Hasan<br>
+      Asli domain jald aa raha hai — thepayrolltrader naam ke saath, chhota sa suffix.<br>
+      <a href="#market">Market</a>
+      <a href="#sentiment">Sentiment</a>
+      <a href="#login-guide">Login</a> · <a href="#calendar">Calendar</a> · <a href="#course">Course</a> · <a href="#compounding-calculator">Compounding Calculator</a> · <a href="https://www.instagram.com/thepayrolltrader/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </footer>
+</main>
+
+<!-- LOGIN SHEET (demo) -->
+<div class="sheet-wrap" id="loginWrap" role="dialog" aria-modal="true" aria-label="Student login demo">
+  <div class="sheet">
+    <button class="close" id="loginClose" aria-label="Band karo">✕</button>
+    <h3>Student Login</h3>
+    <div class="wa-box">
+      <h4>WhatsApp number se login karo</h4>
+      <p>Password yaad rakhne ki tension nahi. Apna WhatsApp number daalo — <b>OTP aayega</b>, wahi daalo, course turant khul jayega.</p>
+      <label class="lab" for="waNumber">WhatsApp Number</label>
+      <input type="tel" id="waNumber" placeholder="WhatsApp number likho" autocomplete="tel" inputmode="tel">
+      <button class="btn wa-btn" id="waOtpBtn">OTP bhejo WhatsApp par →</button>
+      <div id="otpStep" class="hidden">
+        <label class="lab" for="waOtp" style="margin-top:18px">WhatsApp par aaya OTP</label>
+        <input type="text" id="waOtp" placeholder="OTP daalo" autocomplete="one-time-code" inputmode="numeric">
+        <button class="btn wa-btn" id="waVerifyBtn">OTP daal ke course kholo →</button>
+      </div>
+    </div>
+    <div class="or-line">ya</div>
+    <button class="email-toggle" id="emailToggle" aria-expanded="false">Email / Gmail se login (dusra option)</button>
+    <div id="emailStep" class="hidden">
+      <label class="lab" for="loginId" style="margin-top:18px">Email / Gmail (Login ID)</label>
+      <input type="text" id="loginId" placeholder="tumhara@email.com" autocomplete="username">
+      <label class="lab" for="loginPass">Password</label>
+      <input type="text" id="loginPass" placeholder="••••••••" autocomplete="current-password">
+      <button class="btn btn-ghost" id="loginGo" style="width:100%">Email se login karo →</button>
+    </div>
+    <p class="note" id="loginMsg" style="text-align:center">Ye demo hai — asli OTP ya login yahan nahi hoga. Asli website me WhatsApp par sach me OTP aayega.</p>
+  </div>
+</div>
+
+<!-- POLICY SHEET (demo links) -->
+<div class="sheet-wrap" id="policyWrap" role="dialog" aria-modal="true" aria-label="Policy">
+  <div class="sheet">
+    <button class="close" id="policyClose" aria-label="Band karo">✕</button>
+    <div class="policy-body" data-policy-body="privacy">
+      <h3>Privacy Policy</h3>
+      <p>Tumhara WhatsApp number aur email sirf login, OTP aur course access ke liye use hoga. Tumhara data kisi ko becha nahi jayega.</p>
+      <p>Login data organized dashboard me sirf course chalane ke liye dikhega.</p>
+    </div>
+    <div class="policy-body hidden" data-policy-body="terms">
+      <h3>Terms of Use</h3>
+      <p>Course sirf tumhare liye hai — login kisi ke saath share mat karo. Ye education hai, financial advice ya profit ki guarantee nahi.</p>
+    </div>
+    <div class="policy-body hidden" data-policy-body="refund">
+      <h3>Refund Policy</h3>
+      <p>Ye demo policy hai. Asli launch ke time refund ke final rules yahi page par saaf likhe jayenge, payment se pehle.</p>
+    </div>
+    <div class="policy-body hidden" data-policy-body="disclaimer">
+      <h3>Disclaimer</h3>
+      <p>Ye website sirf crypto education ke liye hai. Buy/sell tip nahi, Indian share market nahi, profit guarantee nahi. Paisa lagane se pehle apni research khud karo.</p>
+    </div>
+  </div>
+</div>
+
+<!-- PAYMENT SHEET (demo) -->
+<div class="sheet-wrap" id="sheetWrap" role="dialog" aria-modal="true" aria-label="UPI payment demo">
+  <div class="sheet">
+    <button class="close" id="sheetClose" aria-label="Band karo">✕</button>
+    <div id="payStep">
+      <h3>UPI se pay karo</h3>
+      <p style="color:var(--muted);margin:0">Crypto Chart Basics · <b style="color:var(--ink)">₹999</b> (example price)</p>
+      <div class="upi-id">thepayrolltrader@upi <span style="color:var(--muted);font-weight:600">(example ID)</span></div>
+      <ol class="steps">
+        <li>PhonePe / GPay / Paytm kholo</li>
+        <li>UPI ID daalo, ₹999 pay karo</li>
+        <li>Payment clear = course turant khul gaya</li>
+      </ol>
+      <label class="lab" for="studentName">Certificate pe naam</label>
+      <input type="text" id="studentName" placeholder="Apna naam likho" autocomplete="name">
+      <button class="btn" id="payDone" style="width:100%">Demo payment complete karo ✓</button>
+      <p class="note" style="text-align:center">Ye sirf demo hai — asli paisa nahi katega.</p>
+    </div>
+    <div id="certStep" class="hidden">
+      <h3>Payment clear! Course khul gaya.</h3>
+      <p style="color:var(--muted);line-height:1.65">Asli website me yahan se tum seedha course dekhna shuru kar doge. Complete karne par aisa certificate milega:</p>
+      <div class="cert" style="margin-top:16px">
+        <h4>Certificate of Completion</h4>
+        <p>The Payroll Trader ki taraf se</p>
+        <div class="cname" id="certName">Tumhara Naam</div>
+        <p>ne <b>Crypto Chart Basics — Salary Walo Ke Liye</b> course complete kiya.</p>
+        <p style="font-weight:700;color:var(--gold)">Noor Bezul Hasan · The Payroll Trader</p>
+      </div>
+      <button class="btn" id="certClose" style="width:100%;margin-top:20px">Samajh gaya, band karo</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* Language engine — Hinglish source text is the key; numbers/prices/data never change.
+   Auto-detected in <head> (India/Hindi=Hinglish, ja=Japanese, zh=Chinese, else English);
+   header switcher overrides manually for this visit. */
+(function(){
+  var T={"US": ["US", "米国", "美国"], "▶ Video": ["▶ Video", "▶ 動画", "▶ 视频"], "Upload-ready structure: har module ke saamne video lesson ki jagah ready hai. Noor kal se ek-ek karke videos upload karega, student ko yahi list me dikhega.": ["Upload-ready structure: a video lesson slot is ready in front of every module. Noor will upload videos one by one starting tomorrow, and students will see them in this very list.", "アップロード準備完了の構造：各モジュールに動画レッスンの場所が用意されています。Noorが明日から1つずつ動画をアップロードし、受講生はこのリストで見られます。", "可上传的结构：每个模块前都准备好了视频课的位置。Noor从明天开始逐个上传视频，学员会在这个列表里看到。"], "Privacy": ["Privacy", "プライバシー", "隐私"], "Terms": ["Terms", "利用規約", "条款"], "Refund": ["Refund", "返金", "退款"], "Disclaimer": ["Disclaimer", "免責事項", "免责声明"], "(demo links — asli policy launch ke time final hogi)": ["(demo links — the real policy will be final at launch time)", "（デモリンク — 本物のポリシーはローンチ時に確定します）", "（演示链接——正式政策将在上线时确定）"], "Asli domain jald aa raha hai — thepayrolltrader naam ke saath, chhota sa suffix.": ["The real domain is coming soon — with the thepayrolltrader name and a minimal suffix.", "本物のドメインはもうすぐです — thepayrolltrader の名前で、最小限のサフィックス付き。", "正式域名即将推出——使用 thepayrolltrader 名称，加最简后缀。"], "Privacy Policy": ["Privacy Policy", "プライバシーポリシー", "隐私政策"], "Tumhara WhatsApp number aur email sirf login, OTP aur course access ke liye use hoga. Tumhara data kisi ko becha nahi jayega.": ["Your WhatsApp number and email will be used only for login, OTP and course access. Your data will not be sold to anyone.", "あなたのWhatsApp番号とメールは、ログイン、OTP、コースアクセスのためだけに使われます。あなたのデータが誰かに売られることはありません。", "你的WhatsApp号码和邮箱只会用于登录、验证码和课程访问。你的数据不会卖给任何人。"], "Login data organized dashboard me sirf course chalane ke liye dikhega.": ["Login data will show in the organized dashboard only to run the course.", "ログインデータは、コース運営のためだけに整理されたダッシュボードに表示されます。", "登录数据只会显示在整齐的仪表盘中，用于运营课程。"], "Terms of Use": ["Terms of Use", "利用規約", "使用条款"], "Course sirf tumhare liye hai — login kisi ke saath share mat karo. Ye education hai, financial advice ya profit ki guarantee nahi.": ["The course is only for you — do not share your login with anyone. This is education, not financial advice or a profit guarantee.", "コースはあなただけのものです — ログインを誰とも共有しないでください。これは教育であり、金融助言や利益の保証ではありません。", "课程只供你本人使用——不要与任何人分享登录。这是教育，不是金融建议或利润保证。"], "Refund Policy": ["Refund Policy", "返金ポリシー", "退款政策"], "Ye demo policy hai. Asli launch ke time refund ke final rules yahi page par saaf likhe jayenge, payment se pehle.": ["This is a demo policy. At the real launch, the final refund rules will be clearly written on this page, before payment.", "これはデモポリシーです。本当のローンチ時に、返金の最終ルールが支払いの前にこのページにはっきり書かれます。", "这是演示政策。正式上线时，最终退款规则会在付款前清楚地写在这个页面上。"], "Ye website sirf crypto education ke liye hai. Buy/sell tip nahi, Indian share market nahi, profit guarantee nahi. Paisa lagane se pehle apni research khud karo.": ["This website is only for crypto education. No buy/sell tips, no Indian share market, no profit guarantee. Do your own research before putting in money.", "このサイトは暗号資産の教育のためだけです。売買の助言なし、インド株式市場なし、利益の保証なし。お金を入れる前に自分で調べてください。", "这个网站只用于加密货币教育。没有买卖建议，没有印度股票市场，没有利润保证。投入资金前请自己做研究。"], "100% Hinglish": ["100% simple language", "100%シンプルな言葉", "100%简单语言"], "Dark Black": ["Dark Black", "ダークブラック", "深黑"], "Cream": ["Cream", "クリーム", "奶油色"], "\"Student Login\"": ["\"Student Login\"", "「受講生ログイン」", "“学员登录”"], "WhatsApp Number": ["WhatsApp Number", "WhatsApp番号", "WhatsApp号码"], "Student Login": ["Student Login", "受講生ログイン", "学员登录"], "● Dark Black": ["● Dark Black", "● ダークブラック", "● 深黑"], "○ Cream": ["○ Cream", "○ クリーム", "○ 奶油色"], "Market": ["Market", "マーケット", "市场"], "Sentiment": ["Sentiment", "センチメント", "情绪"], "Login": ["Login", "ログイン", "登录"], "Calendar": ["Calendar", "カレンダー", "日历"], "Course": ["Course", "コース", "课程"], "Calculator": ["Calculator", "計算機", "计算器"], "About": ["About", "紹介", "关于"], "Salary aati hai.": ["The salary arrives.", "給料が入る。", "工资到账了。"], "Samajh bhi aayegi.": ["Understanding will too.", "理解もついてくる。", "理解也会随之而来。"], "Agle 60 second me tumhe samajh aa jayega — aaj market upar kyun hai, aane wale bade events kab hain, aur chhoti monthly growth time ke saath kitni badi ban sakti hai. Simple Hinglish me, bina bhaari English ke.": ["In the next 60 seconds you will understand — why the market is up today, when the big upcoming events are, and how big small monthly growth can become with time. In simple language, no heavy jargon.", "次の60秒で分かります — 今日マーケットが上がっている理由、これからの大きなイベントはいつか、そして小さな毎月の成長が時間とともにどれほど大きくなるか。難しい言葉なしで、シンプルに説明します。", "接下来的60秒你就会明白——今天市场为什么上涨、接下来的大事件在什么时候，以及每月的小增长随着时间能变得多大。用简单的语言，没有难懂的术语。"], "Course dekho →": ["See the course →", "コースを見る →", "查看课程 →"], "Aaj ka market": ["Today's market", "今日のマーケット", "今日市场"], "Roz 1 reel": ["1 reel every day", "毎日1本のリール", "每天1条短视频"], "· Sirf crypto education": ["· Crypto education only", "· 暗号資産の教育のみ", "· 只做加密货币教育"], "Theme": ["The", "テーマは", "主题为"], "primary hai — sabko yahi khulega. Jo chahe upar se": ["theme is primary — everyone opens in it. Anyone can switch above to", "が標準です — 全員にこのテーマで開きます。誰でも上部で", "（主要主题）— 所有人打开时都是这个。任何人都可以在上方切换到"], "(light, white nahi) me badal sakta hai, mobile, tab, PC sab pe.": ["(light, not white) on mobile, tablet and PC.", "（明るい色、白ではありません）に切り替えられます。モバイル、タブレット、PCすべてで使えます。", "（浅色，不是白色），手机、平板、电脑都可以。"], "Aaj Ka Market": ["Today's Market", "今日のマーケット", "今日市场"], "Sirf teen cheezein.": ["Just three things.", "たった3つだけ。", "只有三样东西。"], "Bas, itna hi.": ["That's it.", "それだけです。", "就这些。"], "Bitcoin, Ethereum aur Gold — yahi teen poore mood ko bata dete hain. Neeche ke prices real hain, andaza nahi.": ["Bitcoin, Ethereum and Gold — these three tell you the whole mood. The prices below are real, not guesses.", "Bitcoin、Ethereum、Gold — この3つで全体のムードが分かります。下の価格は本物で、推測ではありません。", "Bitcoin、Ethereum 和 Gold——这三样就能告诉你整个市场的情绪。下面的价格是真实的，不是猜测。"], "Gold": ["Gold", "金（ゴールド）", "黄金"], "▲ +3.80% · 24 ghante": ["▲ +3.80% · 24 hours", "▲ +3.80% · 24時間", "▲ +3.80% · 24小时"], "▲ +2.73% · 24 ghante": ["▲ +2.73% · 24 hours", "▲ +2.73% · 24時間", "▲ +2.73% · 24小时"], "▲ +0.44% · 24 ghante": ["▲ +0.44% · 24 hours", "▲ +0.44% · 24時間", "▲ +0.44% · 24小时"], "Source:": ["Source:", "出典：", "来源："], "· 24 Dec 2026, raat 12:26 IST ka snapshot. Ye live tick-by-tick price nahi hai — asli website me yahan live price chalega.": ["· Snapshot from 24 Dec 2026, 12:26 AM IST. This is not a live tick-by-tick price — on the real website, live prices will run here.", "· 2026年12月24日 午前12:26 IST のスナップショットです。リアルタイムの価格ではありません — 実際のサイトではここにライブ価格が表示されます。", "· 这是2026年12月24日凌晨12:26 IST 的快照。这不是实时逐笔价格——在正式网站上，这里会显示实时价格。"], "Market Sentiment · Global Macro Bias": ["Market Sentiment · Global Macro Bias", "マーケットセンチメント · グローバル・マクロバイアス", "市场情绪 · 全球宏观偏向"], "Mildly": ["Mildly", "やや", "略偏"], "Bearish": ["Bearish", "弱気", "看跌"], "Global Macro Bias — duniya bhar ki badi khabrein mila ke ek number": ["Global Macro Bias — one number combining the world's big news", "グローバル・マクロバイアス — 世界の大きなニュースを合わせた1つの数字", "全球宏观偏向——把全球大新闻合并成一个数字"], "Strong Bearish": ["Strong Bearish", "強い弱気", "强烈看跌"], "Mildly Bearish": ["Mildly Bearish", "やや弱気", "略偏看跌"], "Neutral": ["Neutral", "中立", "中性"], "Mildly Bullish": ["Mildly Bullish", "やや強気", "略偏看涨"], "Bullish": ["Bullish", "強気", "看涨"], "Strong Bullish": ["Strong Bullish", "強い強気", "强烈看涨"], "Scale kaise padhein:": ["How to read the scale:", "スケールの読み方：", "如何看这个刻度："], "55 se upar =": ["Above 55 =", "55より上 =", "55以上 ="], "tailwind": ["tailwind", "追い風", "顺风"], ", hawa peeche se dhakel rahi hai, upar jaana aasan. 45 se neeche =": [", the wind pushes from behind, going up is easy. Below 45 =", "、風が後ろから押してくれて、上がりやすい。45より下 =", "，风从后面推着，往上走更容易。45以下 ="], "headwind": ["headwind", "向かい風", "逆风"], ", hawa saamne se hai, upar jaana mushkil. Abhi": [", the wind is against you, going up is hard. Right now it is", "、風が正面から吹いて、上がりにくい。今は", "，风迎面吹来，往上走很难。现在是"], "hai — matlab halki saamne wali hawa. Ghabrane ki baat nahi, lekin jaldbazi ki bhi nahi.": ["— meaning a light headwind. Nothing to panic about, but no need to rush either.", "— つまり軽い向かい風です。慌てる必要はありませんが、急ぐ必要もありません。", "——意味着轻微的逆风。不用慌张，但也不必着急。"], "Risk:": ["Risk:", "リスク：", "风险："], "Sambhal ke": ["Be careful", "慎重に", "谨慎"], "Inflation:": ["Inflation:", "インフレ：", "通胀："], "Garam": ["Hot", "高め", "偏高"], "Growth:": ["Growth:", "成長：", "增长："], "Theek hai": ["Okay", "問題なし", "还可以"], "Recession:": ["Recession:", "景気後退：", "衰退："], "Kam chance (14%)": ["Low chance (14%)", "可能性は低い (14%)", "可能性低 (14%)"], "Current Regime · Abhi Ka Mahaul": ["Current Regime · The Mood Right Now", "現在のレジーム · 今の雰囲気", "当前状态 · 现在的氛围"], "Halka Risk-Off, lekin system shaant": ["Slightly risk-off, but the system is calm", "ややリスクオフ、でもシステムは落ち着いている", "略偏避险，但系统平静"], "Mehengai aur uncha rate dabav bana rahe hain, duniya ki tension bhi zyada hai — isiliye bias bearish taraf hai. Lekin naukri, growth aur bank sab theek hain, recession ka chance kam hai. Matlab:": ["Inflation and high rates are creating pressure, and world tension is high too — that is why the bias is on the bearish side. But jobs, growth and banks are all fine, and the chance of recession is low. Meaning:", "インフレと高い金利が圧力になっていて、世界の緊張も高い — だからバイアスは弱気側です。でも雇用、成長、銀行はすべて問題なく、景気後退の可能性は低い。つまり：", "通胀和高利率带来压力，世界局势也紧张——所以偏向看跌。但就业、增长和银行都没问题，衰退的可能性低。也就是说："], "crash wala mahaul nahi hai, bas tez bhaagne wala bhi nahi hai.": ["this is not a crash mood, just not a fast-running one either.", "暴落の雰囲気ではありませんが、急上昇の雰囲気でもありません。", "这不是崩盘的氛围，只是也不是快速上涨的氛围。"], "Aise time pe plan se chalna hi samajhdari hai.": ["At a time like this, sticking to a plan is the smart move.", "こんな時こそ、計画通りに進むのが賢明です。", "这种时候，按计划行事才是明智的。"], "Saare pointers, ek-ek karke": ["All the pointers, one by one", "すべての指標を1つずつ", "所有指标，一个一个看"], "Har card pe": ["Tap", "各カードの", "点每个卡片上的"], "dabao — simple Hinglish me matlab khul jayega. Beginner mode: koi bhaari English nahi.": ["on each card — the meaning will open in simple language. Beginner mode: no heavy jargon.", "を押すと、シンプルな言葉で意味が開きます。初心者モード：難しい言葉はありません。", "——意思会用简单的语言展开。新手模式：没有难懂的术语。"], "Mehengai (Inflation CPI)": ["Inflation (CPI)", "インフレ (CPI)", "通胀 (CPI)"], "Trend: ↓": ["Trend: ↓", "トレンド： ↓", "趋势： ↓"], "Trend: →": ["Trend: →", "トレンド： →", "趋势： →"], "Trend: ↑": ["Trend: ↑", "トレンド： ↑", "趋势： ↑"], "Affects:": ["Affects:", "影響：", "影响："], "Crypto, Gold, Dollar": ["Crypto, Gold, Dollar", "暗号資産、金、ドル", "加密货币、黄金、美元"], "Mehengai abhi bhi garam hai. Mehengai zyada matlab Fed rate jaldi kam nahi karega, aur paisa market me aaram se nahi ghumega.": ["Inflation is still hot. High inflation means the Fed will not cut rates soon, and money will not flow easily into the market.", "インフレはまだ高めです。インフレが高いとFedはすぐ金利を下げず、お金がマーケットに流れにくくなります。", "通胀仍然偏高。通胀高意味着美联储不会很快降息，资金也不会轻松流入市场。"], "Interest Rate (Fed)": ["Interest Rate (Fed)", "金利 (Fed)", "利率 (Fed)"], "Rate uncha hai matlab udhaar mehenga. Bade player risk lene se pehle do baar sochte hain.": ["Rates are high, meaning borrowing is expensive. Big players think twice before taking risk.", "金利が高いということは借り入れが高いということ。大きなプレイヤーはリスクを取る前に二度考えます。", "利率高意味着借钱贵。大玩家在冒险之前会三思。"], "Crypto, Stocks, Gold": ["Crypto, Stocks, Gold", "暗号資産、株式、金", "加密货币、股票、黄金"], "GDP Growth": ["GDP Growth", "GDP成長率", "GDP增长"], "Economy badh rahi hai, ruki nahi hai. Growth hai to company aur market dono ko sahara milta hai.": ["The economy is growing, not stuck. When there is growth, both companies and the market get support.", "経済は成長していて、止まっていません。成長があれば企業もマーケットも支えられます。", "经济在增长，没有停滞。有增长，公司和市场都能得到支撑。"], "Stocks, Crypto": ["Stocks, Crypto", "株式、暗号資産", "股票、加密货币"], "Naukri (Labour NFP)": ["Jobs (Labour NFP)", "雇用 (NFP)", "就业 (NFP)"], "162 hazaar nayi naukriyan — logon ke paas kaam hai, kharcha chal raha hai. Recession ka dar kam hota hai.": ["162 thousand new jobs — people have work, spending continues. Fear of recession goes down.", "新規雇用162K件 — 人々に仕事があり、消費が続いています。景気後退の不安が減ります。", "新增就业162K——人们有工作，消费在继续。衰退的担忧降低。"], "Dollar, Stocks, Crypto": ["Dollar, Stocks, Crypto", "ドル、株式、暗号資産", "美元、股票、加密货币"], "Banking Stress": ["Banking Stress", "銀行ストレス", "银行压力"], "Bankon pe dabav kam hai (100 me sirf 22). Bank shaant matlab system me koi bada khatra nahi.": ["Pressure on banks is low (only 22 out of 100). Calm banks mean no big danger in the system.", "銀行への圧力は低いです（100中22だけ）。銀行が落ち着いているということは、システムに大きな危険がないということです。", "银行压力低（100分中只有22）。银行平静意味着系统没有大危险。"], "Poora market": ["Whole market", "マーケット全体", "整个市场"], "Liquidity (Paisa Flow)": ["Liquidity (Money Flow)", "流動性（お金の流れ）", "流动性（资金流）"], "Market me ghum raha paisa na zyada hai na kam. Na hawa tez hai, na bilkul band.": ["Money moving in the market is neither too much nor too little. The wind is neither strong nor fully stopped.", "マーケットを動くお金は多すぎず少なすぎません。風は強くもなく、止まってもいません。", "市场中流动的资金不多不少。风既不强，也没有完全停。"], "Crypto, Stocks": ["Crypto, Stocks", "暗号資産、株式", "加密货币、股票"], "Credit (HY Spread)": ["Credit (HY Spread)", "信用 (HYスプレッド)", "信用 (HY利差)"], "Companyon ko udhaar aaram se mil raha hai. Credit shaant hai matlab dar kam hai.": ["Companies are getting loans easily. Calm credit means fear is low.", "企業は簡単に借り入れできています。信用が落ち着いているということは、不安が少ないということです。", "公司借钱很容易。信用平静意味着恐慌较少。"], "Consumer Confidence": ["Consumer Confidence", "消費者信頼感", "消费者信心"], "Aam aadmi ka bharosa kamzor hai. Log kharcha rok dein to economy dheemi padti hai.": ["The common person's confidence is weak. If people stop spending, the economy slows down.", "一般の人の信頼感は弱いです。人々が消費を止めると経済は減速します。", "普通人的信心较弱。如果人们停止消费，经济就会放缓。"], "Stocks, Dollar": ["Stocks, Dollar", "株式、ドル", "股票、美元"], "Manufacturing PMI": ["Manufacturing PMI", "製造業PMI", "制造业PMI"], "Factory wala kaam 50 se upar hai matlab badh raha hai, lekin josh zyada nahi hai.": ["Factory work is above 50, meaning it is growing, but the energy is not high.", "工場の仕事は50より上で、成長しているということです。でも勢いは大きくありません。", "工厂活动在50以上，意味着在增长，但劲头不大。"], "Dollar, Stocks": ["Dollar, Stocks", "ドル、株式", "美元、股票"], "Services PMI": ["Services PMI", "サービス業PMI", "服务业PMI"], "Service sector (bank, hotel, IT type kaam) achha chal raha hai — economy ka bada hissa yahi hai.": ["The service sector (bank, hotel, IT type work) is doing well — this is a big part of the economy.", "サービス部門（銀行、ホテル、ITのような仕事）は好調です — 経済の大きな部分がここです。", "服务业（银行、酒店、IT类工作）运行良好——这是经济的很大一部分。"], "Housing (Ghar Bikri)": ["Housing (Home Sales)", "住宅（住宅販売）", "住房（房屋销售）"], "Ghar ki bikri kamzor hai. Rate uncha hai isiliye log ghar lene se ruk rahe hain.": ["Home sales are weak. Rates are high, so people are holding back from buying homes.", "住宅販売は弱いです。金利が高いので、人々は家を買うのを控えています。", "房屋销售疲软。利率高，所以人们暂缓买房。"], "Recession Chance": ["Recession Chance", "景気後退の可能性", "衰退可能性"], "Mandi aane ka chance sirf 14% hai. Matlab abhi badi girne wali baat nahi hai.": ["The chance of a recession is only 14%. Meaning there is no big fall coming right now.", "景気後退の可能性は14%だけです。つまり今すぐ大きな下落はないということです。", "衰退的可能性只有14%。也就是说现在不会有大跌。"], "Geopolitical Tension": ["Geopolitical Tension", "地政学的緊張", "地缘政治紧张"], "Duniya me tension bahut zyada hai (82/100). Ladai-jhagde ki khabar market ko dara deti hai.": ["Tension in the world is very high (82/100). News of conflict scares the market.", "世界の緊張はとても高いです（82/100）。争いのニュースはマーケットを怖がらせます。", "世界局势非常紧张（82/100）。冲突消息会吓到市场。"], "Gold, Oil, Crypto": ["Gold, Oil, Crypto", "金、石油、暗号資産", "黄金、石油、加密货币"], "VIX (Dar Index)": ["VIX (Fear Index)", "VIX（恐怖指数）", "VIX（恐慌指数）"], "Dar ka meter beech me hai. Na panic hai, na bilkul be-fikri.": ["The fear meter is in the middle. No panic, and no complete carelessness either.", "恐怖メーターは真ん中です。パニックもなく、完全な油断もありません。", "恐慌指标在中间。既没有恐慌，也没有完全掉以轻心。"], "Dollar Index (DXY)": ["Dollar Index (DXY)", "ドル指数 (DXY)", "美元指数 (DXY)"], "Dollar mazboot hai. Dollar upar jaaye to crypto aur gold pe dabav aata hai, kyunki woh dollar me bikte hain.": ["The dollar is strong. When the dollar goes up, crypto and gold come under pressure, because they are sold in dollars.", "ドルは強いです。ドルが上がると暗号資産と金に圧力がかかります。ドルで売られているからです。", "美元强劲。美元上涨时，加密货币和黄金会承压，因为它们以美元计价出售。"], "Bond 10Y Yield": ["Bond 10Y Yield", "債券10年利回り", "债券10年期收益率"], "Sarkari bond pe lagbhag 5% mil raha hai bina risk ke. Phir bade player crypto jaisa risk kyun lein? Isiliye dabav hai.": ["Government bonds are giving almost 5% without risk. Then why would big players take crypto-like risk? That is why there is pressure.", "国債でリスクなしに約5%得られます。では大きなプレイヤーがなぜ暗号資産のようなリスクを取るでしょうか？だから圧力があるのです。", "政府债券几乎无风险就能给约5%。那大玩家为什么要冒加密货币那样的风险呢？这就是压力的来源。"], "Crypto, Gold, Stocks": ["Crypto, Gold, Stocks", "暗号資産、金、株式", "加密货币、黄金、股票"], "Event Calendar": ["Event Calendar", "イベントカレンダー", "事件日历"], "Kab kya aane wala hai,": ["What is coming, and when,", "何がいつ来るか、", "什么要来，什么时候来，"], "saaf saaf.": ["clearly.", "はっきりと。", "清清楚楚。"], "Kuch khabrein poora market hila deti hain. Ye aane wale bade events hain — date ke saath, simple matlab ke saath.": ["Some news shakes the whole market. These are the big upcoming events — with dates, and with simple meanings.", "一部のニュースはマーケット全体を揺らします。これがこれからの大きなイベントです — 日付とシンプルな意味付きで。", "有些消息会震动整个市场。这些是接下来的大事件——带日期，也带简单的意思。"], "24 Dec": ["24 Dec", "12月24日", "12月24日"], "25 Dec": ["25 Dec", "12月25日", "12月25日"], "30 Dec": ["30 Dec", "12月30日", "12月30日"], "31 Dec": ["31 Dec", "12月31日", "12月31日"], "8 Jan": ["8 Jan", "1月8日", "1月8日"], "13 Jan": ["13 Jan", "1月13日", "1月13日"], "27 Jan": ["27 Jan", "1月27日", "1月27日"], "US Market Early Close": ["US Market Early Close", "米国マーケット早期終了", "美国市场提前收盘"], "Christmas Eve": ["Christmas Eve", "クリスマスイブ", "平安夜"], "America ka market aaj jaldi band hoga. Halchal kam rahegi.": ["America's market will close early today. Movement will stay low.", "アメリカのマーケットは今日早く閉まります。動きは少なくなります。", "美国市场今天会提前收盘。波动会比较小。"], "Markets Band": ["Markets Closed", "マーケット休場", "市场休市"], "Christmas": ["Christmas", "クリスマス", "圣诞节"], "US, UK aur Europe ke markets band. Crypto chalta rahega, lekin volume patla hoga.": ["US, UK and Europe markets are closed. Crypto will keep running, but volume will be thin.", "米国、英国、ヨーロッパのマーケットは休場です。暗号資産は動き続けますが、出来高は薄くなります。", "美国、英国和欧洲市场休市。加密货币会继续交易，但成交量会很薄。"], "FOMC Minutes": ["FOMC Minutes", "FOMC議事録", "FOMC会议纪要"], "Bada Event": ["Big Event", "大きなイベント", "大事件"], "Fed ki meeting ki andar ki baat bahar aayegi — rate aage kya hoga, iska ishara milega.": ["The inside talk of the Fed meeting will come out — it will hint at what happens to rates next.", "Fed会議の内部の話が出てきます — 金利が次にどうなるかのヒントになります。", "美联储会议的内部讨论会公布——会暗示接下来利率会怎样。"], "US Jobless Claims": ["US Jobless Claims", "米国失業保険申請", "美国失业金申请"], "Medium": ["Medium", "中程度", "中等"], "America me kitne logon ne berozgari bhatta manga — economy ki sehat ka signal.": ["How many people in America claimed unemployment benefits — a signal of the economy's health.", "アメリカで何人が失業給付を申請したか — 経済の健康のサインです。", "美国有多少人申请了失业救济——这是经济健康状况的信号。"], "US Jobs Report": ["US Jobs Report", "米国雇用統計", "美国就业报告"], "Mahine ki sabse badi naukri wali report. Dollar, gold, crypto — sab hil sakta hai.": ["The month's biggest jobs report. Dollar, gold, crypto — everything can move.", "月で一番大きな雇用レポートです。ドル、金、暗号資産 — すべて動く可能性があります。", "本月最重要的就业报告。美元、黄金、加密货币——全都可能波动。"], "US CPI — Mehengai": ["US CPI — Inflation", "米国CPI — インフレ", "美国CPI——通胀"], "Mehengai badhi ya ghari? Isi se Fed ke rate ka andaza lagta hai.": ["Did inflation rise or fall? This is how the Fed's rate is guessed.", "インフレは上がったか下がったか？これでFedの金利が予想されます。", "通胀是升了还是降了？人们就是靠这个猜测美联储的利率。"], "FOMC Rate Decision": ["FOMC Rate Decision", "FOMC金利決定", "FOMC利率决定"], "Sabse Bada": ["The Biggest", "一番大きい", "最重要"], "Fed rate badhayega, ghataega ya wahi rakhega — poora market isi din ka intezaar karta hai.": ["Will the Fed raise rates, cut them, or keep them the same — the whole market waits for this day.", "Fedは金利を上げるか、下げるか、そのままか — マーケット全体がこの日を待っています。", "美联储会加息、降息还是保持不变——整个市场都在等这一天。"], "Laal wala = bada event, us din tez halchal ho sakti hai. Aise din jaldbazi nahi — pehle samjho, phir socho.": ["Red = big event, that day can see sharp movement. On such days, no rushing — first understand, then think.", "赤 = 大きなイベント、その日は激しい動きがあるかもしれません。そんな日は急がず — まず理解して、それから考えましょう。", "红色 = 大事件，那天可能有剧烈波动。这种日子不要着急——先理解，再思考。"], "Chart dekh ke darr lagta hai?": ["Does looking at a chart scare you?", "チャートを見ると怖いですか？", "看图表会让你害怕吗？"], "Wahi darr khatam karte hain.": ["Let's end that fear.", "その怖さを終わらせましょう。", "我们来结束这种恐惧。"], "Ek hi course. Salary wale bande ke liye, zero se. Na 50 course ki list, na confusion — bas step by step chart padhna, bilkul reels wale style me: real chart, haath se draw karke.": ["Just one course. For the salaried person, from zero. No list of 50 courses, no confusion — just reading charts step by step, exactly in the reels style: real charts, drawn by hand.", "コースは1つだけ。給料で働く人のために、ゼロから。50のコースのリストも混乱もなし — リールと同じスタイルで、実際のチャートを手で描きながら、ステップごとにチャートを読むだけです。", "只有一个课程。为拿工资的人准备，从零开始。没有50个课程的列表，没有困惑——就是一步一步读图表，完全是短视频里的风格：真实图表，亲手画出来。"], "Chhote lessons": ["Short lessons", "短いレッスン", "短课程"], "Har lesson chhota aur seedha. Lunch break me bhi ek concept clear ho jayega.": ["Every lesson is short and direct. Even in a lunch break, one concept will become clear.", "すべてのレッスンは短くて直接的です。昼休みでも1つの概念がクリアになります。", "每节课都短而直接。即使在午休时间，也能弄懂一个概念。"], "Hinglish me": ["In simple language", "シンプルな言葉で", "用简单的语言"], "Bhaari English nahi. Jaise dost samjhata hai, waise hi — BOS, Market Shift, Liquidity Sweep.": ["No heavy jargon. Just like a friend explains — BOS, Market Shift, Liquidity Sweep.", "難しい言葉はありません。友達が説明するように — BOS、Market Shift、Liquidity Sweep。", "没有难懂的术语。就像朋友讲解一样——BOS、Market Shift、Liquidity Sweep。"], "Mobile": ["Mobile", "モバイル", "手机"], "Phone par hi": ["Right on your phone", "スマホでそのまま", "就在手机上"], "Laptop ki zaroorat nahi. UPI se pay karo, course phone par turant khul jayega.": ["No laptop needed. Pay by UPI, and the course opens instantly on your phone.", "ノートパソコンは不要です。UPIで払えば、コースがスマホですぐ開きます。", "不需要笔记本电脑。用UPI付款，课程立刻在手机上打开。"], "Beginner · Sirf Crypto · Hinglish": ["Beginner · Crypto Only · Simple Language", "初心者 · 暗号資産のみ · シンプルな言葉", "新手 · 只讲加密货币 · 简单语言"], "Crypto Chart Basics — Salary Walo Ke Liye": ["Crypto Chart Basics — For Salaried People", "暗号資産チャートの基礎 — 給料で働く人のために", "加密货币图表基础——为拿工资的人准备"], "Candlestick kya hoti hai": ["What is a candlestick", "ローソク足とは何か", "什么是K线"], "— candle padhna seekho": ["— learn to read candles", "— ローソク足の読み方を学ぶ", "——学会读K线"], "FREE preview": ["FREE preview", "無料プレビュー", "免费预览"], "BOS aur Market Shift": ["BOS and Market Shift", "BOSとMarket Shift", "BOS和Market Shift"], "— trend kab sach me badalta hai": ["— when a trend really changes", "— トレンドが本当に変わる時", "——趋势什么时候真的改变"], "— bade player ka jaal pehchano": ["— spot the big player's trap", "— 大きなプレイヤーの罠を見抜く", "——识破大玩家的陷阱"], "Support, Resistance aur POI": ["Support, Resistance and POI", "サポート、レジスタンス、POI", "支撑、阻力和POI"], "— sahi jagah pehchano": ["— identify the right place", "— 正しい場所を見分ける", "——找到正确的位置"], "— paisa bachana hi pehli jeet hai": ["— saving money is the first win", "— お金を守ることが最初の勝利", "——保住钱就是第一场胜利"], "Compounding aur Plan": ["Compounding and Plan", "複利と計画", "复利和计划"], "— salary se system banao": ["— build a system from your salary", "— 給料からシステムを作る", "——用工资建立系统"], "example price": ["example price", "例の価格", "示例价格"], "Lifetime access, mobile pe dekho": ["Lifetime access, watch on mobile", "生涯アクセス、モバイルで視聴", "终身访问，在手机上看"], "UPI payment — PhonePe, GPay, Paytm": ["UPI payment — PhonePe, GPay, Paytm", "UPI決済 — PhonePe、GPay、Paytm", "UPI支付——PhonePe、GPay、Paytm"], "Payment clear = course turant khul gaya": ["Payment clear = course opens instantly", "支払い完了 = コースがすぐ開く", "付款完成 = 课程立刻打开"], "Course complete = Certificate": ["Course complete = Certificate", "コース修了 = 証明書", "课程完成 = 证书"], "Sirf crypto education, koi tip nahi": ["Crypto education only, no tips", "暗号資産の教育のみ、助言なし", "只做加密货币教育，没有喊单"], "Enroll Karo — UPI se →": ["Enroll — with UPI →", "申し込む — UPIで →", "报名——用UPI →"], "Demo flow hai — dabake dekho payment ka experience kaisa hoga. Asli paisa nahi katega.": ["This is a demo flow — tap and see what the payment experience will feel like. No real money will be charged.", "これはデモの流れです — 押して支払いの体験がどんな感じか見てください。本物のお金は引かれません。", "这是演示流程——点一下看看付款体验会是什么样。不会扣真钱。"], "Certificate Preview": ["Certificate Preview", "証明書プレビュー", "证书预览"], "Certificate of Completion": ["Certificate of Completion", "修了証明書", "结业证书"], "The Payroll Trader ki taraf se": ["From The Payroll Trader", "The Payroll Trader より", "来自 The Payroll Trader"], "Tumhara Naam": ["Your Name", "あなたの名前", "你的名字"], "ne": ["has completed", "は", "已完成"], "course complete kiya.": [".", "を修了しました。", "课程。"], "Student Login kaise kaam karega?": ["How will Student Login work?", "受講生ログインはどう動きますか？", "学员登录会如何运作？"], "Sawal sahi hai: login ID-password kahan aayega, student kahan login karega, aur tumhe (Noor ko) kaise pata chalega? Poora flow ye hai:": ["Good question: where will the login ID-password come from, where will the student log in, and how will you (Noor) know? Here is the full flow:", "良い質問です：ログインIDとパスワードはどこから来るのか、受講生はどこでログインするのか、そしてあなた（Noor）はどう知るのか？全体の流れはこうです：", "问得好：登录账号密码从哪里来、学员在哪里登录、你（Noor）又怎么知道？完整流程是这样的："], "Student pay karega": ["The student will pay", "受講生が支払います", "学员付款"], "Upar Enroll button se UPI payment. Payment ke time student apna": ["UPI payment from the Enroll button above. At payment time, the student will give their", "上の申し込みボタンからUPI決済。支払いの時、受講生は自分の", "通过上面的报名按钮用UPI付款。付款时，学员会提供自己的"], "WhatsApp number": ["WhatsApp number", "WhatsApp番号", "WhatsApp号码"], "dega — wahi uski pehchan hogi. Email/Gmail chahe to dusre option ke liye de sakta hai.": ["— that will be their identity. They can also give an Email/Gmail for the second option if they want.", "を出します — それが本人確認になります。希望すれば、2つ目の選択肢のためにメール/Gmailも出せます。", "——这就是他们的身份。如果愿意，也可以提供邮箱/Gmail作为第二个选项。"], "WhatsApp OTP se login": ["Login with WhatsApp OTP", "WhatsApp OTPでログイン", "用WhatsApp验证码登录"], "Payment clear hote hi system khud student ka account bana dega. Login ka sabse bada aur aasan tareeka": ["As soon as payment clears, the system itself will create the student's account. The biggest and easiest way to log in will be", "支払いが完了すると、システム自体が受講生のアカウントを作ります。ログインの一番大きくて簡単な方法は", "付款一完成，系统就会自动创建学员账号。最大、最简单的登录方式将是"], "WhatsApp number + OTP": ["WhatsApp number + OTP", "WhatsApp番号 + OTP", "WhatsApp号码 + 验证码"], "hoga — password yaad rakhne ki tension hi nahi. Email/Gmail dusra chhota option rahega.": ["— no tension of remembering a password at all. Email/Gmail will stay as the second, smaller option.", "です — パスワードを覚える心配はまったくありません。メール/Gmailは2つ目の小さな選択肢として残ります。", "——完全不用担心记密码。邮箱/Gmail会作为第二个较小的选项保留。"], "Yahi website pe login": ["Login on this very website", "このサイトでログイン", "就在这个网站登录"], "Student wapas isi website pe aayega, upar": ["The student will come back to this website, tap the", "受講生はこのサイトに戻ってきて、上の", "学员会回到这个网站，点击上方的"], "button dabayega, WhatsApp number daalega, OTP aayega, wahi daalte hi course khul jayega. Alag app ki zaroorat nahi.": ["button, enter their WhatsApp number, the OTP will arrive, and entering it opens the course. No separate app needed.", "ボタンを押し、WhatsApp番号を入れるとOTPが届き、それを入れるとコースが開きます。別のアプリは不要です。", "按钮，输入WhatsApp号码，验证码就会发来，输入后课程就打开了。不需要另外的App。"], "Tumhe sab dikhega": ["You will see everything", "すべて見えます", "你能看到一切"], "Tumhare paas ek": ["You will have an", "あなたには", "你会有一个"], "admin panel": ["admin panel", "管理パネル", "管理面板"], "hoga — kitne student aaye, kisne kitna pay kiya, kaun course dekh raha hai. Paisa seedha tumhare bank/UPI me, beech me koi nahi.": ["— how many students came, who paid how much, who is watching the course. Money goes straight to your bank/UPI, nobody in between.", "があります — 何人の受講生が来たか、誰がいくら払ったか、誰がコースを見ているか。お金は直接あなたの銀行/UPIに入り、間には誰もいません。", "——来了多少学员、谁付了多少钱、谁在看课程。钱直接进你的银行/UPI，中间没有别人。"], "Saara login data ek organized dashboard me": ["All login data in one organized dashboard", "すべてのログインデータを1つの整理されたダッシュボードに", "所有登录数据都在一个整齐的仪表盘里"], "Kaun kab login kiya, kisne WhatsApp se aaya, kisne email se, kisne course kharida aur kaun sirf free demo dekh raha hai —": ["Who logged in when, who came via WhatsApp, who via email, who bought the course and who is only watching the free demo —", "誰がいつログインしたか、誰がWhatsAppから来たか、誰がメールからか、誰がコースを買ったか、誰が無料デモだけ見ているか —", "谁什么时候登录、谁通过WhatsApp来、谁通过邮箱、谁买了课程、谁只在看免费演示——"], "sab kuch ek hi dashboard me saaf, organized list me dikhega.": ["everything will show in one dashboard, in a clean, organized list.", "すべてが1つのダッシュボードに、きれいで整理されたリストで表示されます。", "一切都会显示在一个仪表盘里，整齐有序的列表。"], "Idhar-udhar dhundhna nahi padega, ek nazar me poori class samajh aa jayegi.": ["No searching here and there — one glance and the whole class is clear.", "あちこち探す必要はありません — 一目でクラス全体が分かります。", "不用到处找——一眼就能看清整个班级。"], "Login demo dekho →": ["See the login demo →", "ログインデモを見る →", "看登录演示 →"], "Ye example website hai, isiliye login demo hai — asli ID-password yahan kaam nahi karega. Asli website me ye flow payment system (jaise Razorpay/TagMango free plan) se jud jayega.": ["This is an example website, so the login is a demo — a real ID-password will not work here. On the real website, this flow will connect to a payment system (like Razorpay/TagMango free plan).", "これは例のサイトなので、ログインはデモです — 本物のIDとパスワードはここでは動きません。実際のサイトでは、この流れは決済システム（Razorpay/TagMango無料プランのような）に接続されます。", "这是示例网站，所以登录是演示——真实的账号密码在这里用不了。在正式网站上，这个流程会连接到支付系统（比如Razorpay/TagMango免费版）。"], "Sawal jawab": ["Questions and answers", "質問と答え", "问答"], "Main bilkul beginner hoon, chalega?": ["I am a complete beginner, will it work?", "完全な初心者ですが、大丈夫ですか？", "我是完全的新手，可以吗？"], "Haan, course zero se shuru hota hai. Pehla lesson candlestick se hai — usse pehle kuch aana zaroori nahi.": ["Yes, the course starts from zero. The first lesson is the candlestick — you do not need to know anything before that.", "はい、コースはゼロから始まります。最初のレッスンはローソク足です — その前に何か知っている必要はありません。", "可以，课程从零开始。第一课是K线——在那之前不需要懂任何东西。"], "Payment kaise hoga?": ["How will payment happen?", "支払いはどうなりますか？", "怎么付款？"], "UPI se — PhonePe, GPay ya Paytm. Payment clear hote hi course tumhare phone par khul jayega, intezaar nahi karna padega.": ["By UPI — PhonePe, GPay or Paytm. As soon as payment clears, the course opens on your phone, no waiting.", "UPIで — PhonePe、GPay、Paytm。支払いが完了するとコースがスマホで開き、待つ必要はありません。", "用UPI——PhonePe、GPay或Paytm。付款一完成，课程就在你的手机上打开，不用等待。"], "Kya isme buy/sell ki tip milegi?": ["Will I get buy/sell tips in this?", "売買の助言はもらえますか？", "这里会给买卖建议吗？"], "Nahi. Ye sirf education hai — chart samajhna sikhaya jayega, tip nahi di jayegi. Profit ki koi guarantee nahi hoti, aur jo guarantee de, usse bachke rehna.": ["No. This is education only — you will be taught to understand charts, no tips will be given. There is no guarantee of profit, and stay away from anyone who guarantees it.", "いいえ。これは教育のみです — チャートの理解を教えますが、助言はしません。利益の保証はなく、保証する人からは離れてください。", "不会。这只是教育——会教你理解图表，不会给建议。没有任何利润保证，远离任何保证利润的人。"], "Indian share market sikhaya jayega?": ["Will the Indian share market be taught?", "インド株式市場は教えますか？", "会教印度股票市场吗？"], "Nahi. Sirf crypto concepts — Bitcoin, Ethereum, Gold ke chart. Indian market hum nahi sikhate.": ["No. Only crypto concepts — Bitcoin, Ethereum, Gold charts. We do not teach the Indian market.", "いいえ。暗号資産の概念のみ — Bitcoin、Ethereum、金のチャートです。インド市場は教えません。", "不会。只讲加密货币概念——Bitcoin、Ethereum、黄金的图表。我们不教印度市场。"], "Certificate milega?": ["Will I get a certificate?", "証明書はもらえますか？", "会给证书吗？"], "Haan. Course complete karne par tumhare naam ka certificate milega, upar preview dekh sakte ho.": ["Yes. On completing the course you will get a certificate in your name; you can see the preview above.", "はい。コースを修了するとあなたの名前の証明書がもらえます。上のプレビューを見てください。", "会。完成课程后你会得到写着你名字的证书，可以看上面的预览。"], "Free Tool · ₹ $ €": ["Free Tool · ₹ $ €", "無料ツール · ₹ $ €", "免费工具 · ₹ $ €"], "matlab growth par bhi growth. Apni rakam daalo, mahine ki growth chuno, dekho time ke saath kya banta hai. Symbol dabao — hisaab turant convert.": ["means growth on growth too. Enter your amount, choose monthly growth, and see what it becomes with time. Tap a symbol — the calculation converts instantly.", "は成長の上にさらに成長という意味です。金額を入れ、毎月の成長を選び、時間とともに何になるか見てください。記号を押すと計算がすぐ変換されます。", "意味着在增长之上再增长。输入你的金额，选择每月增长，看看随着时间会变成什么。点一下符号——计算立刻转换。"], "Currency": ["Currency", "通貨", "货币"], "Shuruaat ki rakam": ["Starting amount", "開始金額", "起始金额"], "Har mahine aur add? (optional)": ["Add more every month? (optional)", "毎月追加しますか？（任意）", "每月再加？（可选）"], "Har mahine growth": ["Growth every month", "毎月の成長", "每月增长"], "/mahina": ["/month", "/月", "/月"], "Kitne mahine?": ["How many months?", "何か月？", "多少个月？"], "Itne time baad hoga": ["After this time it will be", "この期間の後は", "经过这段时间后会变成"], "Tumne kul lagaya": ["You put in total", "あなたが入れた合計", "你总共投入"], "Compounding se badha": ["Grew from compounding", "複利で増えた分", "靠复利增长的部分"], "Ye example growth hai samjhane ke liye — asli market me har mahine fix growth ki": ["This is example growth to explain — in the real market, fixed growth every month has", "これは説明のための例の成長です — 実際のマーケットでは、毎月の固定成長に", "这是用来讲解的示例增长——在真实市场中，每月固定增长"], "koi guarantee nahi": ["no guarantee", "保証はありません", "没有任何保证"], "hoti, loss bhi hota hai. Conversion andaza rate par hai (₹83 ≈ $1, ₹90 ≈ €1).": ["and losses happen too. Conversion is at an approximate rate (₹83 ≈ $1, ₹90 ≈ €1).", "損失もあります。換算は概算レートです（₹83 ≈ $1、₹90 ≈ €1）。", "也会有亏损。换算使用近似汇率（₹83 ≈ $1，₹90 ≈ €1）。"], "Employee se trader tak": ["From employee to trader,", "従業員からトレーダーまでの", "从员工到交易者"], "ka safar.": ["the journey.", "旅。", "的旅程。"], "Main bhi salary wali duniya se aaya hoon. Isiliye yahan koi bhaari English nahi, koi dikhawa nahi — sirf chart aur paise ki samajh simple Hinglish me, taaki har salary wala banda apne paise ke baare me khud soch sake.": ["I also come from the salaried world. That is why there is no heavy jargon here, no show-off — just understanding of charts and money in simple language, so every salaried person can think about their own money themselves.", "私も給料で働く世界から来ました。だからここには難しい言葉も見せびらかしもありません — チャートとお金の理解をシンプルな言葉で、給料で働くすべての人が自分のお金について自分で考えられるように。", "我也来自拿工资的世界。所以这里没有难懂的术语，没有炫耀——只有用简单语言讲图表和金钱的理解，让每个拿工资的人都能自己思考自己的钱。"], "Instagram par roz ki reel dekho →": ["Watch the daily reel on Instagram →", "Instagramで毎日のリールを見る →", "在Instagram看每天的短视频 →"], "Disclaimer — pehle ye padho:": ["Disclaimer — read this first:", "免責事項 — まずこれを読んでください：", "免责声明——先读这个："], "Ye website sirf": ["This website is only for", "このサイトは", "这个网站只是为了"], "education": ["education", "教育", "教育"], "ke liye hai. Ye financial advice nahi hai, buy/sell ki tip nahi hai, aur profit ki koi guarantee nahi hai. Yahan sirf": [". This is not financial advice, not a buy/sell tip, and there is no guarantee of profit. Here only", "のためだけです。これは金融助言ではなく、売買の助言でもなく、利益の保証もありません。ここでは", "。这不是金融建议，不是买卖建议，也没有任何利润保证。这里只教"], "crypto": ["crypto", "暗号資産", "加密货币"], "concepts sikhaye jate hain — Indian share market nahi sikhaya jata. Market prices Delta Exchange ke 24 Dec 2026, 12:26 AM IST snapshot se hain. Paisa lagane se pehle apni research khud karo.": ["concepts are taught — the Indian share market is not taught. Market prices are from the Delta Exchange snapshot of 24 Dec 2026, 12:26 AM IST. Do your own research before putting in money.", "の概念だけを教えます — インド株式市場は教えません。マーケット価格は2026年12月24日 午前12:26 IST のDelta Exchangeスナップショットからです。お金を入れる前に自分で調べてください。", "概念——不教印度股票市场。市场价格来自2026年12月24日凌晨12:26 IST 的Delta Exchange快照。投入资金前请自己做研究。"], "WhatsApp number se login karo": ["Log in with your WhatsApp number", "WhatsApp番号でログイン", "用WhatsApp号码登录"], "Password yaad rakhne ki tension nahi. Apna WhatsApp number daalo —": ["No tension of remembering a password. Enter your WhatsApp number —", "パスワードを覚える心配はありません。WhatsApp番号を入れてください —", "不用担心记密码。输入你的WhatsApp号码——"], "OTP aayega": ["an OTP will arrive", "OTPが届きます", "验证码会发来"], ", wahi daalo, course turant khul jayega.": [", enter it, and the course opens instantly.", "、それを入れるとコースがすぐ開きます。", "，输入它，课程立刻打开。"], "OTP bhejo WhatsApp par →": ["Send OTP on WhatsApp →", "WhatsAppにOTPを送る →", "把验证码发到WhatsApp →"], "WhatsApp par aaya OTP": ["OTP received on WhatsApp", "WhatsAppに届いたOTP", "WhatsApp上收到的验证码"], "OTP daal ke course kholo →": ["Enter OTP and open the course →", "OTPを入れてコースを開く →", "输入验证码打开课程 →"], "ya": ["or", "または", "或"], "Email / Gmail se login (dusra option)": ["Log in with Email / Gmail (second option)", "メール / Gmailでログイン（2つ目の選択肢）", "用邮箱 / Gmail登录（第二个选项）"], "Email / Gmail (Login ID)": ["Email / Gmail (Login ID)", "メール / Gmail（ログインID）", "邮箱 / Gmail（登录账号）"], "Password": ["Password", "パスワード", "密码"], "Email se login karo →": ["Log in with email →", "メールでログイン →", "用邮箱登录 →"], "UPI se pay karo": ["Pay with UPI", "UPIで支払う", "用UPI付款"], "(example price)": ["(example price)", "（例の価格）", "（示例价格）"], "(example ID)": ["(example ID)", "（例のID）", "（示例ID）"], "PhonePe / GPay / Paytm kholo": ["Open PhonePe / GPay / Paytm", "PhonePe / GPay / Paytmを開く", "打开PhonePe / GPay / Paytm"], "UPI ID daalo, ₹999 pay karo": ["Enter the UPI ID, pay ₹999", "UPI IDを入れ、₹999を支払う", "输入UPI ID，支付₹999"], "Certificate pe naam": ["Name on the certificate", "証明書の名前", "证书上的名字"], "Demo payment complete karo ✓": ["Complete the demo payment ✓", "デモ支払いを完了する ✓", "完成演示付款 ✓"], "Ye sirf demo hai — asli paisa nahi katega.": ["This is only a demo — no real money will be charged.", "これはデモだけです — 本物のお金は引かれません。", "这只是演示——不会扣真钱。"], "Payment clear! Course khul gaya.": ["Payment clear! The course is open.", "支払い完了！コースが開きました。", "付款完成！课程已打开。"], "Asli website me yahan se tum seedha course dekhna shuru kar doge. Complete karne par aisa certificate milega:": ["On the real website, from here you will start watching the course directly. On completing it, you will get a certificate like this:", "実際のサイトでは、ここから直接コースを見始めます。修了するとこのような証明書がもらえます：", "在正式网站上，从这里你就可以直接开始看课程。完成后会得到这样的证书："], "Samajh gaya, band karo": ["Got it, close", "分かりました、閉じる", "明白了，关闭"], "Prev:": ["Prev:", "前回：", "前值："], "Forecast:": ["Forecast:", "予想：", "预测："], "India": ["India", "インド", "印度"], "US pointers hamesha khule rahenge. India dabao to India ke pointers US ke neeche khul jayenge — dono ek saath dikhenge. India dobara dabao to sirf India band ho jayega.": ["US pointers always stay open. Tap India and the India pointers open below the US ones — both visible together. Tap India again to close only India.", "USの指標は常時表示されます。インドを押すと、インドの指標がUSの下に開き、両方が一緒に表示されます。もう一度インドを押すと、インドだけが閉じます。", "美国指标始终显示。点印度，印度指标会在美国下方打开——两者同时可见。再点一次印度，只关闭印度。"], "Mehengai India (CPI)": ["India Inflation (CPI)", "インドのインフレ（CPI）", "印度通胀（CPI）"], "Interest Rate (RBI Repo)": ["Interest Rate (RBI Repo)", "金利（RBIレポレート）", "利率（RBI回购利率）"], "GDP Growth India": ["India GDP Growth", "インドGDP成長率", "印度GDP增长"], "Khaana Mehengai (Food Inflation)": ["Food Inflation (India)", "食品インフレ（インド）", "食品通胀（印度）"], "Rupee (USD/INR)": ["Rupee (USD/INR)", "ルピー（USD/INR）", "卢比（USD/INR）"], "Factory Production (IIP)": ["Factory Production (IIP)", "工場生産（IIP）", "工厂生产（IIP）"], "Forex Reserves": ["Forex Reserves (India)", "外貨準備（インド）", "外汇储备（印度）"], "Bank Credit Growth": ["Bank Credit Growth", "銀行貸出の伸び", "银行信贷增长"], "Nov 2026 me mehengai 6.17% hai, RBI ke 4% target se kaafi upar. Mehengai garam matlab RBI rate kam karne ki jaldi nahi karega.": ["Inflation in Nov 2026 is 6.17%, well above the RBI's 4% target. Hot inflation means the RBI will not rush to cut rates.", "2026年11月のインフレは6.17%で、RBIの目標4%を大きく上回っています。インフレが熱いうちは、RBIは利下げを急ぎません。", "2026年11月通胀为6.17%，远高于RBI 4%的目标。通胀火热意味着RBI不会急于降息。"], "RBI ka repo rate 6.00% hai — bankon ko udhaar mehenga, matlab loan bhi mehenga. Agli MPC meeting Feb 2027 me hai, wahi agla faisla hoga.": ["The RBI repo rate is 6.00% — borrowing is costly for banks, so loans are costly too. The next MPC meeting is in Feb 2027; that is where the next decision happens.", "RBIのレポレートは6.00%です — 銀行の借入が高く、ローンも高くなります。次のMPC会合は2027年2月で、そこで次の決定がされます。", "RBI回购利率为6.00%——银行借钱贵，贷款也就贵。下一次MPC会议在2027年2月，届时将作出下一个决定。"], "Q2 FY27 me India ki growth 7.9% rahi. Poore saal ka andaza bhi 7.1% se badha ke 7.5% kar diya gaya hai — economy tez chal rahi hai.": ["India grew 7.9% in Q2 FY27. The full-year estimate has also been raised from 7.1% to 7.5% — the economy is moving fast.", "インドはFY27第2四半期に7.9%成長しました。通年の見通しも7.1%から7.5%に引き上げられました — 経済は速く動いています。", "印度在FY27第二季度增长了7.9%。全年预测也从7.1%上调到7.5%——经济运行很快。"], "Khaane-peene ki cheezein 9.04% mehngi hui hain — yehi mehengai aam aadmi ko sabse zyada chubhti hai, aur CPI ko upar rakhti hai.": ["Food items are 9.04% costlier — this is the inflation that pinches the common person most, and it keeps CPI high.", "食品は9.04%高くなっています — これが一般の人に最も響くインフレで、CPIを高く保ちます。", "食品价格上涨了9.04%——这是最刺痛普通人的通胀，也让CPI居高不下。"], "Ek dollar ke badle ₹89.20 dene pad rahe hain — rupee kamzor hai. Rupee kamzor matlab bahar se aane wali cheez aur gold mehenga.": ["One dollar now costs ₹89.20 — the rupee is weak. A weak rupee makes imported goods and gold costlier.", "1ドルが₹89.20になっています — ルピーは弱いです。ルピーが弱いと輸入品と金が高くなります。", "现在1美元要₹89.20——卢比疲软。卢比疲软会让进口商品和黄金更贵。"], "Factoryon me production 5.2% badha hai. Factory chal rahi hai matlab naukri aur demand dono ko sahara mil raha hai.": ["Factory production is up 5.2%. Factories running means both jobs and demand are getting support.", "工場生産は5.2%増えています。工場が動いているということは、雇用と需要の両方が支えられているということです。", "工厂生产增长了5.2%。工厂在运转，意味着就业和需求都得到了支撑。"], "RBI ke paas $702 billion ka reserve hai — mushkil time ke liye rakha hua paisa. Reserve zyada matlab rupee ko girne se rokne ki taakat zyada.": ["The RBI holds $702 billion in reserves — money kept aside for hard times. Bigger reserves mean more strength to stop the rupee from falling.", "RBIは7020億ドルの外貨準備を持っています — 厳しい時のために取ってあるお金です。準備が多いほど、ルピーの下落を止める力は強くなります。", "RBI持有7020亿美元的外汇储备——这是为困难时期留的钱。储备越多，阻止卢比下跌的力量就越强。"], "Bank loan 11.4% ki raftaar se badh raha hai — na bahut tez, na ruka hua. Log aur company dono udhaar leke kaam badha rahe hain.": ["Bank loans are growing at 11.4% — not too fast, not stalled. Both people and companies are borrowing to grow their work.", "銀行ローンは11.4%のペースで増えています — 速すぎず、止まってもいません。人も会社も借りて仕事を広げています。", "银行贷款以11.4%的速度增长——不太快，也没停滞。个人和公司都在借钱扩大业务。"], "RBI Rate, Rupee, Gold": ["RBI Rate, Rupee, Gold", "RBI金利、ルピー、金", "RBI利率、卢比、黄金"], "Loan, Rupee, Gold": ["Loan, Rupee, Gold", "ローン、ルピー、金", "贷款、卢比、黄金"], "Rupee, Jobs, Market Mood": ["Rupee, Jobs, Market Mood", "ルピー、雇用、市場の雰囲気", "卢比、就业、市场情绪"], "CPI, RBI Rate, Ghar Budget": ["CPI, RBI Rate, Household Budget", "CPI、RBI金利、家計", "CPI、RBI利率、家庭预算"], "Gold, Import, Crypto": ["Gold, Import, Crypto", "金、輸入、暗号資産", "黄金、进口、加密货币"], "Jobs, GDP, Rupee": ["Jobs, GDP, Rupee", "雇用、GDP、ルピー", "就业、GDP、卢比"], "Rupee, Dollar": ["Rupee, Dollar", "ルピー、ドル", "卢比、美元"], "GDP, Jobs, Market Mood": ["GDP, Jobs, Market Mood", "GDP、雇用、市場の雰囲気", "GDP、就业、市场情绪"], "Data snapshot: US macro pointers 24 Dec 2026 ko liye gaye (source: public macro data, iitianmacro.ai/terminal par dikhne wale free pointers se liye gaye numbers); India pointers RBI/MOSPI ke Dec 2026 snapshot se hain. Ye live tick nahi hai — asli website me ye roz update hoga. Prev matlab pichli baar ka number, Forecast matlab aage ka andaza — dono har card me diye hain. Sentiment sirf mahaul batata hai, future nahi — ye buy/sell ki salah bilkul nahi hai.": ["Data snapshot: US macro pointers taken on 24 Dec 2026 (source: public macro data, numbers from the free pointers shown on iitianmacro.ai/terminal); India pointers are from the RBI/MOSPI Dec 2026 snapshot. This is not a live tick — on the real website this will update daily. Prev means the previous number, Forecast means the estimate ahead — both are given on every card. Sentiment only tells the mood, not the future — this is absolutely not buy/sell advice.", "データスナップショット：USマクロ指標は2026年12月24日に取得（出典：公開マクロデータ、iitianmacro.ai/terminal に表示される無料指標の数字）。インドの指標はRBI/MOSPIの2026年12月スナップショットからです。これはライブティックではありません — 実際のサイトでは毎日更新されます。前回は前回の数字、予想は今後の見通しです — どちらも全カードに入っています。センチメントは雰囲気を伝えるだけで、未来ではありません — 売買の助言では決してありません。", "数据快照：美国宏观指标取于2026年12月24日（来源：公开宏观数据，数字来自 iitianmacro.ai/terminal 上显示的免费指标）；印度指标来自RBI/MOSPI 2026年12月快照。这不是实时数据——在正式网站上会每日更新。前值是上一次的数字，预测是未来的估计——每张卡片上都有。情绪只说明氛围，不预测未来——这绝不是买卖建议。"]}, A={"Policy": ["Policy", "ポリシー", "政策"], "Language chuno — Hinglish, English, Japanese, Chinese": ["Choose language — Hinglish, English, Japanese, Chinese", "言語を選ぶ — Hinglish、English、日本語、中文", "选择语言——Hinglish、English、日本語、中文"], "Theme chuno — Dark Black ya Cream": ["Choose theme — Dark Black or Cream", "テーマを選ぶ — ダークブラックかクリーム", "选择主题——深黑或奶油色"], "Main": ["Main", "メイン", "主导航"], "Global Macro Bias dial: Mildly Bearish, 42 percent": ["Global Macro Bias dial: Mildly Bearish, 42 percent", "グローバル・マクロバイアスのダイヤル：やや弱気、42パーセント", "全球宏观偏向表盘：略偏看跌，42%"], "7 level scale, abhi Mildly Bearish par hai": ["7 level scale, currently at Mildly Bearish", "7段階スケール、現在はやや弱気", "7级刻度，当前为略偏看跌"], "Currency chuno": ["Choose currency", "通貨を選ぶ", "选择货币"], "Indian Rupees": ["Indian Rupees", "インドルピー", "印度卢比"], "US Dollar": ["US Dollar", "米ドル", "美元"], "Euro": ["Euro", "ユーロ", "欧元"], "Growth chart": ["Growth chart", "成長チャート", "增长图表"], "Student login demo": ["Student login demo", "受講生ログインデモ", "学员登录演示"], "UPI payment demo": ["UPI payment demo", "UPI決済デモ", "UPI付款演示"], "Band karo": ["Close", "閉じる", "关闭"], "WhatsApp number likho": ["Write your WhatsApp number", "WhatsApp番号を書いてください", "填写你的WhatsApp号码"], "OTP daalo": ["Enter OTP", "OTPを入れてください", "输入验证码"], "tumhara@email.com": ["your@email.com", "あなたの@email.com", "你的@email.com"], "Apna naam likho": ["Write your name", "名前を書いてください", "填写你的名字"], "US pointers hamesha, India neeche kholo ya band karo": ["US pointers always on, open or close India below", "USの指標は常時表示、インドを下に開く・閉じる", "美国指标始终显示，在下方打开或关闭印度"]}, TITLE={"hi": "The Payroll Trader — Crypto Chart Basics | Compounding Calculator", "en": "The Payroll Trader — Crypto Chart Basics | Compounding Calculator", "ja": "The Payroll Trader — 暗号資産チャートの基礎 | 複利計算機", "zh": "The Payroll Trader — 加密货币图表基础 | 复利计算器"}, DESC={"hi": "Salary walo ke liye crypto chart education simple Hinglish me. Market sentiment, BTC ETH Gold prices, event calendar aur free Compounding Calculator ₹ $ € me.", "en": "Crypto chart education for salaried people in simple language. Market sentiment, BTC ETH Gold prices, event calendar and a free Compounding Calculator in ₹ $ €.", "ja": "給料で働く人のための暗号資産チャート教育をシンプルな言葉で。マーケットセンチメント、BTC ETH 金の価格、イベントカレンダー、₹ $ € の無料複利計算機。", "zh": "为拿工资的人准备的加密货币图表教育，用简单的语言。市场情绪、BTC ETH 黄金价格、事件日历，以及 ₹ $ € 免费复利计算器。"};
+  var IDX={en:0,ja:1,zh:2};
+  var SKIP={finalSub:1,rateNote:1,loginMsg:1,certName:1,growthOut:1,monthsOut:1,yearsOut:1,finalAmt:1,totalIn:1,growthAmt:1};
+  function skipped(node){
+    for(var el=node.parentElement;el;el=el.parentElement){
+      if(el.id&&SKIP[el.id])return true;
+      if(el.tagName==='SCRIPT'||el.tagName==='STYLE')return true;
+    }
+    return false;
+  }
+  var nodes=[],walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  while(walker.nextNode()){
+    var n=walker.currentNode,key=n.nodeValue.replace(/\s+/g,' ').trim();
+    if(key&&!skipped(n))nodes.push({n:n,orig:n.nodeValue,key:key});
+  }
+  var attrs=[];
+  document.querySelectorAll('[aria-label],[placeholder]').forEach(function(el){
+    ['aria-label','placeholder'].forEach(function(a){
+      if(el.hasAttribute(a))attrs.push({el:el,a:a,orig:el.getAttribute(a)});
+    });
+  });
+  var meta=document.querySelector('meta[name="description"]');
+  function setLang(lang){
+    window.__tptLang=lang;
+    document.documentElement.lang=(lang==='zh'?'zh-CN':lang);
+    document.title=TITLE[lang]||TITLE.hi;
+    if(meta)meta.setAttribute('content',DESC[lang]||DESC.hi);
+    nodes.forEach(function(it){
+      if(lang==='hi'||!T[it.key]){it.n.nodeValue=it.orig;return;}
+      var lead=it.orig.match(/^\s*/)[0],trail=it.orig.match(/\s*$/)[0];
+      it.n.nodeValue=lead+T[it.key][IDX[lang]]+trail;
+    });
+    attrs.forEach(function(it){
+      it.el.setAttribute(it.a,(lang!=='hi'&&A[it.orig])?A[it.orig][IDX[lang]]:it.orig);
+    });
+    document.querySelectorAll('.lang-toggle button').forEach(function(b){
+      var on=b.getAttribute('data-lang')===lang;
+      b.classList.toggle('active',on);b.setAttribute('aria-pressed',on);
+    });
+    document.documentElement.classList.remove('i18n-pending');
+    document.dispatchEvent(new CustomEvent('tpt-lang',{detail:lang}));
+  }
+  document.querySelectorAll('.lang-toggle button').forEach(function(b){
+    b.addEventListener('click',function(){setLang(b.getAttribute('data-lang'));});
+  });
+  setLang(window.__tptLang||'hi');
+})();
+</script>
+<script>
+/* Theme toggle — Dark Black vs Cream (in-memory only) */
+(function(){
+  var dark=document.getElementById('themeDark'),cream=document.getElementById('themeCream');
+  function set(t){
+    document.documentElement.setAttribute('data-theme',t);
+    dark.classList.toggle('active',t==='dark');cream.classList.toggle('active',t==='cream');
+    dark.setAttribute('aria-pressed',t==='dark');cream.setAttribute('aria-pressed',t==='cream');
+  }
+  dark.addEventListener('click',function(){set('dark')});
+  cream.addEventListener('click',function(){set('cream')});
+})();
+
+/* Compounding calculator ₹ $ € — instant convert */
+(function(){
+  var RATES={INR:1,USD:83,EUR:90},SYM={INR:'₹',USD:'$',EUR:'€'},LOCALE={INR:'en-IN',USD:'en-US',EUR:'de-DE'};
+  var cur='INR';
+  var startEl=document.getElementById('startAmt'),monEl=document.getElementById('monthlyAmt'),
+      pctEl=document.getElementById('growthPct'),monEl2=document.getElementById('months');
+  function fmt(v){return SYM[cur]+Math.round(v).toLocaleString(LOCALE[cur]);}
+  function calc(){
+    var start=Math.max(0,parseFloat(startEl.value)||0),
+        monthly=Math.max(0,parseFloat(monEl.value)||0),
+        pct=parseFloat(pctEl.value),months=parseInt(monEl2.value,10);
+    document.getElementById('growthOut').textContent=(pct%1?pct.toFixed(1):pct)+'%';
+    document.getElementById('monthsOut').textContent=months;
+    var yrs=months/12;
+    var _yl={hi:' saal',en:' years',ja:'年',zh:'年'}[window.__tptLang||'hi'];document.getElementById('yearsOut').textContent=(yrs%1?yrs.toFixed(1):yrs)+_yl;
+    var bal=start,pts=[bal];
+    for(var i=0;i<months;i++){bal=(bal+monthly)*(1+pct/100);pts.push(bal);}
+    var totalIn=start+monthly*months;
+    document.getElementById('finalAmt').textContent=fmt(bal);
+    document.getElementById('totalIn').textContent=fmt(totalIn);
+    document.getElementById('growthAmt').textContent=fmt(bal-totalIn);
+    var _L=window.__tptLang||'hi';
+    document.getElementById('finalSub').innerHTML=
+      _L==='en'?months+' months, starting with '+fmt(start)+', adding '+fmt(monthly)+' every month at <b>'+pct+'% monthly growth</b>.':
+      _L==='ja'?months+'か月間、'+fmt(start)+'から始めて毎月'+fmt(monthly)+'を追加し、<b>月'+pct+'%の成長</b>の場合。':
+      _L==='zh'?months+'个月，从'+fmt(start)+'开始，每月再加'+fmt(monthly)+'，<b>每月增长'+pct+'%</b>。':
+      months+' mahine me '+fmt(start)+' se shuru karke, har mahine '+fmt(monthly)+' add aur <b>'+pct+'% growth</b> ke saath.';
+    document.getElementById('rateNote').textContent=
+      _L==='en'?'Rate is approximate: ₹83 ≈ $1, ₹90 ≈ €1. Tap a symbol and everything converts.':
+      _L==='ja'?'レートは概算です：₹83 ≈ $1、₹90 ≈ €1。記号を押すとすべて変換されます。':
+      _L==='zh'?'汇率是近似值：₹83 ≈ $1，₹90 ≈ €1。点一下符号，一切都会转换。':
+      'Rate andaza hai: ₹83 ≈ $1 · ₹90 ≈ €1. Symbol dabate hi sab convert ho jata hai.';
+    var max=Math.max.apply(null,pts.concat([1])),W=520,H=200,pad=14;
+    var line=pts.map(function(v,i){
+      var x=pad+(W-2*pad)*i/(pts.length-1||1),y=H-pad-(H-2*pad)*v/max;
+      return x.toFixed(1)+','+y.toFixed(1);
+    }).join(' ');
+    document.getElementById('growthChart').innerHTML=
+      '<polygon points="'+pad+','+(H-pad)+' '+line+' '+(W-pad)+','+(H-pad)+'" fill="rgba(227,179,65,.18)"/>'+
+      '<polyline points="'+line+'" fill="none" stroke="#e3b341" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
+  document.querySelectorAll('.cur-btn').forEach(function(b){
+    b.addEventListener('click',function(){
+      var next=b.getAttribute('data-cur');if(next===cur)return;
+      var f=RATES[cur]/RATES[next];
+      startEl.value=Math.round((parseFloat(startEl.value)||0)*f);
+      monEl.value=Math.round((parseFloat(monEl.value)||0)*f);
+      cur=next;
+      document.querySelectorAll('.cur-btn').forEach(function(x){x.classList.toggle('active',x===b)});
+      document.querySelectorAll('[data-sym]').forEach(function(s){s.textContent=SYM[cur]});
+      calc();
+    });
+  });
+  [startEl,monEl,pctEl,monEl2].forEach(function(el){el.addEventListener('input',calc)});
+  document.addEventListener('tpt-lang',calc);
+  calc();
+})();
+
+/* Login demo sheet — WhatsApp OTP primary, Email/Gmail secondary */
+(function(){
+  var wrap=document.getElementById('loginWrap'),msg=document.getElementById('loginMsg'),state='def';
+  var MSG={
+    def:{hi:'Ye demo hai — asli OTP ya login yahan nahi hoga. Asli website me WhatsApp par sach me OTP aayega.',
+         en:'This is a demo — no real OTP or login will happen here. On the real website, the OTP will truly arrive on WhatsApp.',
+         ja:'これはデモです — 本物のOTPやログインはここでは起きません。実際のサイトではOTPが本当にWhatsAppに届きます。',
+         zh:'这是演示——这里不会有真实的验证码或登录。在正式网站上，验证码会真的发到WhatsApp。'},
+    need:{hi:'Pehle apna WhatsApp number daalo, phir OTP aayega.',
+          en:'Enter your WhatsApp number first, then the OTP will come.',
+          ja:'まずWhatsAppの番号を入力してください。OTPが届きます。',
+          zh:'请先输入你的WhatsApp号码，然后验证码就会发来。'},
+    otp:{hi:'<b>Demo OTP bhej diya</b> — asli website me OTP tumhare WhatsApp par aayega. Yahan koi bhi number daal ke aage badho.',
+         en:'<b>Demo OTP sent</b> — on the real website the OTP will arrive on your WhatsApp. Here, enter any number to continue.',
+         ja:'<b>デモOTPを送信しました</b> — 実際のサイトではOTPがWhatsAppに届きます。ここでは任意の数字を入れて進んでください。',
+         zh:'<b>演示验证码已发送</b> — 在正式网站上，验证码会发到你的WhatsApp。这里输入任意数字即可继续。'},
+    done:{hi:'<b>Demo hai bhai</b> — asli website me yahi dabate hi tumhara course khul jayega, jahan chhoda tha wahi se.',
+          en:'<b>This is a demo</b> — on the real website, this opens your course right where you left off.',
+          ja:'<b>これはデモです</b> — 実際のサイトでは、ここからコースの続きが開きます。',
+          zh:'<b>这是演示</b> — 在正式网站上，点击这里就能从上次停下的地方继续看课程。'}
+  };
+  function render(){msg.innerHTML=(MSG[state]||MSG.def)[window.__tptLang||'hi'];}
+  document.addEventListener('tpt-lang',render);render();
+  document.querySelectorAll('[data-open-login]').forEach(function(b){b.addEventListener('click',function(){wrap.classList.add('open')})});
+  document.getElementById('loginClose').addEventListener('click',function(){wrap.classList.remove('open')});
+  wrap.addEventListener('click',function(e){if(e.target===wrap)wrap.classList.remove('open')});
+  document.getElementById('waOtpBtn').addEventListener('click',function(){
+    if(!document.getElementById('waNumber').value.trim()){state='need';render();return;}
+    document.getElementById('otpStep').classList.remove('hidden');
+    state='otp';render();
+    document.getElementById('waOtp').focus();
+  });
+  document.getElementById('waVerifyBtn').addEventListener('click',function(){state='done';render();});
+  var emailToggle=document.getElementById('emailToggle');
+  emailToggle.addEventListener('click',function(){
+    var step=document.getElementById('emailStep'),open=step.classList.toggle('hidden')===false;
+    emailToggle.setAttribute('aria-expanded',open);
+  });
+  document.getElementById('loginGo').addEventListener('click',function(){state='done';render();});
+})();
+
+/* Payment demo sheet */
+(function(){
+  var wrap=document.getElementById('sheetWrap');
+  function open(){wrap.classList.add('open');document.getElementById('payStep').classList.remove('hidden');document.getElementById('certStep').classList.add('hidden');}
+  function close(){wrap.classList.remove('open');}
+  document.getElementById('buyBtn').addEventListener('click',open);
+  document.getElementById('sheetClose').addEventListener('click',close);
+  document.getElementById('certClose').addEventListener('click',close);
+  wrap.addEventListener('click',function(e){if(e.target===wrap)close();});
+  function certFallback(){if(!window.__tptCertName){document.getElementById('certName').textContent={hi:'Tumhara Naam',en:'Your Name',ja:'あなたの名前',zh:'你的名字'}[window.__tptLang||'hi'];}}
+  document.addEventListener('tpt-lang',certFallback);certFallback();
+  document.getElementById('payDone').addEventListener('click',function(){
+    var name=document.getElementById('studentName').value.trim();
+    window.__tptCertName=name;document.getElementById('certName').textContent=name||({hi:'Tumhara Naam',en:'Your Name',ja:'あなたの名前',zh:'你的名字'}[window.__tptLang||'hi']);
+    document.getElementById('payStep').classList.add('hidden');
+    document.getElementById('certStep').classList.remove('hidden');
+  });
+})();
+
+/* Policy demo sheet — Privacy / Terms / Refund / Disclaimer */
+(function(){
+  var wrap=document.getElementById('policyWrap');
+  document.querySelectorAll('[data-policy]').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('[data-policy-body]').forEach(function(el){
+        el.classList.toggle('hidden',el.getAttribute('data-policy-body')!==b.getAttribute('data-policy'));
+      });
+      wrap.classList.add('open');
+    });
+  });
+  document.getElementById('policyClose').addEventListener('click',function(){wrap.classList.remove('open')});
+  wrap.addEventListener('click',function(e){if(e.target===wrap)wrap.classList.remove('open')});
+})();
+
+/* US hamesha khula; India tap par US ke neeche khulta/band hota hai, dono ek saath */
+(function(){
+  var usBtn=document.querySelector('.region-toggle button[data-region="us"]');
+  var indiaBtn=document.querySelector('.region-toggle button[data-region="in"]');
+  var us=document.getElementById('ptrsUS'),india=document.getElementById('ptrsIN');
+  var headUS=document.getElementById('headUS');
+  usBtn.addEventListener('click',function(){
+    us.classList.remove('hidden');
+    usBtn.classList.add('active');usBtn.setAttribute('aria-pressed','true');
+  });
+  indiaBtn.addEventListener('click',function(){
+    var open=india.classList.toggle('hidden')===false;
+    us.classList.remove('hidden');
+    headUS.classList.toggle('hidden',!open);
+    indiaBtn.classList.toggle('active',open);
+    indiaBtn.setAttribute('aria-pressed',open);
+    indiaBtn.setAttribute('aria-expanded',open);
+  });
+})();
+</script>
+</body>
+</html>

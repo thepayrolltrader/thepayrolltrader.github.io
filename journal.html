@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trading Journal — The Payroll Trader</title>
+<meta name="description" content="Minimalist trading journal — har trade likho, win rate aur total R khud banta hai. Data tumhare browser me save hota hai.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0a08;--card:#171310;--ink:#f5ecdc;--muted:#b8a888;--line:#33291d;--gold:#e3b341;--gold2:#f0c75e;--green:#3fae7a;--red:#e06a63}
+body.cream{--bg:#fdf6e9;--card:#fffaf0;--ink:#2a2118;--muted:#7a6a52;--line:#e8dcc4;--gold:#b9821e;--gold2:#b9821e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums lining-nums}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line)}
+.brand{font-weight:800;font-size:19px}.brand span{color:var(--gold)}
+h1{font-size:clamp(28px,6vw,42px);line-height:1.12;margin:26px 0 8px}
+h1 em{color:var(--gold);font-style:normal}
+.lead{color:var(--muted);line-height:1.65;margin:0 0 22px}
+button{font:inherit;cursor:pointer;min-height:44px}
+.toggle{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.stat b{display:block;font-size:26px}.stat span{color:var(--muted);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:18px 0}
+.card h2{margin:0 0 4px;font-size:20px}
+.note{color:var(--muted);font-size:13.5px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:460px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;min-height:44px}
+textarea{min-height:70px;resize:vertical}
+.full{grid-column:1/-1}
+.btn{background:var(--gold);color:#211a12;border:0;border-radius:999px;padding:12px 26px;font-weight:800}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:11px 20px;font-weight:700}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.trade{border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;background:var(--card)}
+.trade-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.trade-top b{font-size:17px}
+.pill{border-radius:999px;padding:3px 12px;font-size:12.5px;font-weight:800}
+.buy{background:rgba(63,174,122,.18);color:var(--green)}.sell{background:rgba(224,106,99,.18);color:var(--red)}
+.r-win{color:var(--green);font-weight:800}.r-loss{color:var(--red);font-weight:800}
+.meta{color:var(--muted);font-size:13.5px;line-height:1.7;margin-top:6px;word-break:break-word}
+.small-btn{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 14px;font-weight:700;min-height:38px}
+.empty{text-align:center;color:var(--muted);padding:34px 10px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">The Payroll <span>Trader</span> · Journal</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <a href="index.html" style="color:var(--gold2);font-weight:700;text-decoration:none;padding:10px 4px">← Website</a>
+    <button class="toggle" id="themeBtn" type="button">○ Cream</button>
+  </div>
+</header>
+
+<h1>Trade likho.<br><em>Galti pakdo. Sudhro.</em></h1>
+<p class="lead">Notebook jaisa simple journal — har trade ek page. Win rate, total R aur expectancy khud banta hai. Data sirf <b>tumhare browser</b> me save hota hai, kahin upload nahi hota.</p>
+
+<div class="stats">
+  <div class="stat"><b id="stTotal">0</b><span>Total trades</span></div>
+  <div class="stat"><b id="stWin">—</b><span>Win rate</span></div>
+  <div class="stat"><b id="stR">0R</b><span>Total R</span></div>
+  <div class="stat"><b id="stExp">—</b><span>Expectancy / trade</span></div>
+  <div class="stat"><b id="stAvgWin">—</b><span>Avg win</span></div>
+  <div class="stat"><b id="stAvgLoss">—</b><span>Avg loss</span></div>
+  <div class="stat"><b id="stPF">—</b><span>Profit factor (R)</span></div>
+  <div class="stat"><b id="stBest" style="font-size:19px;padding-top:5px">—</b><span>Best setup</span></div>
+</div>
+
+<div class="card">
+  <h2 id="formTitle">Naya trade likho</h2>
+  <p class="note">Entry, exit aur SL bharte hi Result R khud ban jayega. Planned RR = TP tak ka faasla ÷ SL tak ka faasla.</p>
+  <form id="jForm">
+    <div class="grid">
+      <div><label for="fDate">Date</label><input id="fDate" type="date" required></div>
+      <div><label for="fTime">Time (IST)</label><input id="fTime" type="time"></div>
+      <div><label for="fPair">Pair</label><input id="fPair" placeholder="BTCUSD" required></div>
+      <div><label for="fSide">Buy / Sell</label><select id="fSide"><option>Buy</option><option>Sell</option></select></div>
+      <div><label for="fSetup">Setup</label><input id="fSetup" placeholder="Liquidity sweep + MS"></div>
+      <div><label for="fTF">Timeframe</label><input id="fTF" placeholder="15m / 4H"></div>
+      <div><label for="fEntry">Entry price</label><input id="fEntry" type="number" step="any" inputmode="decimal"></div>
+      <div><label for="fExit">Exit price</label><input id="fExit" type="number" step="any" inputmode="decimal"></div>
+      <div><label for="fSL">Stop Loss (SL)</label><input id="fSL" type="number" step="any" inputmode="decimal"></div>
+      <div><label for="fTP">Take Profit (TP)</label><input id="fTP" type="number" step="any" inputmode="decimal"></div>
+      <div><label for="fRisk">Risk (₹)</label><input id="fRisk" type="number" step="any" inputmode="decimal" placeholder="500"></div>
+      <div><label for="fEmotion">Emotion</label><select id="fEmotion"><option>Calm</option><option>FOMO</option><option>Fear</option><option>Revenge</option><option>Greed</option><option>Bored</option><option>Confident</option></select></div>
+      <div><label for="fPlan">Plan follow kiya?</label><select id="fPlan"><option>Yes</option><option>No</option></select></div>
+      <div><label for="fMistake">Mistake</label><input id="fMistake" placeholder="SL move kiya / jaldi exit / none"></div>
+      <div><label for="fShot">Screenshot note / link</label><input id="fShot" placeholder="Chart screenshot ka note ya link"></div>
+      <div class="full"><label for="fLesson">Lesson — is trade se kya seekha?</label><textarea id="fLesson" placeholder="Ek line me saaf likho…"></textarea></div>
+    </div>
+    <div class="actions">
+      <button class="btn" type="submit" id="saveBtn">Trade save karo</button>
+      <button class="btn-ghost" type="button" id="cancelEdit" style="display:none">Edit cancel</button>
+      <button class="btn-ghost" type="button" id="exportBtn">CSV export</button>
+    </div>
+  </form>
+</div>
+
+<h2 style="margin:26px 0 4px">Mere trades</h2>
+<p class="note">Sabse naya upar. Edit ya delete kabhi bhi kar sakte ho.</p>
+<div id="list"></div>
+<p class="note" style="margin-top:26px">Journal sirf seekhne ke liye hai — ye buy/sell ki salah nahi hai. Browser data clear karne se journal bhi clear ho jayega, isliye time-time par CSV export kar lena.</p>
+</div>
+
+<script>
+(function(){
+var KEY='tpt-journal-v1',editId=null;
+var F=['Date','Time','Pair','Side','Setup','TF','Entry','Exit','SL','TP','Risk','Emotion','Plan','Mistake','Shot','Lesson'];
+function $(id){return document.getElementById(id);}
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||[];}catch(e){return[];}}
+function save(a){localStorage.setItem(KEY,JSON.stringify(a));}
+function num(v){var n=parseFloat(v);return isFinite(n)?n:null;}
+function calcR(t){
+  var e=num(t.Entry),x=num(t.Exit),sl=num(t.SL);
+  if(e==null||x==null||sl==null||e===sl)return null;
+  var dir=t.Side==='Sell'?-1:1;
+  return dir*(x-e)/Math.abs(e-sl);
+}
+function plannedRR(t){
+  var e=num(t.Entry),tp=num(t.TP),sl=num(t.SL);
+  if(e==null||tp==null||sl==null||e===sl)return null;
+  return Math.abs(tp-e)/Math.abs(e-sl);
+}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function fmtR(r){return r==null?'—':(r>=0?'+':'')+r.toFixed(2)+'R';}
+function render(){
+  var a=load().slice().sort(function(x,y){return (y.Date+y.Time).localeCompare(x.Date+x.Time);});
+  var rs=a.map(calcR).filter(function(r){return r!=null;});
+  var wins=rs.filter(function(r){return r>0;}),losses=rs.filter(function(r){return r<0;});
+  var totalR=rs.reduce(function(s,r){return s+r;},0);
+  $('stTotal').textContent=a.length;
+  $('stWin').textContent=rs.length?Math.round(wins.length/rs.length*100)+'%':'—';
+  $('stR').textContent=fmtR(rs.length?totalR:null);
+  $('stR').style.color=totalR>=0?'var(--green)':'var(--red)';
+  $('stExp').textContent=rs.length?fmtR(totalR/rs.length):'—';
+  $('stAvgWin').textContent=wins.length?fmtR(wins.reduce(function(s,r){return s+r;},0)/wins.length):'—';
+  $('stAvgLoss').textContent=losses.length?fmtR(losses.reduce(function(s,r){return s+r;},0)/losses.length):'—';
+  var gw=wins.reduce(function(s,r){return s+r;},0),gl=Math.abs(losses.reduce(function(s,r){return s+r;},0));
+  $('stPF').textContent=gl>0?(gw/gl).toFixed(2):(gw>0?'∞':'—');
+  var bySetup={};
+  a.forEach(function(t){var r=calcR(t);if(r==null||!t.Setup)return;bySetup[t.Setup]=(bySetup[t.Setup]||0)+r;});
+  var best=Object.keys(bySetup).sort(function(x,y){return bySetup[y]-bySetup[x];})[0];
+  $('stBest').textContent=best?best+' ('+fmtR(bySetup[best])+')':'—';
+  if(!a.length){$('list').innerHTML='<div class="empty">Abhi koi trade nahi likha.<br>Upar pehla trade likho — journal yahin se shuru hota hai.</div>';return;}
+  $('list').innerHTML=a.map(function(t){
+    var r=calcR(t),rr=plannedRR(t);
+    var meta=[t.Date+(t.Time?' · '+t.Time+' IST':''),t.TF?'TF '+t.TF:'',
+      t.Entry?'Entry '+t.Entry:'',t.Exit?'Exit '+t.Exit:'',t.SL?'SL '+t.SL:'',t.TP?'TP '+t.TP:'',
+      rr!=null?'Planned RR 1:'+rr.toFixed(2):'',t.Risk?'Risk ₹'+t.Risk:'',
+      'Emotion: '+t.Emotion,'Plan: '+t.Plan,
+      t.Mistake?'Mistake: '+t.Mistake:'',t.Shot?'Screenshot: '+t.Shot:'',t.Lesson?'Lesson: '+t.Lesson:''
+    ].filter(Boolean).map(esc).join(' · ');
+    return '<div class="trade"><div class="trade-top"><b>'+esc(t.Pair)+' <span class="pill '+(t.Side==='Sell'?'sell':'buy')+'">'+esc(t.Side)+'</span>'+(t.Setup?' · '+esc(t.Setup):'')+'</b>'+
+      '<span class="'+(r==null?'':r>=0?'r-win':'r-loss')+'">'+fmtR(r)+'</span></div>'+
+      '<div class="meta">'+meta+'</div>'+
+      '<div class="actions" style="margin-top:10px"><button class="small-btn" data-edit="'+t.id+'" type="button">Edit</button>'+
+      '<button class="small-btn" data-del="'+t.id+'" type="button">Delete</button></div></div>';
+  }).join('');
+  document.querySelectorAll('[data-edit]').forEach(function(b){b.addEventListener('click',function(){startEdit(b.getAttribute('data-edit'));});});
+  document.querySelectorAll('[data-del]').forEach(function(b){b.addEventListener('click',function(){
+    if(!confirm('Ye trade delete kar dein?'))return;
+    save(load().filter(function(t){return t.id!==b.getAttribute('data-del');}));render();
+  });});
+}
+function startEdit(id){
+  var t=load().filter(function(x){return x.id===id;})[0];if(!t)return;
+  editId=id;F.forEach(function(f){$('f'+f).value=t[f]||'';});
+  $('formTitle').textContent='Trade edit karo';$('saveBtn').textContent='Changes save karo';
+  $('cancelEdit').style.display='';window.scrollTo({top:0,behavior:'smooth'});
+}
+function resetForm(){
+  editId=null;$('jForm').reset();
+  $('fDate').value=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});
+  $('formTitle').textContent='Naya trade likho';$('saveBtn').textContent='Trade save karo';
+  $('cancelEdit').style.display='none';
+}
+$('jForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var t={id:editId||('t'+Date.now())};
+  F.forEach(function(f){t[f]=$('f'+f).value.trim();});
+  var a=load();
+  if(editId){a=a.map(function(x){return x.id===editId?t:x;});}else{a.push(t);}
+  save(a);resetForm();render();
+});
+$('cancelEdit').addEventListener('click',resetForm);
+$('exportBtn').addEventListener('click',function(){
+  var a=load();if(!a.length){alert('Pehle ek trade likho, phir export hoga.');return;}
+  var head=F.concat(['ResultR','PlannedRR']);
+  var rows=a.map(function(t){return head.map(function(h){
+    var v=h==='ResultR'?calcR(t):h==='PlannedRR'?plannedRR(t):t[h];
+    return '"'+String(v==null?'':v).replace(/"/g,'""')+'"';}).join(',');});
+  var blob=new Blob([head.join(',')+'\n'+rows.join('\n')],{type:'text/csv'});
+  var aEl=document.createElement('a');aEl.href=URL.createObjectURL(blob);
+  aEl.download='the-payroll-trader-journal.csv';aEl.click();URL.revokeObjectURL(aEl.href);
+});
+$('themeBtn').addEventListener('click',function(){
+  var cream=document.body.classList.toggle('cream');
+  $('themeBtn').textContent=cream?'● Dark Black':'○ Cream';
+  try{localStorage.setItem('tpt-journal-theme',cream?'cream':'dark');}catch(e){}
+});
+try{if(localStorage.getItem('tpt-journal-theme')==='cream'){document.body.classList.add('cream');$('themeBtn').textContent='● Dark Black';}}catch(e){}
+resetForm();render();
+})();
+</script>
+</body>
+</html>

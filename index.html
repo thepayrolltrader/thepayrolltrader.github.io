@@ -24,7 +24,31 @@
   }
 })();
 </script>
-<noscript><style>html.i18n-pending body{visibility:visible}</style></noscript>
+<noscript><style>html.i18n-pending body{visibility:visible}
+/* live price flash + sentiment refresh */
+.price,.t-price{transition:color .35s}
+.flash-up{color:var(--green)!important}.flash-down{color:var(--red)!important}
+.sent-refresh{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:14px 0 4px}
+.refresh-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold2);font-weight:800;font-size:14px}
+.refresh-btn .ric{display:inline-block;font-size:17px;line-height:1}
+.refresh-btn.spinning .ric{animation:ricSpin .8s linear infinite}
+@keyframes ricSpin{to{transform:rotate(360deg)}}
+.sent-updated{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+#needle{transform-box:view-box;transform-origin:200px 190px;transition:transform 1.1s cubic-bezier(.34,1.4,.64,1)}
+
+/* liquidation */
+.liq-toggle{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.liq-toggle button{padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:700}
+.liq-toggle button.active{background:var(--gold);border-color:var(--gold);color:#211a12}
+.liq-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.liq-grid{grid-template-columns:1fr}}
+.liq-card{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--card,transparent)}
+.liq-card h4{margin:0 0 4px;font-size:15px}
+.liq-big{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums lining-nums}
+.liq-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px dashed var(--line);font-variant-numeric:tabular-nums}
+.liq-bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 4px}
+.liq-bar i{display:block;height:100%;border-radius:99px}
+</style></noscript>
 <title>The Payroll Trader — Advanced Live Session | Compounding Calculator</title>
 <meta name="description" content="Sunday Advanced Price Action Live Session on Zoom — bilkul beginners ke liye nahi, basic se upar ka level. Saath me market sentiment, BTC ETH Gold prices, event calendar aur free Compounding Calculator ₹ $ € me.">
 <meta name="keywords" content="compounding calculator, power of compounding, advanced price action live session, crypto live class hindi, market sentiment">
@@ -378,6 +402,8 @@ details.ptr summary::-webkit-details-marker{display:none}
     <nav class="nav" aria-label="Main">
       <a href="#market">Market</a>
       <a href="#sentiment">Sentiment</a>
+      <a href="#liquidation">Liquidation</a>
+      <a href="journal.html" target="_blank" rel="noopener">Journal ↗</a>
       <a href="#sessions">Sessions</a>
       <a href="#calendar">Calendar</a>
       <a href="#course">Live Session</a>
@@ -422,20 +448,20 @@ details.ptr summary::-webkit-details-marker{display:none}
     <p class="lead">Bitcoin, Ethereum aur Gold — yahi teen poore mood ko bata dete hain. Neeche ke prices real hain, andaza nahi.</p>
 
     <div class="card rows">
-      <div class="row">
+      <div class="row" data-scan="BTCUSD">
         <div class="name">Bitcoin<small>BTC · Delta Exchange</small></div>
         <div class="right"><div class="price">$46,928</div><div class="chg">▲ +3.80% · 24 ghante</div></div>
       </div>
-      <div class="row">
+      <div class="row" data-scan="ETHUSD">
         <div class="name">Ethereum<small>ETH · Delta Exchange</small></div>
         <div class="right"><div class="price">$1,512</div><div class="chg">▲ +2.73% · 24 ghante</div></div>
       </div>
-      <div class="row">
+      <div class="row" data-scan="XAUTUSD">
         <div class="name">Gold<small>XAUT · Delta Exchange</small></div>
         <div class="right"><div class="price">$3,596.42</div><div class="chg">▲ +0.44% · 24 ghante</div></div>
       </div>
     </div>
-    <p class="note">Source: <b>Delta Exchange</b> · 24 Dec 2026, raat 12:26 IST ka snapshot. Ye live tick-by-tick price nahi hai — asli website me yahan live price chalega.</p>
+    <p class="note" id="livePriceNote">Source: <b>Delta Exchange India</b> · Mark price, live stream · <span id="livePriceTime">connect ho raha hai…</span></p>
 
     <!-- SENTIMENT: rich dial + saare pointers -->
     <div class="card meter" id="sentiment">
@@ -446,12 +472,13 @@ details.ptr summary::-webkit-details-marker{display:none}
         <path d="M172 36 A170 170 0 0 1 228 36" fill="none" stroke="#e3b341" stroke-width="26" stroke-linecap="round"/>
         <path d="M240 40 A170 170 0 0 1 298 66" fill="none" stroke="#7fb069" stroke-width="26" stroke-linecap="round"/>
         <path d="M310 78 A170 170 0 0 1 370 190" fill="none" stroke="#178a5c" stroke-width="26" stroke-linecap="round"/>
-        <g transform="rotate(-14.4 200 190)"><line x1="200" y1="190" x2="200" y2="62" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></g>
+        <g id="needle" transform="rotate(-14.4 200 190)"><line x1="200" y1="190" x2="200" y2="62" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></g>
         <circle cx="200" cy="190" r="13" fill="currentColor"/>
         <text x="18" y="212" font-size="14" font-weight="700" fill="#cf4a45">BEARISH</text>
         <text x="158" y="24" font-size="14" font-weight="700" fill="#b9821e">NEUTRAL</text>
         <text x="308" y="212" font-size="14" font-weight="700" fill="#178a5c">BULLISH</text>
       </svg>
+      <div class="sent-refresh"><button class="refresh-btn" id="sentRefresh" type="button" aria-label="Refresh sentiment"><span class="ric" aria-hidden="true">↻</span>Refresh</button><span class="sent-updated" id="sentUpdated">Live prices auto-refresh · Macro data: 24 Dec 2026 snapshot</span></div>
       <div class="verdict">Mildly <em style="color:var(--red)">Bearish</em> · 42%</div>
       <div class="score">Global Macro Bias — duniya bhar ki badi khabrein mila ke ek number</div>
       <div class="scale" aria-label="7 level scale, abhi Mildly Bearish par hai">
@@ -515,6 +542,36 @@ details.ptr summary::-webkit-details-marker{display:none}
   </section>
 
   <!-- CALENDAR: kab, kya, kyun -->
+
+
+  <!-- LIQUIDATION: live estimate -->
+  <section class="sec" id="liquidation">
+    <div class="eyebrow">Liquidation Levels · Live Estimate</div>
+    <h2>Price kahan jaye to<br><em>badi liquidation hogi?</em></h2>
+    <p class="lead">Upar short wale phanse hain, neeche long wale. Sabse bada cluster jahan hai, price aksar wahi kheenchta hai — ye raha live map, BTC aur ETH dono ka.</p>
+    <div class="liq-toggle" role="group" aria-label="Coin chuno">
+      <button data-liq-coin="BTC" class="active" aria-pressed="true">BTC</button>
+      <button data-liq-coin="ETH" aria-pressed="false">ETH</button>
+    </div>
+    <div class="liq-toggle" role="group" aria-label="Time window chuno">
+      <button data-liq-win="12" aria-pressed="false">12h</button>
+      <button data-liq-win="24" class="active" aria-pressed="true">24h</button>
+      <button data-liq-win="48" aria-pressed="false">48h</button>
+      <button class="refresh-btn" id="liqRefresh" type="button"><span class="ric" aria-hidden="true">↻</span>Refresh</button>
+    </div>
+    <p class="sent-updated" id="liqUpdated">Live data load ho raha hai…</p>
+    <div class="liq-grid" style="margin-top:12px">
+      <div class="liq-card"><h4 style="color:var(--red)">▲ Upar · Short Liquidation</h4>
+        <div class="liq-big" id="liqShortBig">—</div><div class="sent-updated" id="liqShortSub">load ho raha hai</div>
+        <div class="liq-bar"><i id="liqShortBar" style="background:var(--red);width:0%"></i></div>
+        <div id="liqShortRows"></div></div>
+      <div class="liq-card"><h4 style="color:var(--green)">▼ Neeche · Long Liquidation</h4>
+        <div class="liq-big" id="liqLongBig">—</div><div class="sent-updated" id="liqLongSub">load ho raha hai</div>
+        <div class="liq-bar"><i id="liqLongBar" style="background:var(--green);width:0%"></i></div>
+        <div id="liqLongRows"></div></div>
+    </div>
+    <p class="note">Ye <b>live estimate</b> hai — har baar page khulne par taaza open interest + taker buy/sell data se banta hai (source: OKX public data), har 60 second auto-refresh. Asli liquidation price koi exchange public nahi karta, isliye ye andaza hai, guarantee nahi. Cluster matlab wahan phanse hue traders ka size bada hai — price wahan jaye to forced buy/sell ki bheed lag sakti hai.</p>
+  </section>
 
   <!-- SESSIONS: India time me duniya kab khulti hai -->
   <section class="sec" id="sessions">
@@ -915,35 +972,67 @@ details.ptr summary::-webkit-details-marker{display:none}
   };
   function T(){return TXT[LANG]||TXT.hi;}
 
-  /* --- ticker --- */
-  var SYMS=['BTCUSD','ETHUSD','XAUTUSD'], lastOk=false;
-  function fmt(n){return '$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:n<10000?2:0,maximumFractionDigits:n<10000?2:0});}
-  function setTick(sym,price,chg){
+  /* --- live prices: Delta public WebSocket (mark price), REST fallback --- */
+  var SYMS=['BTCUSD','ETHUSD','XAUTUSD'], lastOk=false, lastMsgAt=0, ws=null, wsRetry=2000, prevPrice={};
+  function fmt(n){return '$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+  function istTime(){return new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit',second:'2-digit'});}
+  function flash(el,up){if(!el)return;el.classList.remove('flash-up','flash-down');void el.offsetWidth;el.classList.add(up?'flash-up':'flash-down');setTimeout(function(){el.classList.remove('flash-up','flash-down');},650);}
+  function setPrice(sym,price,chg){
+    if(!isFinite(price)||price<=0)return;
+    var up=prevPrice[sym]==null?chg>=0:price>=prevPrice[sym], changed=prevPrice[sym]!=null&&price!==prevPrice[sym];
+    prevPrice[sym]=price; lastOk=true; lastMsgAt=Date.now();
     document.querySelectorAll('[data-tick="'+sym+'"]').forEach(function(el){
-      el.querySelector('.t-price').textContent=fmt(price);
-      var c=el.querySelector('.t-chg'),up=chg>=0;
-      c.textContent=(up?'▲ +':'▼ ')+chg.toFixed(2)+'% · 24h';
-      c.className='t-chg '+(up?'t-up':'t-down');
+      var pe=el.querySelector('.t-price');pe.textContent=fmt(price);if(changed)flash(pe,up);
+      if(chg!=null&&isFinite(chg)){var c=el.querySelector('.t-chg'),cu=chg>=0;
+        c.textContent=(cu?'▲ +':'▼ ')+chg.toFixed(2)+'% · 24h';c.className='t-chg '+(cu?'t-up':'t-down');}
     });
+    document.querySelectorAll('[data-scan="'+sym+'"]').forEach(function(el){
+      var pe=el.querySelector('.price');pe.textContent=fmt(price);if(changed)flash(pe,up);
+      if(chg!=null&&isFinite(chg)){var c=el.querySelector('.chg'),cu=chg>=0;
+        c.textContent=(cu?'▲ +':'▼ ')+chg.toFixed(2)+'% · 24 ghante';c.style.color=cu?'var(--green)':'var(--red)';}
+    });
+    var u=document.getElementById('tickerUpdated');if(u)u.textContent=istTime()+' IST';
+    var lt=document.getElementById('livePriceTime');if(lt)lt.textContent='updated '+istTime()+' IST';
   }
-  function loadTicker(){
-    var jobs=SYMS.map(function(sym){
-      return fetch('https://api.india.delta.exchange/v2/tickers/'+sym)
+  function loadTickerREST(){
+    return Promise.all(SYMS.map(function(sym){
+      return fetch('https://api.india.delta.exchange/v2/tickers/'+sym,{cache:'no-store'})
         .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
-        .then(function(j){var d=j&&j.result;if(!d||d.close==null)throw new Error('no data');
-          setTick(sym,parseFloat(d.close),parseFloat(d.mark_change_24h||0));return true;})
+        .then(function(j){var d=j&&j.result;if(!d)throw new Error('no data');
+          setPrice(sym,parseFloat(d.mark_price||d.close),parseFloat(d.mark_change_24h));return true;})
         .catch(function(){return false;});
-    });
-    Promise.all(jobs).then(function(res){
-      var any=res.some(Boolean),u=document.getElementById('tickerUpdated');
-      if(any){lastOk=true;
-        u.textContent=new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit',second:'2-digit'})+' IST';
-      }else if(!lastOk){u.textContent=T().fail;
-        document.querySelectorAll('.t-chg').forEach(function(c){c.textContent='· 24h';});
-      }
+    }));
+  }
+  function connectWS(){
+    try{ws=new WebSocket('wss://public-socket.india.delta.exchange');}catch(e){return;}
+    ws.onopen=function(){wsRetry=2000;
+      ws.send(JSON.stringify({type:'subscribe',payload:{channels:[{name:'ticker',symbols:SYMS}]}}));};
+    ws.onmessage=function(ev){
+      var j;try{j=JSON.parse(ev.data);}catch(e){return;}
+      if(j.type!=='ticker'||!j.d)return;
+      j.d.forEach(function(d){setPrice(d.s,parseFloat(d.m),parseFloat(d.m24hc));});
+    };
+    ws.onclose=function(){ws=null;setTimeout(connectWS,wsRetry);wsRetry=Math.min(wsRetry*2,30000);};
+    ws.onerror=function(){try{ws.close();}catch(e){}};
+  }
+  loadTickerREST();connectWS();
+  setInterval(function(){if(Date.now()-lastMsgAt>12000)loadTickerREST();},5000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden){loadTickerREST();if(!ws)connectWS();}});
+
+  /* --- sentiment refresh --- */
+  var sentBtn=document.getElementById('sentRefresh'),sentUpd=document.getElementById('sentUpdated'),needle=document.getElementById('needle');
+  function refreshSentiment(){
+    if(sentBtn){sentBtn.classList.add('spinning');sentBtn.disabled=true;}
+    if(needle){needle.style.transform='rotate(-90deg)';
+      setTimeout(function(){needle.style.transform='rotate(-14.4deg)';},450);}
+    if(typeof updateSessions==='function')updateSessions();
+    return loadTickerREST().then(function(){
+      if(sentUpd)sentUpd.textContent='Refreshed '+istTime()+' IST · Live prices fresh · Macro data: 24 Dec 2026 snapshot';
+      if(sentBtn){sentBtn.classList.remove('spinning');sentBtn.disabled=false;}
     });
   }
-  loadTicker();setInterval(loadTicker,45000);
+  if(sentBtn)sentBtn.addEventListener('click',refreshSentiment);
+  setInterval(function(){if(!document.hidden)refreshSentiment();},60000);
 
   /* --- sessions (IST clock) --- */
   function istNow(){
@@ -980,7 +1069,7 @@ details.ptr summary::-webkit-details-marker{display:none}
   }
   updateSessions();setInterval(updateSessions,30000);
 
-  document.addEventListener('tpt-lang',function(e){LANG=e.detail||'hi';updateSessions();if(lastOk)loadTicker();});
+  document.addEventListener('tpt-lang',function(e){LANG=e.detail||'hi';updateSessions();loadTickerREST();});
 
   /* --- scroll reveal --- */
   if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -989,6 +1078,91 @@ details.ptr summary::-webkit-details-marker{display:none}
       if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.08});
     document.querySelectorAll('.sec,.hero').forEach(function(el){el.classList.add('reveal');io.observe(el);});
   }
+})();
+</script>
+
+<script>
+/* Liquidation estimate: OKX public OI + taker volume + candles, live per visitor */
+(function(){
+  var coin='BTC',win=24,cache={},busy=false;
+  var LEVS=[[10,.30],[25,.30],[50,.22],[75,.10],[100,.08]];
+  function $(id){return document.getElementById(id);}
+  function money(n){return n>=1e9?'$'+(n/1e9).toFixed(2)+'B':'$'+(n/1e6).toFixed(1)+'M';}
+  function price(n){return '$'+Number(n).toLocaleString('en-US',{maximumFractionDigits:n<10000?2:0,minimumFractionDigits:n<10000?2:0});}
+  function get(u){return fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(j){if(j.code!=='0')throw new Error(j.msg);return j.data;});}
+  function fetchCoin(c){
+    var inst=c+'-USDT-SWAP';
+    return Promise.all([
+      get('https://www.okx.com/api/v5/rubik/stat/contracts/open-interest-history?instId='+inst+'&period=1H'),
+      get('https://www.okx.com/api/v5/market/history-candles?instId='+inst+'&bar=1H&limit=60'),
+      get('https://www.okx.com/api/v5/rubik/stat/taker-volume?ccy='+c+'&instType=CONTRACTS&period=1H')
+    ]).then(function(res){
+      var oi={},ca={},tv={};
+      res[0].forEach(function(r){oi[r[0]]=parseFloat(r[3]);});
+      res[1].forEach(function(r){ca[r[0]]=parseFloat(r[4]);});
+      res[2].forEach(function(r){tv[r[0]]=[parseFloat(r[1]),parseFloat(r[2])];});
+      var ts=Object.keys(oi).filter(function(t){return ca[t]&&tv[t];}).sort(function(a,b){return b-a;});
+      return {ts:ts,oi:oi,ca:ca,tv:tv,price:ca[ts[0]],totalOI:oi[ts[0]]};
+    });
+  }
+  function compute(d,W){
+    var hrs=d.ts.slice(0,W),vol=0;hrs.forEach(function(t){vol+=d.tv[t][0]+d.tv[t][1];});
+    var buckets={long:{},short:{}};
+    hrs.forEach(function(t){
+      var lot=d.totalOI*(d.tv[t][0]+d.tv[t][1])/vol,b=d.tv[t][0],s=d.tv[t][1],ls=b/(b+s),entry=d.ca[t];
+      LEVS.forEach(function(lv){
+        var lev=lv[0],w=lv[1];
+        [['long',ls,entry*(1-(1/lev-0.005))],['short',1-ls,entry*(1+(1/lev-0.005))]].forEach(function(x){
+          var side=x[0],lp=x[2];
+          if(side==='long'&&lp>=d.price)return;
+          if(side==='short'&&lp<=d.price)return;
+          if(Math.abs(lp/d.price-1)>0.12)return;
+          var k=Math.round(lp/(d.price*0.0025));
+          buckets[side][k]=(buckets[side][k]||0)+lot*x[1]*w;
+        });
+      });
+    });
+    function top(side){
+      return Object.keys(buckets[side]).map(function(k){return {p:k*d.price*0.0025,v:buckets[side][k]};})
+        .sort(function(a,b){return b.v-a.v;}).slice(0,3);
+    }
+    return {long:top('long'),short:top('short')};
+  }
+  function render(){
+    var d=cache[coin];if(!d)return;
+    var r=compute(d,win),maxV=Math.max(r.long[0]?r.long[0].v:0,r.short[0]?r.short[0].v:0,1);
+    [['Short',r.short],['Long',r.long]].forEach(function(x){
+      var name=x[0],rows=x[1],big=rows[0];
+      $('liq'+name+'Big').textContent=big?price(big.p):'—';
+      $('liq'+name+'Sub').textContent=big?(money(big.v)+' phansa hai · price se '+((big.p/d.price-1)*100).toFixed(2)+'% '+(name==='Short'?'upar':'neeche')):'data nahi mila';
+      $('liq'+name+'Bar').style.width=big?Math.round(big.v/maxV*100)+'%':'0%';
+      $('liq'+name+'Rows').innerHTML=rows.slice(1).map(function(row){
+        return '<div class="liq-row"><span>'+price(row.p)+'</span><span>'+money(row.v)+' · '+((row.p/d.price-1)*100).toFixed(2)+'%</span></div>';
+      }).join('');
+    });
+    $('liqUpdated').textContent=coin+' · '+win+'h window · abhi ka price '+price(d.price)+' · updated '+new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit',second:'2-digit'})+' IST · har 60s auto-refresh';
+  }
+  function load(force){
+    if(busy)return;busy=true;
+    var btn=$('liqRefresh');if(btn)btn.classList.add('spinning');
+    var jobs=['BTC','ETH'].map(function(c){
+      if(cache[c]&&!force)return Promise.resolve();
+      return fetchCoin(c).then(function(d){cache[c]=d;});
+    });
+    Promise.all(jobs).then(render).catch(function(){
+      $('liqUpdated').textContent='Live data abhi nahi aaya — Refresh dabao, dobara try hoga.';
+    }).then(function(){busy=false;if(btn)btn.classList.remove('spinning');});
+  }
+  document.querySelectorAll('[data-liq-coin]').forEach(function(b){b.addEventListener('click',function(){
+    coin=b.getAttribute('data-liq-coin');
+    document.querySelectorAll('[data-liq-coin]').forEach(function(x){x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',x===b);});
+    render();});});
+  document.querySelectorAll('[data-liq-win]').forEach(function(b){b.addEventListener('click',function(){
+    win=+b.getAttribute('data-liq-win');
+    document.querySelectorAll('[data-liq-win]').forEach(function(x){x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',x===b);});
+    render();});});
+  var rb=$('liqRefresh');if(rb)rb.addEventListener('click',function(){load(true);});
+  load(false);setInterval(function(){if(!document.hidden)load(true);},60000);
 })();
 </script>
 </body>

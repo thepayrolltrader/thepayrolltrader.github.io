@@ -1460,5 +1460,11 @@ function u(){t=false;b.classList.toggle('show',window.scrollY>600);}
 window.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{passive:true});u();
 b.addEventListener('click',function(){var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:r?'auto':'smooth'});});})();
 </script>
+<script>
+/* Visitor counter: halka, async, ek session me ek baar. Koi cookie/personal data nahi. */
+(function(){try{var k='tpt-counted-home-visits';if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
+var go=function(){fetch('https://api.counterapi.dev/v1/thepayrolltrader-github-io/home-visits/up',{mode:'no-cors',keepalive:true}).catch(function(){});};
+if('requestIdleCallback' in window)requestIdleCallback(go,{timeout:3000});else setTimeout(go,1500);}catch(e){}})();
+</script>
 </body>
 </html>

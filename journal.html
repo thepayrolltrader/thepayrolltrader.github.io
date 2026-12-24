@@ -238,8 +238,8 @@ b.addEventListener('click',function(){var r=window.matchMedia('(prefers-reduced-
 </script>
 <script>
 /* Visitor counter: halka, async, ek session me ek baar. Koi cookie/personal data nahi. */
-(function(){try{var k='tpt-counted-journal-visits';if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
-var go=function(){fetch('https://api.counterapi.dev/v1/thepayrolltrader-github-io/journal-visits/up',{mode:'no-cors',keepalive:true}).catch(function(){});};
+(function(){try{var k='tpt-counted2-journal-visits';if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
+var go=function(){fetch('https://abacus.jasoncameron.dev/hit/thepayrolltrader-github-io/journal-visits',{mode:'cors',cache:'no-store',keepalive:true}).catch(function(){});};
 if('requestIdleCallback' in window)requestIdleCallback(go,{timeout:3000});else setTimeout(go,1500);}catch(e){}})();
 </script>
 </body>

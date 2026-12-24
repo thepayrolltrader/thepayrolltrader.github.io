@@ -24,7 +24,8 @@
   }
 })();
 </script>
-<noscript><style>html.i18n-pending body{visibility:visible}</style></noscript>
+<noscript><style>html.i18n-pending body{visibility:visible}
+</style></noscript>
 <title>The Payroll Trader — Compounding Calculator, Market Sentiment, Liquidation Levels</title>
 <meta name="description" content="Free compounding calculator, market sentiment today, BTC ETH liquidation levels, economic calendar aur Sunday Advanced Price Action Live Session — simple Hinglish me.">
 <meta name="keywords" content="compounding calculator, power of compounding calculator, market sentiment today, crypto market sentiment, BTC liquidation levels, ETH liquidation levels, liquidation levels, economic calendar, upcoming market news, advanced price action live session, price action course hindi, trading journal, The Payroll Trader, Noor Bezul Hasan">
@@ -476,6 +477,81 @@ details.ptr summary::-webkit-details-marker{display:none}
 #toTop{position:fixed;right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));width:40px;height:40px;border-radius:50%;border:1px solid var(--gold);background:var(--gold);color:#111;font-size:17px;font-weight:800;line-height:1;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .25s ease,transform .25s ease,background .2s ease;z-index:60;-webkit-tap-highlight-color:transparent}
 #toTop.show{opacity:.1;pointer-events:auto;transform:none}
 #toTop:hover,#toTop:focus-visible,#toTop:active{opacity:1}
+/* ===== Desktop full-width redesign (24 Dec) + sentiment cards + heatmap ===== */
+.liq-heat-grid{display:grid;gap:16px}
+.liq-key{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);border-radius:14px;padding:16px;color:#f5eeda}
+.liq-key h5{margin:0 0 10px;font-size:14px;letter-spacing:.04em}
+.liq-key .khead{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin:12px 0 6px}
+.liq-key .khead.s{color:#ff8a8a}.liq-key .khead.l{color:#3ddc97}
+.krow{display:grid;grid-template-columns:74px 1fr auto;gap:9px;align-items:center;padding:5px 0;font-size:13px;font-variant-numeric:tabular-nums}
+.krow .kp{font-weight:800}.krow .kv{text-align:right;color:#cfc8b8}.krow .kv b{color:#fff}
+.ktrack{height:7px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.ktrack i{display:block;height:100%;border-radius:99px}
+.liq-overview{margin-top:14px;border-top:1px solid rgba(255,255,255,.12);padding-top:12px;font-size:13px;color:#cfc8b8;line-height:1.7}
+.liq-overview b{color:#fff;font-size:16px}
+.ov-bar{display:flex;height:10px;border-radius:99px;overflow:hidden;margin:8px 0}
+.ov-bar i{display:block;height:100%}
+@media(min-width:720px){
+  .ptrs{grid-template-columns:repeat(2,1fr);gap:14px}
+  details.ptr{background:var(--card);border:1px solid var(--line)}
+  details.ptr summary{grid-template-columns:1fr auto;grid-template-areas:"name tag" "val val";padding:18px 18px 4px;cursor:default;row-gap:10px}
+  .ptr .info-i{display:none}
+  .ptr .pname{font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+  .ptr .pname::after{content:"LIVE";margin-left:8px;background:var(--green-soft);color:var(--green);font-size:9.5px;font-weight:800;letter-spacing:.1em;padding:3px 8px;border-radius:999px;vertical-align:2px}
+  .ptr .pval{font-size:28px;font-weight:800;text-align:left}
+  .ptr .tag{justify-self:end;align-self:start}
+  .ptr-body{display:block!important;padding:8px 18px 18px;font-size:13.5px}
+  .ptr-body .pf{font-size:12.5px;color:var(--muted);gap:12px}
+  .ptr-body .pf b{color:var(--ink)}
+}
+@media(min-width:1024px){
+  .wrap{max-width:1440px;padding:0 40px}
+  .sec{padding:84px 0 10px}
+  .sec h2{font-size:clamp(36px,3.4vw,48px)}
+  .lead{max-width:780px;font-size:17px}
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;column-gap:56px;align-items:center;padding:72px 0 28px}
+  .hero .eyebrow,.hero h1,.hero .sub,.hero-cta,.hero .trust{grid-column:1}
+  .hero h1{font-size:clamp(46px,3.9vw,60px)}
+  .hero .sub{max-width:620px}
+  .hero-chart{grid-column:2;grid-row:1/span 5;max-width:none;margin-top:0}
+  #market>.rows{display:grid;grid-template-columns:repeat(3,1fr)}
+  #market>.rows .row{border-top:none;border-left:1px solid var(--line);padding:28px}
+  #market>.rows .row:first-child{border-left:none}
+  #market .row .price{font-size:32px}
+  .meter{padding:40px 48px}
+  .gauge{max-width:520px}
+  .scale,.scale-labels{max-width:860px;margin-left:auto;margin-right:auto}
+  .sess-grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  #calendar .rows{display:grid;grid-template-columns:1fr 1fr}
+  #calendar .cal-row{border-top:1px solid var(--line)}
+  #calendar .cal-row:nth-child(-n+2){border-top:none}
+  #calendar .cal-row:nth-child(even){border-left:1px solid var(--line)}
+  .course-card{display:grid;grid-template-columns:1.5fr 1fr}
+  .topics{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}
+  .liq-coin-toggle{max-width:640px}
+  .liq-heat-grid{grid-template-columns:minmax(0,1fr) 330px;align-items:start}
+  #liqHeatCanvas{height:460px}
+  .about{padding:48px}
+  .nav{justify-content:flex-start}
+}
+@media(max-width:719px){#liqHeatCanvas{height:380px}}
+
+@media(min-width:1280px){.ptrs{grid-template-columns:repeat(4,1fr)}}
+/* desktop sidebar (IITian-style layout, apna design) */
+@media(min-width:1024px){
+  body{padding-left:238px}
+  html{scroll-padding-top:64px}
+  .topbar{position:fixed;left:0;top:0;bottom:0;width:238px;border-bottom:none;border-right:1px solid var(--line);overflow-y:auto;backdrop-filter:none}
+  .topbar .wrap{padding:22px 18px;max-width:none}
+  .topbar-in{flex-direction:column;align-items:flex-start;gap:18px;padding:0 0 18px}
+  .brand{font-size:19px;line-height:1.3;white-space:normal}
+  .lang-toggle,.theme-toggle{flex-wrap:wrap}
+  .nav{flex-direction:column;align-items:stretch;gap:2px;padding:14px 0 0;border-top:1px solid var(--line)}
+  .nav a{padding:11px 12px;border-radius:10px;font-size:14px}
+  .nav a:hover{background:var(--bg2);color:var(--gold)}
+  .ticker{position:sticky;top:0;z-index:39}
+  main.wrap{max-width:1440px}
+}
 </style>
 </head>
 <body>
@@ -688,7 +764,10 @@ details.ptr summary::-webkit-details-marker{display:none}
     <div class="liq-heat-panel" id="liqHeatPanel" hidden>
       <h4 id="liqHeatTitle">Liquidity Heatmap</h4>
       <p class="hn" id="liqHeatNote">Chamkeela peela/narangi = wahan sabse zyada liquidation phansa hai. Beech ki sunehri line = abhi ka price.</p>
-      <canvas id="liqHeatCanvas" role="img" aria-label="Liquidity heatmap graph"></canvas>
+      <div class="liq-heat-grid">
+        <canvas id="liqHeatCanvas" role="img" aria-label="Liquidity heatmap graph"></canvas>
+        <aside class="liq-key" id="liqKeyLevels" aria-label="Key liquidation levels"></aside>
+      </div>
     </div>
     <p class="note">Ye <b>live estimate</b> hai — har baar page khulne par taaza open interest + taker buy/sell data se banta hai (source: live exchange public data — Gate.io / Binance / OKX, jo uss time chale), har 60 second auto-refresh. CoinGlass jaisa asli heatmap free live nahi milta aur asli liquidation price koi exchange public nahi karta — isliye ye live estimate hai, guarantee nahi. Cluster matlab wahan phanse hue traders ka size bada hai — price wahan jaye to forced buy/sell ki bheed lag sakti hai.</p>
   </section>
@@ -1296,8 +1375,8 @@ details.ptr summary::-webkit-details-marker{display:none}
     var la=all('long'),sa=all('short');
     return {long:la.slice(0,3),short:sa.slice(0,3),longAll:la,shortAll:sa};
   }
-  var L={hi:{magnet:'sabse bada magnet',summary:function(c,p,u,d){return 'Price abhi '+p+'. Upar bada short cluster '+u+', neeche bada long '+d+'.';},marker:'ABHI KA PRICE',updated:'updated',auto:'har 60s auto-refresh',src:'source',win:'window',fail:'Live data abhi nahi aaya — Refresh dabao, dobara try hoga.',loading:'live load ho raha hai…',live:'LIVE price',colDist:'Doori · points + %',colBar:'Bar = kul liquidation',colCum:'Kul liquidate hoga',upHead:'▲ Upar gaya to · Short liquidate honge',downHead:'▼ Neeche gaya to · Long liquidate honge',shortLiq:'short liquidate',longLiq:'long liquidate',heatNote:'Chamkeela peela/narangi = wahan sabse zyada liquidation phansa hai. Beech ki sunehri line = abhi ka price. Upar short, neeche long.'},
-    en:{magnet:'biggest magnet',summary:function(c,p,u,d){return 'Price now '+p+'. Big short cluster above at '+u+', big long below at '+d+'.';},marker:'PRICE NOW',updated:'updated',auto:'auto-refresh every 60s',src:'source',win:'window',fail:'Live data did not arrive — press Refresh to retry.',loading:'loading live…',live:'LIVE price',colDist:'Distance · points + %',colBar:'Bar = total liquidation',colCum:'Total liquidated',upHead:'▲ If price rises · Shorts liquidate',downHead:'▼ If price falls · Longs liquidate',shortLiq:'shorts liquidate',longLiq:'longs liquidate',heatNote:'Bright yellow/orange = the most liquidation trapped there. Gold line in the middle = current price. Shorts above, longs below.'},
+  var L={hi:{magnet:'sabse bada magnet',summary:function(c,p,u,d){return 'Price abhi '+p+'. Upar bada short cluster '+u+', neeche bada long '+d+'.';},marker:'ABHI KA PRICE',updated:'updated',auto:'har 60s auto-refresh',src:'source',win:'window',fail:'Live data abhi nahi aaya — Refresh dabao, dobara try hoga.',loading:'live load ho raha hai…',live:'LIVE price',colDist:'Doori · points + %',colBar:'Bar = kul liquidation',colCum:'Kul liquidate hoga',upHead:'▲ Upar gaya to · Short liquidate honge',downHead:'▼ Neeche gaya to · Long liquidate honge',shortLiq:'short liquidate',longLiq:'long liquidate',heatNote:'Chamkeela peela/narangi = wahan sabse zyada liquidation phansa hai. Safed line = price ka recent raasta, sunehri tag = abhi ka price. Upar short, neeche long. Ye live estimate hai.'},
+    en:{magnet:'biggest magnet',summary:function(c,p,u,d){return 'Price now '+p+'. Big short cluster above at '+u+', big long below at '+d+'.';},marker:'PRICE NOW',updated:'updated',auto:'auto-refresh every 60s',src:'source',win:'window',fail:'Live data did not arrive — press Refresh to retry.',loading:'loading live…',live:'LIVE price',colDist:'Distance · points + %',colBar:'Bar = total liquidation',colCum:'Total liquidated',upHead:'▲ If price rises · Shorts liquidate',downHead:'▼ If price falls · Longs liquidate',shortLiq:'shorts liquidate',longLiq:'longs liquidate',heatNote:'Bright yellow/orange = the most liquidation trapped there. White line = recent price path, gold tag = current price. Shorts above, longs below. Live estimate.'},
     ja:{magnet:'最大のマグネット',summary:function(c,p,u,d){return '現在価格 '+p+'。上の大きなショートは '+u+'、下の大きなロングは '+d+'。';},marker:'現在の価格',updated:'更新',auto:'60秒ごとに自動更新',src:'ソース',win:'ウィンドウ',fail:'ライブデータが届きません — 更新を押してください。',loading:'ライブ読み込み中…',live:'ライブ価格',colDist:'距離 · ポイント + %',colBar:'バー = 合計清算',colCum:'合計清算額',upHead:'▲ 上がると · ショート清算',downHead:'▼ 下がると · ロング清算',shortLiq:'ショート清算',longLiq:'ロング清算',heatNote:'明るい黄色／オレンジ＝清算が最も溜まっている場所。中央の金色の線＝現在価格。上はショート、下はロング。'},
     zh:{magnet:'最大磁铁',summary:function(c,p,u,d){return '当前价格 '+p+'。上方大空头集群 '+u+'，下方大多头 '+d+'。';},marker:'当前价格',updated:'更新于',auto:'每60秒自动刷新',src:'来源',win:'窗口',fail:'实时数据未到达 — 请点刷新重试。',loading:'实时加载中…',live:'实时价格',colDist:'距离 · 点数 + %',colBar:'条 = 累计清算',colCum:'累计清算',upHead:'▲ 上涨时 · 空头清算',downHead:'▼ 下跌时 · 多头清算',shortLiq:'空头清算',longLiq:'多头清算',heatNote:'亮黄/橙色 = 那里套住的清算最多。中间金线 = 当前价格。上方空头，下方多头。'}};
   function LL(){return L[window.__tptLang||'hi']||L.hi;}
@@ -1330,14 +1409,14 @@ details.ptr summary::-webkit-details-marker{display:none}
     var t=0;all.forEach(function(r){if(side==='short'?(r.p>refP&&r.p<=refP+step):(r.p<refP&&r.p>=refP-step))t+=r.v;});return t;
   }
   function heatColor(t){
-    var stops=[[11,16,38],[59,29,94],[184,50,74],[245,124,32],[255,214,64],[255,246,180]];
+    var stops=[[68,1,84],[72,35,116],[49,104,142],[38,130,142],[53,183,121],[144,215,67],[253,231,37]];
     var x=Math.min(.999,Math.max(0,t))*(stops.length-1),i=Math.floor(x),f=x-i,a=stops[i],b=stops[i+1];
     return 'rgb('+a.map(function(v,j){return Math.round(v+(b[j]-v)*f);}).join(',')+')';
   }
   function drawHeat(){
     var cv=$('liqHeatCanvas'),panel=$('liqHeatPanel');
     if(!cv||!lastHeat||panel.hidden)return;
-    var dpr=Math.min(2,window.devicePixelRatio||1),W=cv.clientWidth,H=340;
+    var dpr=Math.min(2,window.devicePixelRatio||1),W=cv.clientWidth,H=cv.clientHeight||440;
     if(!W)return;
     cv.width=W*dpr;cv.height=H*dpr;
     var ctx=cv.getContext('2d');ctx.scale(dpr,dpr);
@@ -1348,28 +1427,89 @@ details.ptr summary::-webkit-details-marker{display:none}
       lastHeat.all.forEach(function(r){var z=(r.p-pc)/(bw*1.25);v+=r.v*Math.exp(-z*z);});
       vals.push(v);if(v>maxV)maxV=v;
     }
-    var labelW=76;
+    var labelW=78,axisH=26,plotH=H-axisH;bh=plotH/bands;
+    ctx.fillStyle='#2a0a4a';ctx.fillRect(0,0,W,H);
     for(var j=0;j<bands;j++){
-      ctx.fillStyle=heatColor(maxV?Math.pow(vals[j]/maxV,0.85):0);
+      ctx.fillStyle=heatColor(maxV?Math.pow(vals[j]/maxV,0.8):0);
       ctx.fillRect(0,j*bh,W-labelW,bh+1);
     }
+    /* bright cluster streaks */
+    lastHeat.all.slice().sort(function(a,b){return b.v-a.v;}).slice(0,26).forEach(function(r){
+      var y=plotH/2-(r.p-ref)/range*plotH/2;if(y<2||y>plotH-2)return;
+      var t=maxV?Math.min(1,r.v/(maxV*0.55)):0;
+      ctx.fillStyle=heatColor(0.55+0.45*t);ctx.globalAlpha=0.55+0.45*t;
+      ctx.fillRect(0,y-1.6,(W-labelW)*(0.45+0.55*t),3.2);ctx.globalAlpha=1;
+    });
+    /* white recent price path */
+    if(lastHeat.path&&lastHeat.path.length>1){
+      ctx.strokeStyle='rgba(255,255,255,.95)';ctx.lineWidth=2;ctx.beginPath();
+      lastHeat.path.forEach(function(pt,i){
+        var x=(W-labelW)*i/(lastHeat.path.length-1);
+        var y=plotH/2-(pt.c-ref)/range*plotH/2;y=Math.max(3,Math.min(plotH-3,y));
+        if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+      });ctx.stroke();
+      /* time axis */
+      ctx.fillStyle='#b9b3a4';ctx.font='600 11px Inter,system-ui,sans-serif';
+      [0,0.25,0.5,0.75,1].forEach(function(f){
+        var pt=lastHeat.path[Math.round(f*(lastHeat.path.length-1))];
+        var lbl=new Date(pt.t).toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit'});
+        var x=(W-labelW)*f;ctx.fillText(lbl,Math.max(2,Math.min(W-labelW-52,x-20)),H-8);
+      });
+    }
     /* current price gold line */
-    ctx.fillStyle='#e3b341';ctx.fillRect(0,H/2-1.5,W-labelW,3);
+    ctx.fillStyle='rgba(227,179,65,.85)';ctx.fillRect(0,plotH/2-1,W-labelW,2);
     ctx.font='800 12px Inter,system-ui,sans-serif';
     ctx.fillStyle='rgba(5,8,20,.72)';ctx.beginPath();ctx.roundRect(6,4,74,20,10);ctx.fill();
-    ctx.beginPath();ctx.roundRect(6,H-24,66,20,10);ctx.fill();
+    ctx.beginPath();ctx.roundRect(6,plotH-24,66,20,10);ctx.fill();
     ctx.fillStyle='#ff8a8a';ctx.fillText('SHORT ▲',14,18);
-    ctx.fillStyle='#3ddc97';ctx.fillText('LONG ▼',14,H-10);
+    ctx.fillStyle='#3ddc97';ctx.fillText('LONG ▼',14,plotH-10);
     ctx.fillStyle='#211a12';
     var tag=price(ref),tw=ctx.measureText(tag).width+16;
-    ctx.fillStyle='#e3b341';ctx.beginPath();ctx.roundRect(10,H/2-13,tw,26,13);ctx.fill();
-    ctx.fillStyle='#211a12';ctx.fillText(tag,18,H/2+4);
+    ctx.fillStyle='#e3b341';ctx.beginPath();ctx.roundRect(10,plotH/2-13,tw,26,13);ctx.fill();
+    ctx.fillStyle='#211a12';ctx.fillText(tag,18,plotH/2+4);
     /* right price axis */
     ctx.fillStyle='#b9b3a4';ctx.font='600 11.5px Inter,system-ui,sans-serif';
     [1,.5,0,-.5,-1].forEach(function(f){
-      var y=H/2-f*H/2,yy=Math.min(H-4,Math.max(12,y+4));
+      var y=plotH/2-f*plotH/2,yy=Math.min(plotH-4,Math.max(12,y+4));
       ctx.fillText(price(ref+f*range),W-labelW+8,yy);
     });
+  }
+
+  var pathCache={};
+  function fetchPath(c){
+    var sym=c+'USDT';
+    fetch('https://fapi.binance.com/fapi/v1/klines?symbol='+sym+'&interval=1h&limit=24')
+      .then(function(r){return r.json();})
+      .then(function(rows){
+        if(!Array.isArray(rows)||!rows.length)throw 0;
+        pathCache[c]=rows.map(function(k){return {t:k[0],c:parseFloat(k[4])};});
+        if(coin===c&&lastHeat){lastHeat.path=pathCache[c];drawHeat();}
+      }).catch(function(){pathCache[c]=[];});
+  }
+  function renderKey(r,ref){
+    var el=$('liqKeyLevels');if(!el)return;
+    function rows(list,side){
+      var top=list.slice().sort(function(a,b){return b.v-a.v;}).slice(0,4)
+        .sort(function(a,b){return side==='short'?b.p-a.p:a.p-b.p;});
+      var mx=top.length?top[0].v:1;
+      return top.map(function(x){
+        var pc=((x.p/ref-1)*100),sign=pc>=0?'+':'';
+        var col=side==='short'?'#ff5c5c':'#2ecc8f';
+        return '<div class="krow"><span class="kp">'+price(x.p)+'</span>'
+          +'<span class="ktrack"><i style="width:'+Math.max(6,Math.round(x.v/mx*100))+'%;background:'+col+'"></i></span>'
+          +'<span class="kv"><b>'+money(x.v)+'</b> '+sign+pc.toFixed(2)+'%</span></div>';
+      }).join('')||'<div class="krow">—</div>';
+    }
+    var totL=r.longAll.reduce(function(a,x){return a+x.v;},0);
+    var totS=r.shortAll.reduce(function(a,x){return a+x.v;},0);
+    var tot=totL+totS||1,lp=Math.round(totL/tot*100);
+    el.innerHTML='<h5>Key liquidation levels</h5>'
+      +'<div class="khead s">▲ Above · Short liquidations</div>'+rows(r.shortAll,'short')
+      +'<div class="khead l">▼ Below · Long liquidations</div>'+rows(r.longAll,'long')
+      +'<div class="liq-overview">Market overview (estimate)<br><b>'+money(tot)+'</b> open liquidation levels'
+      +'<span class="ov-bar"><i style="width:'+lp+'%;background:#2ecc8f"></i><i style="width:'+(100-lp)+'%;background:#ff5c5c"></i></span>'
+      +'Longs (below) <b style="font-size:13px">'+money(totL)+' · '+lp+'%</b><br>'
+      +'Shorts (above) <b style="font-size:13px">'+money(totS)+' · '+(100-lp)+'%</b></div>';
   }
   function render(){
     updateLive();
@@ -1391,8 +1531,10 @@ details.ptr summary::-webkit-details-marker{display:none}
     $('liqSummary').innerHTML=t.summary(coin,price(live?live.price:ref),r.short[0]?price(r.short[0].p):'—',r.long[0]?price(r.long[0].p):'—')
       +(magnet?'<span class="magnet-pill">🧲 '+t.magnet+' '+price(magnet.p)+'</span>':'');
     $('liqUpdated').textContent=coin+' · '+win+'h '+t.win+' · '+t.src+' '+d.source+' live · '+t.updated+' '+new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit',second:'2-digit'})+' IST · '+t.auto;
-    lastHeat={ref:ref,all:r.shortAll.concat(r.longAll)};
+    lastHeat={ref:ref,all:r.shortAll.concat(r.longAll),path:(pathCache[coin]||null)};
+    renderKey(r,ref);
     drawHeat();
+    if(!pathCache[coin])fetchPath(coin);
   }
   function load(force){
     if(busy)return;busy=true;
@@ -1479,6 +1621,12 @@ else if(h.indexOf('journal.html')>-1)hit('journal-click');
 else if(h.indexOf('instagram.com')>-1)hit('instagram-click');
 else if(h.indexOf('youtube.com')>-1)hit('youtube-click');}catch(err){}},{passive:true});
 }catch(e){}})();
+</script>
+<script>
+/* desktop/tablet par sentiment cards khule dikhen, mobile par tap-to-open */
+(function(){var mq=window.matchMedia('(min-width:720px)');
+function apply(){document.querySelectorAll('details.ptr').forEach(function(d){d.open=mq.matches;});}
+apply();if(mq.addEventListener)mq.addEventListener('change',apply);})();
 </script>
 </body>
 </html>

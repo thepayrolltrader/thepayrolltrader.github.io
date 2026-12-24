@@ -901,7 +901,7 @@ details.ptr summary::-webkit-details-marker{display:none}
       The Payroll Trader · Noor Bezul Hasan<br>
       <a href="#market">Market</a>
       <a href="#sentiment">Sentiment</a>
-      <a href="#calendar">Calendar</a> · <a href="#course">Live Session</a> · <a href="#compounding-calculator">Compounding Calculator</a> · <a href="https://www.instagram.com/thepayrolltrader/" target="_blank" rel="noopener">Instagram</a>
+      <a href="#calendar">Calendar</a> · <a href="#course">Live Session</a> · <a href="#compounding-calculator">Compounding Calculator</a> · <a href="https://www.instagram.com/thepayrolltrader/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.youtube.com/@noorbezulhasan" target="_blank" rel="noopener">YouTube</a>
     </div>
   </footer>
 </main>
@@ -1461,10 +1461,24 @@ window.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(
 b.addEventListener('click',function(){var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:r?'auto':'smooth'});});})();
 </script>
 <script>
-/* Visitor counter: halka, async, ek session me ek baar. Koi cookie/personal data nahi. */
-(function(){try{var k='tpt-counted2-home-visits';if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
-var go=function(){fetch('https://abacus.jasoncameron.dev/hit/thepayrolltrader-github-io/home-visits',{mode:'cors',cache:'no-store',keepalive:true}).catch(function(){});};
-if('requestIdleCallback' in window)requestIdleCallback(go,{timeout:3000});else setTimeout(go,1500);}catch(e){}})();
+/* Engagement counters: halke, async/idle, har event ek session me ek baar. Koi cookie/personal data nahi. */
+(function(){try{
+var NS='thepayrolltrader-github-io';
+function hit(key){try{var k='tpt-ev-'+key;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
+var go=function(){fetch('https://abacus.jasoncameron.dev/hit/'+NS+'/'+key,{mode:'cors',cache:'no-store',keepalive:true}).catch(function(){});};
+if('requestIdleCallback' in window)requestIdleCallback(go,{timeout:3000});else setTimeout(go,800);}catch(e){}}
+hit('home-visits');
+/* Section views */
+var secs=[['sentiment','section-sentiment'],['liquidation','section-liquidation'],['calendar','section-calendar'],['course','section-course'],['compounding-calculator','section-calculator']];
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){hit(en.target.getAttribute('data-ev'));io.unobserve(en.target);}});},{threshold:0.25});
+secs.forEach(function(pair){var el=document.getElementById(pair[0]);if(el){el.setAttribute('data-ev',pair[1]);io.observe(el);}});}
+/* Clicks */
+document.addEventListener('click',function(e){try{var a=e.target.closest?e.target.closest('a'):null;if(!a)return;var h=a.getAttribute('href')||'';
+if(h.indexOf('tagmango.com')>-1)hit('payment-button-click');
+else if(h.indexOf('journal.html')>-1)hit('journal-click');
+else if(h.indexOf('instagram.com')>-1)hit('instagram-click');
+else if(h.indexOf('youtube.com')>-1)hit('youtube-click');}catch(err){}},{passive:true});
+}catch(e){}})();
 </script>
 </body>
 </html>

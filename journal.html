@@ -62,6 +62,11 @@ textarea{min-height:70px;resize:vertical}
 .meta{color:var(--muted);font-size:13.5px;line-height:1.7;margin-top:6px;word-break:break-word}
 .small-btn{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 14px;font-weight:700;min-height:38px}
 .empty{text-align:center;color:var(--muted);padding:34px 10px;line-height:1.7}
+
+/* back-to-top: chhota, 10% opacity, hover/tap par gold highlight */
+#toTop{position:fixed;right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));width:40px;height:40px;border-radius:50%;border:1px solid var(--gold);background:var(--gold);color:#111;font-size:17px;font-weight:800;line-height:1;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .25s ease,transform .25s ease,background .2s ease;z-index:60;-webkit-tap-highlight-color:transparent}
+#toTop.show{opacity:.1;pointer-events:auto;transform:none}
+#toTop:hover,#toTop:focus-visible,#toTop:active{opacity:1}
 </style>
 </head>
 <body>
@@ -223,6 +228,13 @@ $('themeBtn').addEventListener('click',function(){
 try{if(localStorage.getItem('tpt-journal-theme')==='cream'){document.body.classList.add('cream');$('themeBtn').textContent='● Dark Black';}}catch(e){}
 resetForm();render();
 })();
+</script>
+<button id="toTop" type="button" aria-label="Upar jao / Back to top" title="Upar jao">↑</button>
+<script>
+(function(){var b=document.getElementById('toTop'),t=false;
+function u(){t=false;b.classList.toggle('show',window.scrollY>600);}
+window.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{passive:true});u();
+b.addEventListener('click',function(){var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:r?'auto':'smooth'});});})();
 </script>
 </body>
 </html>

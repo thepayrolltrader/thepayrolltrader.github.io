@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="hi" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+(function(){
+  var lang=null;
+  try{var s=localStorage.getItem('tpt-lang');if(s==='hi'||s==='en'||s==='ja'||s==='zh')lang=s;}catch(e){}
+  if(!lang){
+    try{
+      var tz=(Intl.DateTimeFormat().resolvedOptions().timeZone)||'';
+      if(tz==='Asia/Kolkata'||tz==='Asia/Calcutta'||tz==='Asia/Karachi'||tz==='Asia/Dhaka')lang='hi';
+      else if(tz==='Asia/Tokyo')lang='ja';
+      else if(tz==='Asia/Shanghai'||tz==='Asia/Chongqing'||tz==='Asia/Hong_Kong'||tz==='Asia/Taipei')lang='zh';
+    }catch(e){}
+  }
+  if(!lang){
+    var list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'en'];
+    lang='en';
+    for(var i=0;i<list.length;i++){
+      var l=String(list[i]).toLowerCase();
+      if(l.indexOf('hi')===0||l.indexOf('ur')===0||l.indexOf('bn')===0||/-in$/.test(l)){lang='hi';break;}
+      if(l.indexOf('ja')===0){lang='ja';break;}
+      if(l.indexOf('zh')===0){lang='zh';break;}
+      if(l.indexOf('en')===0){lang='en';break;}
+    }
+  }
+  window.__tptLang=lang;
+  document.documentElement.lang=(lang==='zh'?'zh-CN':lang);
+})();
+</script>
+<meta name="color-scheme" content="dark light">
+<script>
+(function(){try{var t=localStorage.getItem('tpt-theme');if(t==='cream'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<title>Bitcoin Order Book Live — Buy Wall, Sell Wall, Open Interest, Funding Rate | The Payroll Trader</title>
+<meta name="description" content="Bitcoin order book live: BTC aur ETH ke neeche sabse badi buy wall, upar sell wall, open interest aur funding rate — bade player kahan baithe hain, simple Hinglish me samjho. Free, bina login.">
+<meta name="keywords" content="bitcoin order book, btc order book live, buy wall sell wall, order book depth, open interest btc, funding rate, bade player, whale orders, The Payroll Trader">
+<link rel="canonical" href="https://thepayrolltrader.github.io/order-book.html">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Noor Bezul Hasan">
+<meta name="theme-color" content="#050505">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thepayrolltrader.github.io/order-book.html">
+<meta property="og:site_name" content="The Payroll Trader">
+<meta property="og:title" content="Bitcoin Order Book Live — Bade Player Kahan Baithe Hain | The Payroll Trader">
+<meta property="og:description" content="BTC ke neeche kharid ki deewar, upar bechne ki deewar, open interest aur funding rate live — simple shabdon me matlab ke saath.">
+<meta property="og:image" content="https://thepayrolltrader.github.io/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Payroll Trader — Chart kholte hi price padh lo">
+<meta property="og:locale" content="hi_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bitcoin Order Book Live — Buy Wall, Sell Wall | The Payroll Trader">
+<meta name="twitter:description" content="Bade player kahan baithe hain — buy wall, sell wall, open interest, funding rate live, simple Hinglish me.">
+<meta name="twitter:image" content="https://thepayrolltrader.github.io/og-cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"Bitcoin Order Book Live — Buy Wall, Sell Wall, Open Interest, Funding Rate","url":"https://thepayrolltrader.github.io/order-book.html","inLanguage":"hi-IN","isPartOf":{"@type":"WebSite","name":"The Payroll Trader","url":"https://thepayrolltrader.github.io/"},"about":["Bitcoin order book","Buy wall","Sell wall","Open interest","Funding rate"]}
+</script>
+<style>
+:root{
+  --bg:#050505;--bg2:#111111;--card:#0d0d0d;--ink:#f5efe2;--muted:#a89c85;
+  --line:#26221a;--gold:#e3b341;--gold2:#e3b341;--green:#3ecf8e;--green-soft:#0e2a1e;
+  --red:#ff8a80;--red-soft:#2a1210;--btn:#e3b341;--btn-ink:#111111;--header:rgba(5,5,5,.94);
+  --shadow:0 16px 40px rgba(0,0,0,.55);--track:#1c1a14;
+}
+html[data-theme="cream"]{
+  --bg:#fdf6e9;--bg2:#f7ead2;--card:#fffdf7;--ink:#211a12;--muted:#6f5f47;
+  --line:#e8dcc4;--gold:#b9821e;--gold2:#e3b341;--green:#178a5c;--green-soft:#e2f4ea;
+  --red:#cf4a45;--red-soft:#f9e3e1;--btn:#211a12;--btn-ink:#fdf6e9;--header:rgba(253,246,233,.94);
+  --shadow:0 16px 40px rgba(120,88,30,.10);--track:#efe3cb;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:var(--header);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.hbar{display:flex;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}
+.brand{font-weight:800;font-size:18px;color:var(--ink);letter-spacing:-.02em}
+.brand span{color:var(--gold)}
+nav{display:flex;gap:16px;flex-wrap:wrap;margin-left:auto;font-size:14px;font-weight:600}
+nav a{color:var(--muted)}
+nav a:hover,nav a.active{color:var(--gold);text-decoration:none}
+.theme-btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:600 13px Inter,sans-serif;cursor:pointer}
+.theme-btn:hover{border-color:var(--gold2)}
+.lang-toggle{display:inline-flex;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap;align-items:center}
+.lang-toggle button{border:none;background:transparent;color:var(--muted);font-weight:700;font-size:12.5px;padding:8px 11px;border-radius:999px;min-height:40px;white-space:nowrap;cursor:pointer;font-family:inherit}
+.lang-toggle button.active{background:var(--gold);color:#111}
+main{padding:34px 0 10px}
+h1{font-size:clamp(28px,4.5vw,44px);line-height:1.12;letter-spacing:-.025em;margin:0 0 8px;font-weight:800}
+.sub{font-size:clamp(16px,2.4vw,20px);color:var(--gold);font-weight:700;margin:0 0 6px}
+.lead{color:var(--muted);margin:0 0 18px;max-width:760px}
+.meta-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 26px;font-size:14px;color:var(--muted)}
+.refresh{border:none;background:var(--btn);color:var(--btn-ink);border-radius:999px;padding:9px 18px;font:700 14px Inter,sans-serif;cursor:pointer}
+.refresh:disabled{opacity:.55;cursor:wait}
+.live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px;vertical-align:1px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow)}
+.card h2{font-size:15px;margin:0 0 4px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.card h2 .en{color:var(--ink)}
+.matlab{margin:14px 0 0;padding-top:14px;border-top:1px dashed var(--line);font-size:15px}
+.matlab b{color:var(--gold)}
+.src{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+.err{color:var(--red);font-weight:600}
+.grid{display:grid;gap:18px;margin-bottom:18px}
+@media(min-width:900px){.grid{grid-template-columns:1fr 1fr}}
+/* Wall visual */
+.wall{margin-top:16px}
+.wall-row{display:flex;align-items:center;gap:12px;margin:10px 0}
+.wall-tag{flex:0 0 118px;font-size:13px;font-weight:800;letter-spacing:.03em;text-transform:uppercase}
+.wall-tag.sell{color:var(--red)} .wall-tag.buy{color:var(--green)}
+.wall-track{flex:1;height:34px;background:var(--track);border-radius:10px;overflow:hidden}
+.wall-bar{height:100%;border-radius:10px;transition:width .8s ease;width:0}
+.wall-bar.sell{background:linear-gradient(90deg,#8f2f2a,var(--red))}
+.wall-bar.buy{background:linear-gradient(90deg,#0f6b44,var(--green))}
+.wall-val{flex:0 0 auto;text-align:right;font-weight:800;font-size:17px;font-variant-numeric:tabular-nums}
+.wall-val small{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+.price-mid{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:14px 0;padding:14px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
+.price-mid .name{font-weight:800;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;font-size:13px}
+.price-mid .v{font-size:clamp(34px,5.5vw,48px);font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.price-mid .dist{color:var(--muted);font-size:14px;font-weight:600}
+.totals{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.total{flex:1;min-width:150px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px 16px;text-align:center}
+.total .v{font-size:22px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.total .l{font-size:12.5px;color:var(--muted);font-weight:600}
+/* Teen cheez */
+.teen{display:grid;gap:18px;margin-bottom:18px}
+@media(min-width:900px){.teen{grid-template-columns:repeat(3,1fr)}}
+.big{font-size:clamp(34px,5vw,46px);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-top:8px;font-variant-numeric:tabular-nums}
+.big small{font-size:16px;color:var(--muted);font-weight:600;letter-spacing:0}
+.pos{color:var(--green)} .neg{color:var(--red)}
+.summary{margin-bottom:18px;text-align:center}
+.summary .verdict{font-size:clamp(24px,4vw,34px);font-weight:800;letter-spacing:-.02em;margin:6px 0 4px}
+.summary p{color:var(--muted);margin:0 auto;max-width:680px}
+/* Explanation */
+.learn{margin:34px 0 10px}
+.learn>h2{font-size:clamp(24px,3.6vw,32px);letter-spacing:-.02em;margin:0 0 6px;font-weight:800}
+.learn>.lead{margin-bottom:20px}
+.step{margin-bottom:14px}
+.step h3{margin:0 0 8px;font-size:19px;letter-spacing:-.01em}
+.step h3 .no{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--btn);color:var(--btn-ink);font-size:15px;font-weight:800;margin-right:10px;vertical-align:-6px}
+.step p{margin:0 0 10px;color:var(--muted)}
+.step p b,.step li b{color:var(--ink)}
+.step ul{margin:0 0 10px;padding-left:22px;color:var(--muted)}
+.step li{margin-bottom:6px}
+.example{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:12px 0;color:var(--muted)}
+.example b{color:var(--gold)}
+.warn{background:var(--red-soft);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:12px 0}
+.warn b{color:var(--red)}
+.links{display:grid;gap:14px;margin:26px 0 6px}
+@media(min-width:900px){.links{grid-template-columns:repeat(4,1fr)}}
+.link-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;color:var(--ink);display:block}
+.link-card:hover{border-color:var(--gold2);text-decoration:none}
+.link-card b{display:block;font-size:16px;margin-bottom:4px}
+.link-card span{color:var(--muted);font-size:14px}
+.share-row{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 8px}
+.share-row a,.share-row button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 18px;font:600 14px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.share-row a:hover,.share-row button:hover{border-color:var(--gold2);text-decoration:none}
+footer{border-top:1px solid var(--line);margin-top:36px;padding:26px 0 40px;color:var(--muted);font-size:14px}
+footer .disc{background:var(--bg2);border:2px solid var(--gold2);border-radius:14px;padding:18px;margin-bottom:16px;font-size:15px;color:var(--ink)}
+footer nav{margin:0 0 14px}
+@media(max-width:560px){
+  .wrap{padding:0 14px}
+  .card{padding:18px}
+  nav{gap:12px;font-size:13.5px}
+  .wall-tag{flex-basis:92px;font-size:12px}
+  .wall-val{font-size:15px}
+}
+/* Language blocks: hi default, en for en/ja/zh */
+body.lang-en .only-hi{display:none}
+body:not(.lang-en) .only-en{display:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hbar">
+    <a class="brand" href="index.html">The Payroll <span>Trader</span></a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="market.html">Aaj ka Market</a>
+      <a href="order-book.html" class="active" aria-current="page">Order Book</a>
+      <a href="calculators.html">Calculators</a>
+      <a href="learn.html">Seekho</a>
+      <a href="journal.html">Journal</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Theme badlo">☀ Cream</button>
+    <div class="lang-toggle" role="group" aria-label="Language — Hinglish, English, Japanese, Chinese">
+      <button type="button" data-lang="hi" aria-pressed="true">Hinglish</button>
+      <button type="button" data-lang="en" aria-pressed="false">English</button>
+      <button type="button" data-lang="ja" aria-pressed="false">日本語</button>
+      <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Bitcoin Order Book Live</h1>
+  <p class="sub"><span class="only-hi">Bade player kahan baithe hain?</span><span class="only-en">Where are the big players sitting?</span></p>
+  <p class="lead only-hi">Price ke neeche kharidne walon ki sabse badi deewar, upar bechne walon ki sabse badi deewar — live. Saath me open interest aur funding rate, taaki teeno ko mila kar samajh aaye ki bheed aur paisa kis taraf hai. Har number ke neeche simple matlab likha hai.</p>
+  <p class="lead only-en">The biggest buy wall below the price and the biggest sell wall above it — live. Together with open interest and funding rate, so you can see which side the crowd and the money are on. Every number has a simple explanation under it.</p>
+  <div class="meta-row">
+    <span><span class="live-dot" aria-hidden="true"></span><span class="only-hi">Last updated:</span><span class="only-en">Last updated:</span> <b id="updatedAt">load ho raha hai…</b></span>
+    <button class="refresh" id="refreshBtn" type="button">↻ Refresh karo</button>
+    <span class="only-hi">Har 20 second me khud refresh hota hai.</span>
+    <span class="only-en">Refreshes automatically every 20 seconds.</span>
+  </div>
+
+  <!-- BTC + ETH walls -->
+  <div class="grid">
+    <section class="card" aria-label="Bitcoin order book buy wall sell wall">
+      <h2><span class="en">Bitcoin (BTC)</span> · Order Book Walls</h2>
+      <div class="wall">
+        <div class="wall-row">
+          <span class="wall-tag sell">Sell wall ▲</span>
+          <div class="wall-track"><div class="wall-bar sell" id="btcSellBar"></div></div>
+          <span class="wall-val" id="btcSellVal">—<small>load ho raha hai</small></span>
+        </div>
+        <div class="price-mid">
+          <span class="name">BTC price</span>
+          <span class="v" id="btcPrice">—</span>
+          <span class="dist" id="btcDist"></span>
+        </div>
+        <div class="wall-row">
+          <span class="wall-tag buy">Buy wall ▼</span>
+          <div class="wall-track"><div class="wall-bar buy" id="btcBuyBar"></div></div>
+          <span class="wall-val" id="btcBuyVal">—<small>load ho raha hai</small></span>
+        </div>
+      </div>
+      <div class="totals">
+        <div class="total"><div class="v pos" id="btcBidTotal">—</div><div class="l only-hi">Neeche paas wale kul kharid order</div><div class="l only-en">Total nearby buy orders below</div></div>
+        <div class="total"><div class="v neg" id="btcAskTotal">—</div><div class="l only-hi">Upar paas wale kul bech order</div><div class="l only-en">Total nearby sell orders above</div></div>
+      </div>
+      <p class="matlab" id="btcMatlab"><b>Matlab:</b> data aa raha hai…</p>
+      <p class="src">Source: live market data · futures order book</p>
+    </section>
+
+    <section class="card" aria-label="Ethereum order book buy wall sell wall">
+      <h2><span class="en">Ethereum (ETH)</span> · Order Book Walls</h2>
+      <div class="wall">
+        <div class="wall-row">
+          <span class="wall-tag sell">Sell wall ▲</span>
+          <div class="wall-track"><div class="wall-bar sell" id="ethSellBar"></div></div>
+          <span class="wall-val" id="ethSellVal">—<small>load ho raha hai</small></span>
+        </div>
+        <div class="price-mid">
+          <span class="name">ETH price</span>
+          <span class="v" id="ethPrice">—</span>
+          <span class="dist" id="ethDist"></span>
+        </div>
+        <div class="wall-row">
+          <span class="wall-tag buy">Buy wall ▼</span>
+          <div class="wall-track"><div class="wall-bar buy" id="ethBuyBar"></div></div>
+          <span class="wall-val" id="ethBuyVal">—<small>load ho raha hai</small></span>
+        </div>
+      </div>
+      <div class="totals">
+        <div class="total"><div class="v pos" id="ethBidTotal">—</div><div class="l only-hi">Neeche paas wale kul kharid order</div><div class="l only-en">Total nearby buy orders below</div></div>
+        <div class="total"><div class="v neg" id="ethAskTotal">—</div><div class="l only-hi">Upar paas wale kul bech order</div><div class="l only-en">Total nearby sell orders above</div></div>
+      </div>
+      <p class="matlab" id="ethMatlab"><b>Matlab:</b> data aa raha hai…</p>
+      <p class="src">Source: live market data · futures order book</p>
+    </section>
+  </div>
+
+  <!-- Teen cheez ek saath -->
+  <div class="teen">
+    <section class="card" aria-label="Order book balance">
+      <h2><span class="en">1 · Order Book</span> <span class="only-hi">— log khade kahan hain</span><span class="only-en">— where people are standing</span></h2>
+      <div class="big" id="obBalance">—</div>
+      <p class="matlab" id="obMatlab"><b>Matlab:</b> data aa raha hai…</p>
+    </section>
+    <section class="card" aria-label="BTC open interest">
+      <h2><span class="en">2 · Open Interest</span> <span class="only-hi">— kitna paisa phansa hai</span><span class="only-en">— how much money is locked in</span></h2>
+      <div class="big" id="oiVal">—</div>
+      <p class="matlab" id="oiMatlab"><b>Matlab:</b> data aa raha hai…</p>
+    </section>
+    <section class="card" aria-label="BTC funding rate">
+      <h2><span class="en">3 · Funding Rate</span> <span class="only-hi">— long zyada ya short</span><span class="only-en">— more longs or shorts</span></h2>
+      <div class="big" id="fundVal">—</div>
+      <p class="matlab" id="fundMatlab"><b>Matlab:</b> data aa raha hai…</p>
+    </section>
+  </div>
+
+  <section class="card summary" aria-label="Teeno ka ishara">
+    <h2><span class="en only-hi">Teeno ka ishara</span><span class="en only-en">What all three say together</span></h2>
+    <div class="verdict" id="verdict">—</div>
+    <p id="verdictText">Data aa raha hai…</p>
+  </section>
+
+  <!-- Explanation -->
+  <section class="learn" aria-label="Order book samjho">
+    <h2><span class="only-hi">Order book samjho, step by step</span><span class="only-en">Understand the order book, step by step</span></h2>
+    <p class="lead only-hi">Short me nahi nipta raha hoon. Neeche har cheez example ke saath samjhayi hai, taaki ek baar padh kar pakka samajh aa jaye.</p>
+    <p class="lead only-en">Nothing is rushed here. Everything below is explained with examples, so one read is enough to understand it properly.</p>
+
+    <div class="card step">
+      <h3><span class="no">1</span><span class="only-hi">Order book kya hai? Mandi wala example</span><span class="only-en">What is an order book? The market-yard example</span></h3>
+      <div class="only-hi">
+        <p>Sabzi mandi socho. Ek taraf kharidne wale khade hain, bol rahe hain: <b>"Main tamatar 50 rupaye kilo lunga."</b> Dusri taraf bechne wale khade hain: <b>"Main 55 rupaye se kam me nahi dunga."</b> Dono ki list ek kagaz par likhi ho — kis daam par kitne log khade hain — wahi list market me <b>order book</b> kehlati hai.</p>
+        <p>Bitcoin me bhi bilkul aisa hi hota hai, bas kagaz ki jagah computer ki list hai aur daam dollar me hai:</p>
+        <ul>
+          <li><b>Kharidne walon ki list (bids):</b> "Main is price par itna BTC kharidunga." Ye order current price ke <b>neeche</b> khade hote hain.</li>
+          <li><b>Bechne walon ki list (asks):</b> "Main is price par itna BTC bechunga." Ye order current price ke <b>upar</b> khade hote hain.</li>
+          <li>Jab kharidne wala aur bechne wala ek daam par maan jate hain, trade ho jata hai aur price wahan chala jata hai.</li>
+        </ul>
+        <div class="example"><b>Example:</b> BTC abhi $49,500 par hai. Neeche $49,000 par kisi ne $2 crore ke kharid order laga rakhe hain. Matlab price gir kar $49,000 aaye to wahan kharidne wala taiyaar khada hai. Upar $50,000 par $3 crore ke bech order hain — price wahan pahunche to bechne wale taiyaar hain.</div>
+        <p>Upar wale card me yahi live dikh raha hai: <b>laal deewar</b> upar ke bech order, <b>hari deewar</b> neeche ke kharid order, aur beech me current price.</p>
+      </div>
+      <div class="only-en">
+        <p>Imagine a vegetable market yard. On one side buyers are standing, saying: <b>"I will buy tomatoes at 50 rupees a kilo."</b> On the other side sellers say: <b>"I will not sell below 55."</b> If both lists were written on one paper — at which price how many people are standing — that paper is what markets call an <b>order book</b>.</p>
+        <p>Bitcoin works exactly the same way, only the paper is a computer list and prices are in dollars:</p>
+        <ul>
+          <li><b>Buyers' list (bids):</b> "I will buy this much BTC at this price." These orders stand <b>below</b> the current price.</li>
+          <li><b>Sellers' list (asks):</b> "I will sell this much BTC at this price." These orders stand <b>above</b> the current price.</li>
+          <li>When a buyer and a seller agree on a price, a trade happens and the price moves there.</li>
+        </ul>
+        <div class="example"><b>Example:</b> BTC is at $49,500. Below, at $49,000, someone has placed $2 million of buy orders — if price falls to $49,000, a buyer is ready there. Above, at $50,000, there are $3 million of sell orders — sellers are ready there.</div>
+        <p>The cards above show this live: the <b>red wall</b> is sell orders above, the <b>green wall</b> is buy orders below, and the current price sits in the middle.</p>
+      </div>
+    </div>
+
+    <div class="card step">
+      <h3><span class="no">2</span><span class="only-hi">Badi deewar (wall) kya hoti hai?</span><span class="only-en">What is a big wall?</span></h3>
+      <div class="only-hi">
+        <p>Kabhi-kabhi kisi ek price par <b>bahut bada order</b> khada hota hai — aas-paas ke orderon se kai guna bada. Usko <b>deewar (wall)</b> kehte hain, kyunki price wahan takra kar rukta hai, jaise deewar se takra kar.</p>
+        <ul>
+          <li><b>Neeche kharid ki badi deewar</b> hai to price girte-girte wahan ruk sakta hai, kyunki wahan kharidne wala bada paisa lekar khada hai. Ye ek <b>support</b> ki tarah kaam karta hai.</li>
+          <li><b>Upar bechne ki badi deewar</b> hai to price badhte-badhte wahan ruk sakta hai, kyunki wahan bechne wala bada paisa lekar khada hai. Ye ek <b>resistance</b> ki tarah kaam karta hai.</li>
+          <li>Deewar jitni badi aur price ke jitni paas, uska asar utna zyada. Door ki chhoti deewar ka matlab kam hota hai.</li>
+        </ul>
+        <p>Is page par deewar ka number <b>ek price ke aas-paas ke saare order jod kar</b> dikhaya gaya hai, taaki ek bade khiladi ke order tukdon me bate hon to bhi poori deewar dikhe. Bar jitna lamba, deewar utni badi.</p>
+      </div>
+      <div class="only-en">
+        <p>Sometimes a <b>very large order</b> stands at one price — many times bigger than the orders around it. That is called a <b>wall</b>, because price hits it and stops, like hitting a wall.</p>
+        <ul>
+          <li>A <b>big buy wall below</b> can stop a falling price, because a buyer with big money is standing there. It works like <b>support</b>.</li>
+          <li>A <b>big sell wall above</b> can stop a rising price, because a seller with big money is standing there. It works like <b>resistance</b>.</li>
+          <li>The bigger the wall and the closer to price, the stronger its effect. A small, far wall matters less.</li>
+        </ul>
+        <p>On this page, a wall's size is shown by <b>adding all orders around one price</b>, so even if a big player's order is split into pieces, the full wall is visible. The longer the bar, the bigger the wall.</p>
+      </div>
+    </div>
+
+    <div class="card step">
+      <h3><span class="no">3</span><span class="only-hi">Bade player kis taraf baithe hain, kaise pata chalta hai?</span><span class="only-en">How do we know which side the big players are on?</span></h3>
+      <div class="only-hi">
+        <p>Chhota trader chhota order lagata hai. Bada player — bada fund, badi company, ameer khiladi — <b>bada order</b> lagata hai, aur wo order book me dikhai deta hai. Isiliye order book dekh kar andaza lagta hai:</p>
+        <ul>
+          <li>Neeche kharid ki deewarein badi hain aur upar bechne ki chhoti — matlab <b>bada paisa neeche kharidne ko taiyaar</b> khada hai.</li>
+          <li>Upar bechne ki deewarein badi hain aur neeche kharid ki chhoti — matlab <b>bada paisa upar bechne ko taiyaar</b> hai.</li>
+          <li>Upar card me "price ke 1% neeche kul kharid" aur "1% upar kul bech" yahi batata hai — paas ke ilaake me paisa kis taraf zyada khada hai.</li>
+        </ul>
+        <div class="example"><b>Example:</b> Neeche paas me $8 crore ke kharid order hain aur upar paas me sirf $3 crore ke bech order. Matlab paas me kharidne wala paisa bechne wale se zyada hai. Price gire to use rokne wale zyada hain, badhe to rokne wale kam.</div>
+      </div>
+      <div class="only-en">
+        <p>A small trader places a small order. A big player — a large fund, a big company, a wealthy trader — places a <b>big order</b>, and that order is visible in the book. That is why the order book gives a clue:</p>
+        <ul>
+          <li>Big buy walls below and small sell walls above — <b>big money is ready to buy below</b>.</li>
+          <li>Big sell walls above and small buy walls below — <b>big money is ready to sell above</b>.</li>
+          <li>The "total buys within 1% below" and "total sells within 1% above" on the cards show exactly this — in the nearby zone, which side has more money standing.</li>
+        </ul>
+        <div class="example"><b>Example:</b> $80 million of buy orders within 1% below, and only $30 million of sell orders within 1% above. Buyers nearby outnumber sellers. If price falls, more people are there to stop it; if it rises, fewer are there to stop it.</div>
+      </div>
+    </div>
+
+    <div class="card step">
+      <h3><span class="no">4</span><span class="only-hi">Movement kis taraf aasan hai?</span><span class="only-en">Which direction is easier for price to move?</span></h3>
+      <div class="only-hi">
+        <p>Price ek khaali gali me tez bhaagta hai aur bheed wali gali me dheere. Order book me bhi yahi hai:</p>
+        <ul>
+          <li>Jis taraf <b>order kam</b> hain, price us taraf <b>aasani se aur tez</b> ja sakta hai, kyunki rokne wala koi nahi.</li>
+          <li>Jis taraf <b>badi deewar</b> hai, price ko wahan se nikalne ke liye utna hi bada kharidna ya bechna padega. Deewar toot jaye to move aur tez ho jata hai, kyunki uske peeche aksar khaali jagah hoti hai.</li>
+        </ul>
+        <p>Isiliye trader deewar ko do tareeke se dekhte hain: deewar price ko <b>rok</b> bhi sakti hai, aur deewar <b>toot</b> jaye to wahi se tez move bhi shuru ho sakta hai. Dono baatein sach hain — isiliye akele deewar dekh kar trade lena galti hai, jo agle step me samjhaya hai.</p>
+      </div>
+      <div class="only-en">
+        <p>Price runs fast in an empty lane and slow in a crowded one. The order book is the same:</p>
+        <ul>
+          <li>The side with <b>fewer orders</b> is where price can move <b>easily and fast</b>, because nobody is there to stop it.</li>
+          <li>The side with a <b>big wall</b> needs equally big buying or selling to break through. If the wall breaks, the move often gets faster, because behind it there is usually empty space.</li>
+        </ul>
+        <p>That is why traders watch walls two ways: a wall can <b>stop</b> price, and if the wall <b>breaks</b>, a fast move can start from there. Both are true — which is why trading on a wall alone is a mistake, explained next.</p>
+      </div>
+    </div>
+
+    <div class="card step">
+      <h3><span class="no">5</span><span class="only-hi">Nakli deewar ka dhokha — spoofing</span><span class="only-en">The fake wall trick — spoofing</span></h3>
+      <div class="only-hi">
+        <div class="warn"><b>Chetaavni:</b> har deewar asli nahi hoti. Bada khiladi kabhi-kabhi jaan-boojh kar badi deewar dikhata hai, log us hisaab se trade le lete hain, phir wo order hata leta hai. Isko <b>spoofing</b> kehte hain.</div>
+        <p>Kaise hota hai, step by step:</p>
+        <ul>
+          <li>Bada khiladi neeche kharid ki bahut badi deewar lagata hai. Log sochte hain: "Neeche support hai, price nahi girega." Log kharid lete hain, price thoda upar jata hai.</li>
+          <li>Bada khiladi upar apna maal bech deta hai, phir neeche wali deewar <b>hata</b> leta hai. Support gayab, price gir jata hai, kharidne wale phans jate hain.</li>
+          <li>Ulta bhi hota hai: upar bechne ki nakli deewar dikha kar logon ko daraya, sasta kharida, deewar hatayi, price upar.</li>
+        </ul>
+        <p><b>Order kabhi bhi hat sakta hai.</b> Order book me dikhna matlab ye nahi ki wo order wahan rahega hi. Isiliye samajhdar trader deewar ko ek <b>ishara</b> maanta hai, pakki baat nahi.</p>
+      </div>
+      <div class="only-en">
+        <div class="warn"><b>Warning:</b> not every wall is real. A big player sometimes shows a big wall on purpose, people trade based on it, and then the order is removed. This is called <b>spoofing</b>.</div>
+        <p>How it works, step by step:</p>
+        <ul>
+          <li>The big player places a huge buy wall below. People think: "There is support below, price will not fall." They buy, price ticks up.</li>
+          <li>The big player sells into that rise, then <b>removes</b> the wall below. Support disappears, price falls, buyers are trapped.</li>
+          <li>The reverse also happens: a fake sell wall above scares people, the big player buys cheap, removes the wall, price rises.</li>
+        </ul>
+        <p><b>An order can be removed at any time.</b> Seeing it in the book does not mean it will stay there. That is why a wise trader treats a wall as a <b>clue</b>, not a promise.</p>
+      </div>
+    </div>
+
+    <div class="card step">
+      <h3><span class="no">6</span><span class="only-hi">Teeno cheez ek saath kyun dekhni hai?</span><span class="only-en">Why watch all three together?</span></h3>
+      <div class="only-hi">
+        <p>Ek number jhooth bol sakta hai, teen number ek saath mushkil se bolte hain. Is page par teeno isiliye ek saath rakhe hain:</p>
+        <ul>
+          <li><b>1. Order Book — log khade kahan hain.</b> Kharid aur bech ke order kis taraf zyada hain. Lekin ye nakli bhi ho sakta hai, isiliye akele kaafi nahi.</li>
+          <li><b>2. Open Interest — kitna paisa phansa hai.</b> Futures me kul kitne dollar ke position khule hain. Open interest badh raha hai matlab naye position khul rahe hain, move me paisa aur taakat aa rahi hai. Ghat raha hai matlab position band ho rahe hain, move kamzor pad sakta hai.</li>
+          <li><b>3. Funding Rate — long zyada ya short.</b> Long matlab upar ki bet, short matlab neeche ki bet. Funding positive hai to long wale zyada hain aur wo short walon ko paisa de rahe hain. Negative hai to short wale zyada hain. Bheed ek taraf zyada bhar jaye to ulta move tez aata hai, kyunki sab ek saath nikalne bhaagte hain.</li>
+        </ul>
+        <div class="example"><b>Teeno mila kar padhna:</b> Neeche kharid ki deewar badi hai + open interest badh raha hai + funding halka positive hai. Teeno ka ishara ek taraf hai — kharidne wala paisa asal me aa raha hai. Lekin deewar badi hai aur funding bahut zyada positive hai, to bheed pehle se upar bhari hai — ulta girne ka risk bhi utna hi bada hai. Upar "teeno ka ishara" wala card yahi mila-jula jawab deta hai.</div>
+        <p>Yaad rakho: teeno ka ishara bhi <b>tip nahi hai</b>. Ye sirf batata hai ki paisa aur bheed kis taraf hai. Trade ka faisla apne plan, apne level aur apne risk se hota hai.</p>
+      </div>
+      <div class="only-en">
+        <p>One number can lie; three numbers together rarely do. That is why this page keeps all three side by side:</p>
+        <ul>
+          <li><b>1. Order Book — where people are standing.</b> Which side has more buy and sell orders. But this can be fake, so alone it is not enough.</li>
+          <li><b>2. Open Interest — how much money is locked in.</b> The total dollars of open futures positions. Rising open interest means new positions are opening — money and strength are entering the move. Falling means positions are closing — the move can weaken.</li>
+          <li><b>3. Funding Rate — more longs or shorts.</b> Long means betting up, short means betting down. Positive funding means longs are more and they pay the shorts. Negative means shorts are more. When the crowd piles up too much on one side, the reverse move comes fast, because everyone runs to exit together.</li>
+        </ul>
+        <div class="example"><b>Reading all three together:</b> a big buy wall below + rising open interest + mildly positive funding — all three point one way: buying money is really coming in. But a big wall with very high positive funding means the crowd is already heavy on the upside — the risk of a sharp fall is just as big. The "what all three say" card above gives this combined answer.</div>
+        <p>Remember: even all three together are <b>not a tip</b>. They only show which side the money and the crowd are on. A trade decision comes from your own plan, your own levels and your own risk.</p>
+      </div>
+    </div>
+
+    <div class="card step">
+      <h3><span class="no">7</span><span class="only-hi">Liquidation aur liquidity se iska kya sambandh hai?</span><span class="only-en">How is this connected to liquidation and liquidity?</span></h3>
+      <div class="only-hi">
+        <p>Jo trader leverage lekar trade karta hai, uska ek price hota hai jahan uska paisa khatm ho jata hai — wahi <b>liquidation price</b> hai. Bahut saare trader ek hi ilaake me phanse hon to wahan <b>liquidity</b> jama ho jati hai, matlab wahan paisa pada hai jo price ko apni taraf kheenchta hai.</p>
+        <ul>
+          <li>Price aksar wahan jaata hai jahan <b>paisa phansa</b> hai, kyunki bade khiladi ko apna bada order bharne ke liye dusri taraf ke order chahiye hote hain.</li>
+          <li>Deewar aur liquidation ilaaka paas-paas hon to wahan ladai tez hoti hai: deewar rokegi, ya price deewar tod kar phanse hue paiso ko kha jayega.</li>
+          <li>Isiliye order book, open interest aur funding ko <a href="index.html#liquidation">liquidation levels</a> ke saath dekhna aur bhi kaam ka hai.</li>
+        </ul>
+        <p>Seedhi baat: <b>deewar batati hai log khade kahan hain, liquidation batata hai log phanse kahan hain.</b> Dono mila kar price ki agli chaal ka andaza behtar hota hai — pakka phir bhi kuch nahi hota.</p>
+      </div>
+      <div class="only-en">
+        <p>A trader using leverage has a price where their money runs out — that is the <b>liquidation price</b>. When many traders are trapped in one zone, <b>liquidity</b> collects there — money sitting there that pulls price towards it.</p>
+        <ul>
+          <li>Price often goes where <b>money is trapped</b>, because a big player needs orders on the other side to fill a big trade.</li>
+          <li>When a wall and a liquidation zone sit close together, the fight there is intense: either the wall holds, or price breaks it and eats the trapped money.</li>
+          <li>That is why watching the order book, open interest and funding together with <a href="index.html#liquidation">liquidation levels</a> is even more useful.</li>
+        </ul>
+        <p>In short: <b>the wall shows where people are standing, liquidation shows where people are trapped.</b> Together they give a better guess of price's next move — still, nothing is certain.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="links" aria-label="Aur tools">
+    <a class="link-card" href="market.html"><b>Aaj ka Market</b><span class="only-hi">Fear &amp; Greed, funding, open interest live.</span><span class="only-en">Fear &amp; Greed, funding, open interest live.</span></a>
+    <a class="link-card" href="calculators.html"><b>Calculators</b><span class="only-hi">Position size aur risk ka hisaab simple me.</span><span class="only-en">Position size and risk maths, made simple.</span></a>
+    <a class="link-card" href="learn.html"><b>Seekho (Learn)</b><span class="only-hi">Liquidity, Order Block aur baaki terms Hinglish me.</span><span class="only-en">Liquidity, Order Block and other terms in simple words.</span></a>
+    <a class="link-card" href="journal.html"><b>Trading Journal</b><span class="only-hi">Apni trades likho, galtiyon se seekho.</span><span class="only-en">Write your trades, learn from mistakes.</span></a>
+  </div>
+
+  <div class="share-row" aria-label="Share karo">
+    <a id="shareWa" href="https://wa.me/?text=Bade%20player%20kahan%20baithe%20hain%20—%20Bitcoin%20order%20book%20live%2C%20buy%20wall%20sell%20wall%3A%20https%3A%2F%2Fthepayrolltrader.github.io%2Forder-book.html" target="_blank" rel="noopener">WhatsApp par bhejo</a>
+    <a id="shareX" href="https://twitter.com/intent/tweet?text=Bitcoin%20order%20book%20live%20—%20buy%20wall%2C%20sell%20wall%2C%20open%20interest%2C%20funding%20rate%20simple%20shabdon%20me&url=https%3A%2F%2Fthepayrolltrader.github.io%2Forder-book.html" target="_blank" rel="noopener">X par post karo</a>
+    <button id="copyBtn" type="button">Link copy karo</button>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="disc"><b><span class="only-hi">Disclaimer — pehle ye padho:</span><span class="only-en">Disclaimer — read this first:</span></b>
+      <span class="only-hi"> Ye page sirf <b>jaankari aur education</b> ke liye hai. Ye koi tip nahi hai, buy/sell ka signal nahi hai, aur profit ki koi guarantee nahi hai. <b>Bade order kabhi bhi hat sakte hain</b> — deewar dikhna matlab price wahan rukega hi, ye pakka nahi hai. Numbers live market data se aate hain aur thoda delay ho sakta hai. Paisa lagane se pehle apni research khud karo, apna risk khud samjho.</span>
+      <span class="only-en"> This page is only for <b>information and education</b>. It is not a tip, not a buy/sell signal, and there is no profit guarantee. <b>Big orders can be removed at any time</b> — seeing a wall does not guarantee price will stop there. Numbers come from live market data and may be slightly delayed. Do your own research and understand your own risk before putting money in.</span>
+    </div>
+    <nav aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="market.html">Aaj ka Market</a>
+      <a href="order-book.html">Order Book</a>
+      <a href="calculators.html">Calculators</a>
+      <a href="learn.html">Seekho</a>
+      <a href="journal.html">Journal</a>
+    </nav>
+    <div>The Payroll Trader · Chart kholte hi price padh lo</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+function isEn(){return (window.__tptLang||"hi")!=="hi";}
+function L(hi,en){return isEn()?en:hi;}
+
+/* theme */
+var themeBtn=$("themeBtn");
+function paintThemeBtn(){themeBtn.textContent=document.documentElement.getAttribute("data-theme")==="cream"?"🌙 Dark":"☀ Cream";}
+themeBtn.addEventListener("click",function(){
+  var next=document.documentElement.getAttribute("data-theme")==="cream"?"dark":"cream";
+  document.documentElement.setAttribute("data-theme",next);
+  try{localStorage.setItem("tpt-theme",next);}catch(e){}
+  paintThemeBtn();
+});
+paintThemeBtn();
+
+/* language */
+function applyLang(lang){
+  window.__tptLang=lang;
+  document.documentElement.lang=(lang==="zh"?"zh-CN":lang);
+  document.body.classList.toggle("lang-en",lang!=="hi");
+  var btns=document.querySelectorAll(".lang-toggle button");
+  for(var i=0;i<btns.length;i++){
+    var on=btns[i].getAttribute("data-lang")===lang;
+    btns[i].classList.toggle("active",on);
+    btns[i].setAttribute("aria-pressed",on?"true":"false");
+  }
+  try{localStorage.setItem("tpt-lang",lang);}catch(e){}
+  document.dispatchEvent(new CustomEvent("tpt-lang",{detail:lang}));
+}
+var langBtns=document.querySelectorAll(".lang-toggle button");
+for(var i=0;i<langBtns.length;i++){
+  langBtns[i].addEventListener("click",function(){applyLang(this.getAttribute("data-lang"));loadAll();});
+}
+applyLang(window.__tptLang||"hi");
+
+/* helpers */
+function fetchJSON(url){
+  var ctl=("AbortController" in window)?new AbortController():null;
+  var timer=ctl?setTimeout(function(){ctl.abort();},12000):null;
+  return fetch(url,{cache:"no-store",signal:ctl?ctl.signal:undefined}).then(function(r){
+    if(timer)clearTimeout(timer);
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    return r.json();
+  },function(e){if(timer)clearTimeout(timer);throw e;});
+}
+function stamp(){
+  $("updatedAt").textContent=new Date().toLocaleString("en-IN",{
+    timeZone:"Asia/Kolkata",day:"numeric",month:"short",
+    hour:"numeric",minute:"2-digit",second:"2-digit",hour12:true})+" IST";
+}
+function usd(n,dec){
+  return "$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:dec||0,maximumFractionDigits:dec||0});
+}
+function money(n){
+  if(n>=1e9)return "$"+(n/1e9).toFixed(2)+" billion";
+  if(n>=1e7)return "$"+(n/1e7).toFixed(2)+" crore";
+  if(n>=1e6)return "$"+(n/1e6).toFixed(2)+" million";
+  if(n>=1e5)return "$"+(n/1e5).toFixed(2)+" lakh";
+  return usd(n,0);
+}
+var ERR_HI="data abhi nahi aa raha, thodi der me try karo";
+var ERR_EN="data is not available right now, try again in a bit";
+function setErr(id){$(id).innerHTML='<span class="err">'+L(ERR_HI,ERR_EN)+'</span>';}
+
+/* Wall hisaab: price ke aas-paas bucket me order jodo.
+   BTC bucket $25, ETH bucket $2. Sirf price ke 3% ke andar ki deewar. */
+function analyseBook(book,quanto,bucket){
+  var bids=book.bids||[],asks=book.asks||[];
+  if(!bids.length||!asks.length)throw new Error("empty book");
+  var bestBid=parseFloat(bids[0].p),bestAsk=parseFloat(asks[0].p);
+  var mid=(bestBid+bestAsk)/2;
+  function walls(list,isBid){
+    var map={},total1=0;
+    for(var i=0;i<list.length;i++){
+      var p=parseFloat(list[i].p),s=parseFloat(list[i].s);
+      if(!isFinite(p)||!isFinite(s))continue;
+      var val=p*s*quanto;
+      var dist=Math.abs(p-mid)/mid;
+      if(dist<=0.01)total1+=val;
+      if(dist>0.03)continue;
+      var key=Math.round(p/bucket)*bucket;
+      if(!map[key])map[key]={price:key,value:0};
+      map[key].value+=val;
+    }
+    var best=null;
+    for(var k in map){if(!best||map[k].value>best.value)best=map[k];}
+    return {wall:best,total1:total1};
+  }
+  var b=walls(bids,true),a=walls(asks,false);
+  if(!b.wall||!a.wall)throw new Error("no wall");
+  return {mid:mid,buy:b.wall,sell:a.wall,bidTotal:b.total1,askTotal:a.total1};
+}
+
+var state={btc:null,oi:null,oiPrev:null,funding:null};
+
+function paintCoin(prefix,r,dec){
+  $(prefix+"Price").textContent=usd(r.mid,dec);
+  var buyDist=(r.mid-r.buy.price)/r.mid*100;
+  var sellDist=(r.sell.price-r.mid)/r.mid*100;
+  $(prefix+"BuyVal").innerHTML=usd(r.buy.price,dec)+"<small>"+money(r.buy.value)+" · "+Math.abs(buyDist).toFixed(2)+"% "+L("neeche","below")+"</small>";
+  $(prefix+"SellVal").innerHTML=usd(r.sell.price,dec)+"<small>"+money(r.sell.value)+" · "+Math.abs(sellDist).toFixed(2)+"% "+L("upar","above")+"</small>";
+  var maxV=Math.max(r.buy.value,r.sell.value);
+  $(prefix+"BuyBar").style.width=Math.max(4,r.buy.value/maxV*100)+"%";
+  $(prefix+"SellBar").style.width=Math.max(4,r.sell.value/maxV*100)+"%";
+  $(prefix+"BidTotal").textContent=money(r.bidTotal);
+  $(prefix+"AskTotal").textContent=money(r.askTotal);
+  $(prefix+"Dist").textContent=L("deewar tak: ","to the walls: ")+"▼ "+Math.abs(buyDist).toFixed(2)+"% · ▲ "+Math.abs(sellDist).toFixed(2)+"%";
+  var m;
+  if(r.buy.value>r.sell.value*1.4)
+    m=L("Neeche kharid ki deewar upar wali se saaf badi hai — bada paisa neeche kharidne ko taiyaar khada hai. Price gire to "+usd(r.buy.price,dec)+" ke paas rok mil sakti hai, lekin deewar hat bhi sakti hai.",
+        "The buy wall below is clearly bigger than the sell wall above — big money is ready to buy below. If price falls, "+usd(r.buy.price,dec)+" may act as a stop, but the wall can also be removed.");
+  else if(r.sell.value>r.buy.value*1.4)
+    m=L("Upar bechne ki deewar neeche wali se saaf badi hai — bada paisa upar bechne ko taiyaar khada hai. Price badhe to "+usd(r.sell.price,dec)+" ke paas rok mil sakti hai, lekin deewar hat bhi sakti hai.",
+        "The sell wall above is clearly bigger than the buy wall below — big money is ready to sell above. If price rises, "+usd(r.sell.price,dec)+" may act as a stop, but the wall can also be removed.");
+  else
+    m=L("Dono deewarein lagbhag barabar hain — bada paisa kisi ek taraf saaf nahi khada. Aise me deewar se direction ka andaza kamzor hota hai, teeno number mila kar dekho.",
+        "Both walls are roughly equal — big money is not clearly standing on one side. Direction from walls alone is weak here; read all three numbers together.");
+  $(prefix+"Matlab").innerHTML="<b>"+L("Matlab:","Meaning:")+"</b> "+m;
+}
+
+function loadBook(symbol,quanto,bucket,prefix,dec){
+  return fetchJSON("https://api.gateio.ws/api/v4/futures/usdt/order_book?contract="+symbol+"&limit=100")
+    .then(function(j){
+      var r=analyseBook(j,quanto,bucket);
+      paintCoin(prefix,r,dec);
+      if(prefix==="btc")state.btc=r;
+      stamp();
+      return r;
+    }).catch(function(){
+      $(prefix+"Price").textContent="—";
+      setErr(prefix+"Matlab");
+      if(prefix==="btc")state.btc=null;
+    });
+}
+
+function loadStats(){
+  return fetchJSON("https://api.gateio.ws/api/v4/futures/usdt/contract_stats?contract=BTC_USDT&interval=1h&limit=2")
+    .then(function(j){
+      if(!j||!j.length)throw new Error("empty");
+      var oi=parseFloat(j[0].open_interest_usd);
+      var prev=j[1]?parseFloat(j[1].open_interest_usd):NaN;
+      if(isFinite(oi)){
+        state.oi=oi;state.oiPrev=isFinite(prev)?prev:null;
+        $("oiVal").innerHTML="$"+(oi/1e9).toFixed(2)+" <small>billion</small>";
+        var trend="";
+        if(state.oiPrev){
+          var ch=(oi-state.oiPrev)/state.oiPrev*100;
+          trend=ch>0.1?L(" Pichhle ghante se badha hai — naye position khul rahe hain, move me paisa aa raha hai."," It has risen in the last hour — new positions are opening, money is entering the move.")
+              :ch<-0.1?L(" Pichhle ghante se ghata hai — position band ho rahe hain, move kamzor pad sakta hai."," It has fallen in the last hour — positions are closing, the move can weaken.")
+              :L(" Pichhle ghante se lagbhag waisa hi hai."," It is roughly unchanged in the last hour.");
+        }
+        $("oiMatlab").innerHTML="<b>"+L("Matlab:","Meaning:")+"</b> "+L("Itna paisa BTC futures me khula pada hai.","This much money is open in BTC futures.")+trend;
+      }else{state.oi=null;$("oiVal").textContent="—";setErr("oiMatlab");}
+    }).catch(function(){state.oi=null;$("oiVal").textContent="—";setErr("oiMatlab");});
+}
+
+function loadFunding(){
+  return fetchJSON("https://api.gateio.ws/api/v4/futures/usdt/contracts/BTC_USDT")
+    .then(function(j){
+      var f=parseFloat(j.funding_rate_indicative);
+      if(!isFinite(f))throw new Error("no funding");
+      state.funding=f;
+      var pct=f*100;
+      var el=$("fundVal");
+      el.textContent=(pct>0?"+":"")+pct.toFixed(4)+"%";
+      el.className="big "+(f>0?"pos":(f<0?"neg":""));
+      var m;
+      if(f>0.0001)m=L("Positive hai — long wale zyada hain, bheed upar ki taraf hai. Bheed zyada bhar jaye to neeche ka squeeze tez aa sakta hai.",
+                      "Positive — longs are more, the crowd is on the upside. If the crowd gets too heavy, a fast squeeze down can come.");
+      else if(f<-0.0001)m=L("Negative hai — short wale zyada hain, bheed neeche ki taraf hai. Bheed zyada bhar jaye to upar ka squeeze tez aa sakta hai.",
+                            "Negative — shorts are more, the crowd is on the downside. If the crowd gets too heavy, a fast squeeze up can come.");
+      else m=L("Lagbhag zero hai — long aur short ki bheed barabar ke paas hai, koi ek taraf zyada nahi jhuka.",
+               "Near zero — long and short crowds are close to equal, neither side is heavily tilted.");
+      $("fundMatlab").innerHTML="<b>"+L("Matlab:","Meaning:")+"</b> "+m;
+    }).catch(function(){state.funding=null;$("fundVal").textContent="—";setErr("fundMatlab");});
+}
+
+function paintSummary(){
+  var r=state.btc;
+  if(!r){
+    $("obBalance").textContent="—";setErr("obMatlab");
+    $("verdict").textContent="—";
+    $("verdictText").textContent=L(ERR_HI,ERR_EN);
+    return;
+  }
+  var total=r.bidTotal+r.askTotal;
+  var buyPct=total>0?r.bidTotal/total*100:50;
+  $("obBalance").innerHTML=L("Kharid ","Buy ")+buyPct.toFixed(0)+"% <small>/ "+L("Bech ","Sell ")+(100-buyPct).toFixed(0)+"%</small>";
+  $("obMatlab").innerHTML="<b>"+L("Matlab:","Meaning:")+"</b> "+(buyPct>=55
+    ?L("Paas ke ilaake me kharid order bech order se zyada hain — paas me kharidne wala paisa zyada khada hai.","Nearby, buy orders are more than sell orders — more buying money is standing nearby.")
+    :buyPct<=45
+    ?L("Paas ke ilaake me bech order kharid order se zyada hain — paas me bechne wala paisa zyada khada hai.","Nearby, sell orders are more than buy orders — more selling money is standing nearby.")
+    :L("Paas ke ilaake me kharid aur bech lagbhag barabar hain — paas me koi ek taraf bhaari nahi hai.","Nearby, buys and sells are roughly equal — neither side is heavy nearby."));
+
+  var score=0,reasons=[];
+  if(buyPct>=55){score++;reasons.push(L("kharid order zyada","more buy orders"));}
+  else if(buyPct<=45){score--;reasons.push(L("bech order zyada","more sell orders"));}
+  if(state.funding!=null){
+    if(state.funding>0.0001){score++;reasons.push(L("long bheed zyada","long crowd heavier"));}
+    else if(state.funding<-0.0001){score--;reasons.push(L("short bheed zyada","short crowd heavier"));}
+  }
+  var oiUp=null;
+  if(state.oi!=null&&state.oiPrev){
+    var ch=(state.oi-state.oiPrev)/state.oiPrev*100;
+    if(ch>0.1)oiUp=true;else if(ch<-0.1)oiUp=false;
+  }
+  var v,vt;
+  if(score>=2){
+    v=L("Ishara upar ki taraf hai","The signs point upward");
+    vt=L("Teeno me se zyada ishare upar ke hain ("+reasons.join(", ")+"). Iska matlab sirf itna hai ki paisa aur bheed upar ki taraf hai — ye tip nahi hai, aur bheed zyada bhar jaye to ulta move bhi tez aata hai.",
+         "Most signs point up ("+reasons.join(", ")+"). It only means money and crowd are on the upside — it is not a tip, and an overcrowded side can also reverse fast.");
+  }else if(score<=-2){
+    v=L("Ishara neeche ki taraf hai","The signs point downward");
+    vt=L("Teeno me se zyada ishare neeche ke hain ("+reasons.join(", ")+"). Iska matlab sirf itna hai ki paisa aur bheed neeche ki taraf hai — ye tip nahi hai, aur bheed zyada bhar jaye to upar ka squeeze bhi tez aata hai.",
+         "Most signs point down ("+reasons.join(", ")+"). It only means money and crowd are on the downside — it is not a tip, and an overcrowded side can also squeeze up fast.");
+  }else{
+    v=L("Ishara mila-jula hai","The signs are mixed");
+    vt=L("Teeno number ek taraf nahi bol rahe ("+(reasons.length?reasons.join(", "):L("koi saaf jhukav nahi","no clear tilt"))+"). Aise me jaldbazi nahi — saaf direction aane do, apne plan se chalo.",
+         "The three numbers are not speaking in one direction ("+(reasons.length?reasons.join(", "):"no clear tilt")+"). No hurry here — let a clear direction come and follow your plan.");
+  }
+  if(oiUp===true)vt+=L(" Open interest badh raha hai, matlab move me naya paisa aa raha hai."," Open interest is rising, meaning new money is entering the move.");
+  else if(oiUp===false)vt+=L(" Open interest ghat raha hai, matlab position band ho rahe hain."," Open interest is falling, meaning positions are closing.");
+  $("verdict").textContent=v;
+  $("verdictText").textContent=vt;
+}
+
+function loadAll(){
+  var btn=$("refreshBtn");btn.disabled=true;
+  return Promise.allSettled([
+    loadBook("BTC_USDT",0.0001,25,"btc",0),
+    loadBook("ETH_USDT",0.01,2,"eth",2),
+    loadStats(),
+    loadFunding()
+  ]).then(function(){paintSummary();btn.disabled=false;});
+}
+$("refreshBtn").addEventListener("click",loadAll);
+loadAll();
+setInterval(loadAll,20000);
+
+/* share copy */
+var copyBtn=$("copyBtn");
+copyBtn.addEventListener("click",function(){
+  var url="https://thepayrolltrader.github.io/order-book.html";
+  function done(){copyBtn.textContent=L("✓ Copy ho gaya","✓ Copied");setTimeout(function(){copyBtn.textContent=L("Link copy karo","Copy link");},2000);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,function(){});}
+});
+})();
+</script>
+</body>
+</html>

@@ -600,6 +600,7 @@ details.ptr summary::-webkit-details-marker{display:none}
     <nav class="nav" aria-label="Main">
       <a href="#market">Market</a>
       <a href="market.html">Aaj ka Market</a>
+      <a href="order-book.html">Order Book</a>
       <a href="#liquidation">Liquidation</a>
       <a href="journal.html" target="_blank" rel="noopener">Journal ↗</a>
       <a href="calculators.html">Calculators</a>
@@ -655,7 +656,7 @@ details.ptr summary::-webkit-details-marker{display:none}
       </div>
       <div class="row" data-scan="XAUTUSD" id="gold">
         <div class="name">Gold<small>XAUT · live market</small></div>
-        <div class="right"><div class="price">—</div><div class="chg">live load ho raha hai…</div></div>
+        <div class="right"><div class="price">—</div><div class="price-usd-sub" id="goldUsdSub" hidden style="font-size:13px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums"></div><div class="chg">live load ho raha hai…</div></div>
       </div>
     </div>
     <p class="note"><a href="market.html#gold">Gold Price Live / XAUUSD — bada price aur Bitcoin price ek saath dekho →</a> · <a href="market.html">Fear &amp; Greed, funding rate, open interest — Aaj ka Market →</a></p>
@@ -1246,6 +1247,20 @@ details.ptr summary::-webkit-details-marker{display:none}
   function fmt(n){return '$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
   function istTime(){return new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit',second:'2-digit'});}
   function flash(el,up){if(!el)return;el.classList.remove('flash-up','flash-down');void el.offsetWidth;el.classList.add(up?'flash-up':'flash-down');setTimeout(function(){el.classList.remove('flash-up','flash-down');},650);}
+  /* Gold currency rule: India me bada INR, just neeche bracket me chhota USD; bahar sirf USD. BTC/ETH hamesha USD. */
+  var IS_INDIA=false;
+  try{var _tz=(Intl.DateTimeFormat().resolvedOptions().timeZone)||'';IS_INDIA=(_tz==='Asia/Kolkata'||_tz==='Asia/Calcutta');}catch(e){}
+  var inrRate=null,inrRateAt=0;
+  function loadInrRate(){
+    if(!IS_INDIA)return;
+    if(inrRate&&Date.now()-inrRateAt<3600000)return;
+    fetch('https://open.er-api.com/v6/latest/USD',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+      var r=j&&j.rates?parseFloat(j.rates.INR):NaN;
+      if(isFinite(r)&&r>50&&r<200){inrRate=r;inrRateAt=Date.now();
+        var g=(window.__tptLive||{})['XAUTUSD'];if(g)setPrice('XAUTUSD',g.price,g.chg);}
+    }).catch(function(){});
+  }
+  if(IS_INDIA)loadInrRate();
   function setPrice(sym,price,chg){
     if(!isFinite(price)||price<=0)return;
     var up=prevPrice[sym]==null?chg>=0:price>=prevPrice[sym], changed=prevPrice[sym]!=null&&price!==prevPrice[sym];
@@ -1256,7 +1271,18 @@ details.ptr summary::-webkit-details-marker{display:none}
         c.textContent=(cu?'▲ +':'▼ ')+chg.toFixed(2)+'% · 24h';c.className='t-chg '+(cu?'t-up':'t-down');}
     });
     document.querySelectorAll('[data-scan="'+sym+'"]').forEach(function(el){
-      var pe=el.querySelector('.price');pe.textContent=fmt(price);if(changed)flash(pe,up);
+      var pe=el.querySelector('.price');
+      if(sym==='XAUTUSD'&&IS_INDIA&&inrRate){
+        pe.textContent='₹'+Math.round(price*inrRate).toLocaleString('en-IN');
+        var sub=el.querySelector('.price-usd-sub');
+        if(sub){sub.textContent='('+fmt(price)+')';sub.hidden=false;}
+      }else{
+        pe.textContent=fmt(price);
+        var sub2=el.querySelector('.price-usd-sub');
+        if(sub2){sub2.textContent='';sub2.hidden=true;}
+        if(sym==='XAUTUSD'&&IS_INDIA)loadInrRate();
+      }
+      if(changed)flash(pe,up);
       if(chg!=null&&isFinite(chg)){var c=el.querySelector('.chg'),cu=chg>=0;
         c.textContent=(cu?'▲ +':'▼ ')+chg.toFixed(2)+'% · 24 ghante';c.style.color=cu?'var(--green)':'var(--red)';}
     });

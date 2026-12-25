@@ -141,6 +141,7 @@ h1{font-size:clamp(28px,4.5vw,44px);line-height:1.12;letter-spacing:-.025em;marg
 .lslabels{display:flex;justify-content:space-between;margin-top:8px;font-weight:700;font-size:15px}
 /* Gold */
 .gold-sec{margin-bottom:18px;scroll-margin-top:84px}
+.gold-usd-sub{font-size:17px;font-weight:700;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
 .gold-price{font-size:clamp(46px,8vw,72px);font-weight:800;line-height:1;letter-spacing:-.03em;color:var(--gold);margin-top:8px}
 .chg{display:inline-block;font-weight:800;font-size:16px;margin-left:12px;vertical-align:middle}
 .btc-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}
@@ -185,6 +186,7 @@ footer nav{margin:0 0 14px}
     <nav aria-label="Main">
       <a href="index.html">Home</a>
       <a href="market.html" class="active" aria-current="page">Aaj ka Market</a>
+      <a href="order-book.html">Order Book</a>
       <a href="calculators.html">Calculators</a>
       <a href="learn.html">Seekho</a>
       <a href="journal.html">Journal</a>
@@ -283,6 +285,7 @@ footer nav{margin:0 0 14px}
   <section class="card gold-sec" id="gold" aria-label="Gold price live XAUUSD aur BTC price">
     <h2><span class="en">Gold Price Live</span> · XAUUSD (sona)</h2>
     <div><span class="gold-price" id="goldPrice">—</span><span class="chg" id="goldChg"></span></div>
+    <div class="gold-usd-sub" id="goldUsdSub" hidden></div>
     <div style="color:var(--muted);font-weight:600;font-size:14px">1 troy ounce sone ka bhaav, dollar me</div>
     <div class="btc-row">
       <span class="name">Bitcoin (BTC)</span>
@@ -321,6 +324,7 @@ footer nav{margin:0 0 14px}
     <nav aria-label="Footer">
       <a href="index.html">Home</a>
       <a href="market.html">Aaj ka Market</a>
+      <a href="order-book.html">Order Book</a>
       <a href="calculators.html">Calculators</a>
       <a href="learn.html">Seekho</a>
       <a href="journal.html">Journal</a>
@@ -498,8 +502,35 @@ function loadDominance(){
 }
 
 /* ---------- 6. Gold (XAUT) + BTC price — exchange, fallback live market data spot ---------- */
+/* Gold currency rule: India se khule to bada INR, just neeche bracket me chhota USD.
+   India ke bahar sirf USD. BTC hamesha USD. INR rate live na mile to USD hi. */
+var IS_INDIA=false;
+try{var _tz=(Intl.DateTimeFormat().resolvedOptions().timeZone)||"";IS_INDIA=(_tz==="Asia/Kolkata"||_tz==="Asia/Calcutta");}catch(e){}
+var inrRate=null,inrRateAt=0;
+function loadInrRate(){
+  if(!IS_INDIA)return Promise.resolve(null);
+  if(inrRate&&Date.now()-inrRateAt<3600000)return Promise.resolve(inrRate);
+  return fetchJSON("https://open.er-api.com/v6/latest/USD").then(function(j){
+    var r=j&&j.rates?parseFloat(j.rates.INR):NaN;
+    if(isFinite(r)&&r>50&&r<200){inrRate=r;inrRateAt=Date.now();return r;}
+    return null;
+  }).catch(function(){return null;});
+}
+function inr(n){return "₹"+Number(n).toLocaleString("en-IN",{maximumFractionDigits:0});}
+function paintGold(gold){
+  var sub=$("goldUsdSub");
+  if(IS_INDIA&&inrRate){
+    $("goldPrice").textContent=inr(gold*inrRate);
+    sub.textContent="("+usd(gold,2)+")";
+    sub.hidden=false;
+  }else{
+    $("goldPrice").textContent=usd(gold,2);
+    sub.textContent="";sub.hidden=true;
+  }
+}
 function paintPrices(gold,goldChg,btc,btcChg,source){
-  $("goldPrice").textContent=usd(gold,2);
+  paintGold(gold);
+  if(IS_INDIA&&!inrRate){loadInrRate().then(function(r){if(r)paintGold(gold);});}
   $("goldChg").innerHTML=chgHTML(goldChg);
   $("btcPrice").textContent=usd(btc,0);
   $("btcChg").innerHTML=chgHTML(btcChg);

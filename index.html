@@ -25,6 +25,15 @@
 })();
 </script>
 <noscript><style>html.i18n-pending body{visibility:visible}
+
+  .faq-grid,.terms-grid{display:grid;gap:14px}
+  @media(min-width:820px){.faq-grid,.terms-grid{grid-template-columns:1fr 1fr}}
+  .faq-grid .card,.terms-grid .card{padding:20px}
+  .faq-grid h3,.terms-grid h3{margin:0 0 8px;font-size:18px}
+  .faq-grid p,.terms-grid p{margin:0;color:var(--muted);line-height:1.65}
+  .share-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .share-row a,.share-row button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 18px;font:600 14px Inter,sans-serif;text-decoration:none;cursor:pointer}
+  .share-row a:hover,.share-row button:hover{border-color:var(--gold2)}
 </style></noscript>
 <title>The Payroll Trader — Compounding Calculator, Market Sentiment, Liquidation Levels</title>
 <meta name="description" content="Free compounding calculator, market sentiment today, BTC ETH liquidation levels, economic calendar aur Sunday Advanced Price Action Live Session — simple Hinglish me.">
@@ -38,12 +47,17 @@
 <meta property="og:site_name" content="The Payroll Trader">
 <meta property="og:title" content="The Payroll Trader — Compounding Calculator, Market Sentiment, Liquidation Levels">
 <meta property="og:description" content="Free compounding calculator, market sentiment today, BTC ETH liquidation levels, economic calendar aur Sunday Advanced Price Action Live Session — simple Hinglish me.">
+<meta property="og:image" content="https://thepayrolltrader.github.io/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Payroll Trader — Chart kholte hi price padh lo">
 <meta property="og:locale" content="hi_IN">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Payroll Trader — Compounding Calculator, Market Sentiment, Liquidation Levels">
+<meta name="twitter:image" content="https://thepayrolltrader.github.io/og-cover.jpg">
 <meta name="twitter:description" content="Free compounding calculator, market sentiment today, BTC ETH liquidation levels, economic calendar aur Sunday Advanced Price Action Live Session — simple Hinglish me.">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -54,7 +68,8 @@
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Kya ye live session bilkul beginners ke liye hai?","acceptedAnswer":{"@type":"Answer","text":"Nahi. Ye Advanced Price Action Live Session bilkul beginners ke liye nahi hai, basic trading nahi sikhate. Starting thode advanced level se hoti hai."}},
 {"@type":"Question","name":"Live session kab hai aur price kya hai?","acceptedAnswer":{"@type":"Answer","text":"Sunday 27 Dec 2026, 11 AM-2 PM IST, Zoom par live. Limited Time Offer me ₹999 crossed, ₹99 only. Recording nahi milegi."}},
-{"@type":"Question","name":"Compounding calculator free hai kya?","acceptedAnswer":{"@type":"Answer","text":"Haan, compounding calculator bilkul free hai aur ₹, $ aur € teeno me chalta hai."}},
+{"@type":"Question","name":"Market sentiment kaise samjhein?","acceptedAnswer":{"@type":"Answer","text":"Market sentiment 50 se upar ho to bullish jhukaav, 50 se neeche ho to bearish jhukaav. Sirf sentiment par trade nahi lena chahiye, chart bhi dekhna chahiye."}},
+{"@type":"Question","name":"BOS aur Market Shift me kya farak hai?","acceptedAnswer":{"@type":"Answer","text":"BOS matlab price purane high ya low ko tod ke trend ki taraf badhe. Market Shift matlab trend ke khilaf bada swing toot jaye, mahaul badal sakta hai."}},{"@type":"Question","name":"Compounding calculator free hai kya?","acceptedAnswer":{"@type":"Answer","text":"Haan, compounding calculator bilkul free hai aur ₹, $ aur € teeno me chalta hai."}},
 {"@type":"Question","name":"Liquidation levels kya batate hain?","acceptedAnswer":{"@type":"Answer","text":"BTC aur ETH ke 12h, 24h aur 48h liquidation levels batate hain ki price kahan jaye to badi liquidation ho sakti hai. Ye live estimate hai, guarantee nahi."}}]}
 ]}
 </script>
@@ -953,6 +968,37 @@ details.ptr summary::-webkit-details-marker{display:none}
     <p class="note">Ye example growth hai samjhane ke liye — asli market me har mahine fix growth ki <b>koi guarantee nahi</b> hoti, loss bhi hota hai. Conversion andaza rate par hai (₹83 ≈ $1, ₹90 ≈ €1).</p>
   </section>
 
+
+  <!-- FAQ + TRADING TERMS (SEO content) -->
+  <section class="sec" id="faq" aria-label="Trading FAQ — compounding calculator, liquidation levels, market sentiment">
+    <div class="eyebrow">FAQ</div>
+    <h2>Aksar poochhe jaane<br>wale sawal.</h2>
+    <div class="faq-grid">
+      <div class="card"><h3>Compounding calculator kya hai?</h3><p>Compounding matlab munafe par bhi munafa. Upar wala <a href="#compounding-calculator">free compounding calculator</a> dikhata hai ki har mahine thoda paisa lagane se lambe time me rakam kaise badhti hai. Ye example hai, guarantee nahi.</p></div>
+      <div class="card"><h3>Liquidation level kaise padhein?</h3><p><a href="#liquidation">BTC ETH liquidation levels</a> batate hain ki price kitna upar ya neeche jaye to badi liquidation ho sakti hai. Jahan rakam zyada, wahan price aksar khinchta hai. Ye live estimate hai, pakki baat nahi.</p></div>
+      <div class="card"><h3>Market sentiment kaise samjhein?</h3><p><a href="#sentiment">Market sentiment</a> ek number me batata hai ki mahaul bullish hai ya bearish. 50 se upar bullish jhukaav, 50 se neeche bearish. Sirf is par trade mat lo, chart bhi dekho.</p></div>
+      <div class="card"><h3>Economic calendar kyun zaroori hai?</h3><p><a href="#calendar">Economic calendar</a> me CPI, FOMC jaise bade events pehle se dikhte hain. Aise time par price tez hilta hai, isliye pehle se taiyaar raho.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="trading-terms" aria-label="Trading terms glossary — BOS, Market Shift, FVG, Order Block, liquidity">
+    <div class="eyebrow">Trading Terms</div>
+    <h2>Trading terms,<br>simple shabdon me.</h2>
+    <div class="terms-grid">
+      <div class="card"><h3>BOS — Break of Structure</h3><p>Price purane high ya low ko tod ke aage badhe, matlab trend usi taraf ja raha hai.</p></div>
+      <div class="card"><h3>MS — Market Shift</h3><p>Uptrend me aakhri bada low toot jaye ya downtrend me bada high, matlab mahaul badal sakta hai.</p></div>
+      <div class="card"><h3>FVG — Fair Value Gap</h3><p>Tez move me chart par chhoota hua khaali hissa, jahan price aksar wapas aata hai.</p></div>
+      <div class="card"><h3>Order Block</h3><p>Wo candle jahan se bada move shuru hua tha. Price wapas wahan aaye to reaction mil sakta hai.</p></div>
+      <div class="card"><h3>Liquidity</h3><p>Jahan bahut saare stop loss phanse hote hain. Price aksar pehle wahi saaf karke mudta hai.</p></div>
+      <div class="card"><h3>SL, TP aur RR</h3><p>SL matlab stop loss, TP matlab target, aur RR matlab risk ke badle kitna munafa. 1:2 matlab 1 ka risk, 2 ka target.</p></div>
+    </div>
+    <div class="share-row" aria-label="Website share karo">
+      <a href="https://wa.me/?text=Chart%20kholte%20hi%20price%20padh%20lo%20—%20free%20live%20BTC%20ETH%20Gold%2C%20liquidation%20levels%20aur%20compounding%20calculator%3A%20https%3A%2F%2Fthepayrolltrader.github.io%2F" target="_blank" rel="noopener">WhatsApp par share karo</a>
+      <a href="https://twitter.com/intent/tweet?text=Chart%20kholte%20hi%20price%20padh%20lo%20—%20free%20live%20tools%20simple%20Hinglish%20me&url=https%3A%2F%2Fthepayrolltrader.github.io%2F" target="_blank" rel="noopener">X par share karo</a>
+      <button type="button" id="copySiteLink">Link copy karo</button>
+    </div>
+  </section>
+
   <!-- ABOUT -->
   <section class="sec" id="about" aria-label="The Payroll Trader ke baare me">
     <div class="eyebrow">About</div>
@@ -980,7 +1026,7 @@ details.ptr summary::-webkit-details-marker{display:none}
       The Payroll Trader · Noor Bezul Hasan<br>
       <a href="#market">Market</a>
       <a href="#sentiment">Sentiment</a>
-      <a href="#calendar">Calendar</a> · <a href="#course">Live Session</a> · <a href="#compounding-calculator">Compounding Calculator</a> · <a href="https://www.instagram.com/thepayrolltrader/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.youtube.com/@noorbezulhasan" target="_blank" rel="noopener">YouTube</a>
+      <a href="#calendar">Calendar</a> · <a href="#course">Live Session</a> · <a href="#compounding-calculator">Compounding Calculator</a> · <a href="#trading-terms">Trading Terms</a> · <a href="#faq">FAQ</a> · <a href="journal.html">Trading Journal</a> · <a href="https://www.instagram.com/thepayrolltrader/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.youtube.com/@noorbezulhasan" target="_blank" rel="noopener">YouTube</a>
     </div>
   </footer>
 </main>
@@ -1628,5 +1674,6 @@ else if(h.indexOf('youtube.com')>-1)hit('youtube-click');}catch(err){}},{passive
 function apply(){document.querySelectorAll('details.ptr').forEach(function(d){d.open=mq.matches;});}
 apply();if(mq.addEventListener)mq.addEventListener('change',apply);})();
 </script>
+<script>document.getElementById('copySiteLink')?.addEventListener('click',function(){var b=this;navigator.clipboard&&navigator.clipboard.writeText('https://thepayrolltrader.github.io/').then(function(){b.textContent='Link copy ho gaya ✓';setTimeout(function(){b.textContent='Link copy karo'},2000)});});</script>
 </body>
 </html>

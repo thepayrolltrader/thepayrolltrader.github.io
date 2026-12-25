@@ -113,6 +113,15 @@ input:focus{outline:2px solid var(--gold);outline-offset:1px}
 .rgrid .alt2{color:var(--muted);font-size:12.5px;font-weight:400}
 .warn{display:none;border:1px solid var(--amber);color:var(--amber);border-radius:12px;padding:12px 16px;line-height:1.6;font-size:14px;margin-top:16px;font-weight:600}
 .warn.show{display:block}
+.coin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.coin-tabs button{flex:1 1 0;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:14px;padding:13px 10px;font-weight:800;font-size:16px}
+.coin-tabs button.active{background:var(--gold);color:#211a12;border-color:var(--gold)}
+.live-chip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:13.5px;color:var(--muted);font-weight:700}
+.live-dot{width:9px;height:9px;border-radius:50%;background:var(--green);display:inline-block}
+.live-chip button{border:1px solid var(--line);background:transparent;color:var(--gold2);border-radius:999px;padding:6px 14px;font-weight:800;min-height:36px;font-size:13px}
+.live-chip button:hover{border-color:var(--gold)}
+.mode-row{margin:0 0 16px}
+.hidden{display:none!important}
 details{margin-top:20px;border-top:1px solid var(--line);padding-top:14px}
 summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:6px 0;min-height:32px}
 details p,details li{color:var(--muted);line-height:1.7;font-size:14.5px}
@@ -182,8 +191,13 @@ footer a{color:var(--gold2);font-weight:700;text-decoration:none}
 
 <!-- ============ 1. POSITION SIZE ============ -->
 <section class="calc" id="position-size">
-  <h2>BTC Position Size Calculator — <em>kitna BTC lun?</em></h2>
-  <p class="sub">Account aur risk batao, entry aur stop loss batao — quantity khud nikalti hai. Pehle risk fix karo, quantity baad me. Yahi order sahi hai.</p>
+  <h2>Position Size Calculator — <em>kitna lun?</em></h2>
+  <p class="sub">BTC, Ethereum ya Gold chuno. Risk percentage me batao ya seedha dollar me — entry par live price khud aa jayega, stop loss batao, quantity khud nikalti hai. Pehle risk fix karo, quantity baad me. Yahi order sahi hai.</p>
+  <div class="coin-tabs" role="group" aria-label="Coin chuno">
+    <button type="button" data-coin="BTC" class="active" aria-pressed="true">BTC</button>
+    <button type="button" data-coin="ETH" aria-pressed="false">Ethereum</button>
+    <button type="button" data-coin="GOLD" aria-pressed="false">Gold</button>
+  </div>
 
   <div class="cur-row">
     <div class="seg" role="group" aria-label="Currency">
@@ -195,9 +209,16 @@ footer a{color:var(--gold2);font-weight:700;text-decoration:none}
 
   <div class="cols">
     <div>
+      <div class="mode-row">
+        <label>Risk kaise bataoge?</label>
+        <div class="seg" role="group" aria-label="Risk mode">
+          <button type="button" data-risk-mode="pct" class="active" aria-pressed="true">% Risk</button>
+          <button type="button" data-risk-mode="direct" aria-pressed="false">Seedha <span class="cur-sym">$</span> Risk</button>
+        </div>
+      </div>
       <div class="grid">
-        <div><label for="ps-account">Account size (<span class="cur-sym">$</span>)</label><input id="ps-account" type="number" step="any" min="0" inputmode="decimal" value="1000"></div>
-        <div><label for="ps-risk">Risk per trade (%)</label><input id="ps-risk" type="number" step="any" min="0" inputmode="decimal" value="1">
+        <div id="ps-pct-account"><label for="ps-account">Account size (<span class="cur-sym">$</span>)</label><input id="ps-account" type="number" step="any" min="0" inputmode="decimal" value="1000"></div>
+        <div id="ps-pct-risk"><label for="ps-risk">Risk per trade (%)</label><input id="ps-risk" type="number" step="any" min="0" inputmode="decimal" value="1">
           <div class="chips" id="riskChips">
             <button type="button" data-risk="0.5">0.5%</button>
             <button type="button" data-risk="1" class="active">1%</button>
@@ -205,19 +226,19 @@ footer a{color:var(--gold2);font-weight:700;text-decoration:none}
             <button type="button" data-risk="2">2%</button>
           </div>
         </div>
-        <div><label for="ps-entry">Entry price (<span class="cur-sym">$</span>)</label><input id="ps-entry" type="number" step="any" min="0" inputmode="decimal" value="50000"></div>
+        <div id="ps-direct-risk" class="hidden full"><label for="ps-risk-direct">Kitna <span class="cur-sym">$</span> risk karna hai? (stop loss hit to itna hi loss)</label><input id="ps-risk-direct" type="number" step="any" min="0" inputmode="decimal" value="10"></div>
+        <div class="full"><label for="ps-entry">Entry price (<span class="cur-sym">$</span>) — live price khud aata hai, chaaho to badal do</label><input id="ps-entry" type="number" step="any" min="0" inputmode="decimal" value="50000">
+          <div class="live-chip"><span class="live-dot" aria-hidden="true"></span><span id="liveChip">Live BTC price la raha hoon…</span><button type="button" id="liveBtn">Live price par wapas</button></div>
+        </div>
         <div><label for="ps-sl">Stop loss (<span class="cur-sym">$</span>)</label><input id="ps-sl" type="number" step="any" min="0" inputmode="decimal" value="49000"></div>
         <div><label for="ps-target">Target price (<span class="cur-sym">$</span>) — optional, RR ke liye</label><input id="ps-target" type="number" step="any" min="0" inputmode="decimal" value="53000"></div>
-        <div style="align-self:end">
-          <button class="btn-ghost" type="button" id="liveBtn" style="width:100%">Live BTC price entry me bharo</button>
-        </div>
       </div>
-      <p class="status" id="liveStatus">Live price live market data spot BTC/USDT se aata hai. exchange par price thoda alag ho sakta hai — order se pehle wahan confirm kar lena.</p>
+      <p class="status" id="liveStatus">Live price live market data se aata hai. Jahan tum trade karte ho wahan price thoda alag ho sakta hai — order se pehle wahan confirm kar lena.</p>
     </div>
 
     <div class="result" aria-live="polite">
       <div class="rlabel">Quantity lo <span id="ps-dir"></span></div>
-      <div class="big"><span id="ps-qty">—</span> <small>BTC</small></div>
+      <div class="big"><span id="ps-qty">—</span> <small id="ps-unit">BTC</small></div>
       <p class="alt" id="ps-qty-alt"></p>
       <div class="rgrid">
         <div><span>Position value</span><b id="ps-posval">—</b><span class="alt2" id="ps-posval-alt"></span></div>
@@ -230,10 +251,15 @@ footer a{color:var(--gold2);font-weight:700;text-decoration:none}
   </div>
 
   <details>
-    <summary>Formula aur example samjho</summary>
-    <p><span class="formula">Quantity = (Account × Risk%) ÷ |Entry − Stop Loss|</span></p>
-    <p><b>Example:</b> Account $1,000, risk 1% matlab ek trade me max $10 ka loss. Entry $50,000, stop loss $49,000 — faasla $1,000. Quantity = $10 ÷ $1,000 = <b>0.01 BTC</b>. Position value $500, aur SL hit hua to loss sirf $10. Target $53,000 ho to reward risk ka 3 guna — RR 1:3.</p>
+    <summary>Quantity kaise nikli — formula aur example</summary>
+    <p>Quantity hamesha ek hi hisaab se nikalti hai: pehle ye fix karo ki stop loss hit hua to <b>kitna paisa jayega</b>, phir dekho entry se stop loss kitna door hai. Risk ko us faasle se baant do — quantity aa gayi.</p>
+    <p><span class="formula">Quantity = Risk Amount ÷ |Entry − Stop Loss|</span></p>
+    <p><b>Percentage mode me</b> risk amount account se banta hai: Account × Risk%. <b>Example:</b> Account $1,000, risk 1% matlab ek trade me max $10 ka loss. Entry $50,000, stop loss $49,000 — faasla $1,000. Quantity = $10 ÷ $1,000 = <b>0.01 BTC</b>. Position value $500, aur SL hit hua to loss sirf $10. Target $53,000 ho to reward risk ka 3 guna — RR 1:3.</p>
+    <p><b>Seedha dollar mode me</b> account ki zaroorat nahi — bas bolo kitna dollar risk karna hai. <b>Example:</b> $25 risk, Ethereum entry $1,600, stop loss $1,550 — faasla $50. Quantity = $25 ÷ $50 = <b>0.5 ETH</b>. Position value $800. SL hit to loss $25, usse zyada nahi.</p>
+    <p><b>Gold me</b> quantity <b>ounce</b> me aati hai (1 ounce = lagbhag 31.1 gram). <b>Example:</b> $20 risk, entry $3,600, stop loss $3,560 — faasla $40. Quantity = $20 ÷ $40 = <b>0.5 ounce</b>. Position value $1,800.</p>
     <ul>
+      <li>Coin tab badalte hi uska live price entry me aa jata hai, aur stop loss/target entry ke hisaab se 2% neeche / 6% upar set ho jata hai — apne setup ke hisaab se badal lena.</li>
+      <li>Entry price khud badal sakte ho. Wapas live price chahiye to "Live price par wapas" dabao.</li>
       <li>Stop loss entry se neeche = <b>Long</b>, upar = <b>Short</b>. Calculator khud samajh leta hai.</li>
       <li>Risk 2% se zyada rakha to warning aayegi — zyada risk matlab account jaldi khatm.</li>
       <li>Position value account se zyada hai to leverage lagega. Leverage matlab liquidation ka risk bhi — pehle samjho, phir lo.</li>
@@ -364,10 +390,10 @@ footer a{color:var(--gold2);font-weight:700;text-decoration:none}
 
 <script>
 /*CALC-START*/
-function positionCalc(account,riskPct,entry,sl,target){
+function positionCalc(account,riskPct,entry,sl,target,riskAmtDirect){
   var out={valid:false};
-  if(!(account>0)||!(riskPct>0)||!(entry>0)||!(sl>0)||entry===sl)return out;
-  var riskAmt=account*riskPct/100;
+  var riskAmt=(riskAmtDirect>0)?riskAmtDirect:((account>0&&riskPct>0)?account*riskPct/100:0);
+  if(!(riskAmt>0)||!(entry>0)||!(sl>0)||entry===sl)return out;
   var stopDist=Math.abs(entry-sl);
   var qty=riskAmt/stopDist;
   out.valid=true;
@@ -376,7 +402,7 @@ function positionCalc(account,riskPct,entry,sl,target){
   out.stopPct=stopDist/entry*100;
   out.qty=qty;
   out.posValue=qty*entry;
-  out.leverage=out.posValue/account;
+  out.leverage=(account>0)?out.posValue/account:null;
   out.direction=sl<entry?'Long':'Short';
   out.rr=null;out.profit=null;
   if(target>0&&target!==entry){
@@ -447,19 +473,27 @@ function fmtBoth(amount){
 }
 
 /* ---------- Position size ---------- */
+var COINS={
+  BTC:{name:'BTC',pair:'BTC_USDT',sym:'BTCUSD',unit:'BTC',defEntry:50000},
+  ETH:{name:'Ethereum',pair:'ETH_USDT',sym:'ETHUSD',unit:'ETH',defEntry:1600},
+  GOLD:{name:'Gold',pair:'XAUT_USDT',sym:'XAUTUSD',unit:'ounce',defEntry:3600}
+};
+var coin='BTC',riskMode='pct',liveUSD=null,liveAt=0,entryManual=false;
+function coinName(){return COINS[coin].name;}
+function roundPrice(v){return v>=1000?Math.round(v*100)/100:Math.round(v*10000)/10000;}
 function renderPosition(){
-  var r=positionCalc(num('ps-account'),num('ps-risk'),num('ps-entry'),num('ps-sl'),num('ps-target'));
+  var r=positionCalc(num('ps-account'),num('ps-risk'),num('ps-entry'),num('ps-sl'),num('ps-target'),riskMode==='direct'?num('ps-risk-direct'):0);
   var warn=$('ps-warn'),msgs=[];
   if(!r.valid){
-    $('ps-qty').textContent='—';$('ps-dir').textContent='';$('ps-qty-alt').textContent=L('Account, risk, entry aur stop loss bharo — entry aur SL alag hone chahiye.','Fill account, risk, entry and stop loss — entry and SL must be different.','口座、リスク、エントリー、ストップロスを入力してください。エントリーとSLは別でなければなりません。','请填写账户、风险、入场和止损——入场和止损必须不同。');
+    $('ps-qty').textContent='—';$('ps-dir').textContent='';$('ps-unit').textContent=COINS[coin].unit;$('ps-qty-alt').textContent=L('Risk, entry aur stop loss bharo — entry aur SL alag hone chahiye.','Fill account, risk, entry and stop loss — entry and SL must be different.','口座、リスク、エントリー、ストップロスを入力してください。エントリーとSLは別でなければなりません。','请填写账户、风险、入场和止损——入场和止损必须不同。');
     ['ps-posval','ps-riskamt','ps-stopdist','ps-rr'].forEach(function(id){$(id).textContent='—';});
     $('ps-posval-alt').textContent='';$('ps-riskamt-alt').textContent='';$('ps-profit').textContent='';
     warn.className='warn';warn.textContent='';return;
   }
-  $('ps-qty').textContent=r.qty.toFixed(6);
+  $('ps-qty').textContent=r.qty.toFixed(6);$('ps-unit').textContent=COINS[coin].unit;
   $('ps-dir').textContent='· '+r.direction;
   var pv=fmtBoth(r.posValue),ra=fmtBoth(r.riskAmt);
-  $('ps-qty-alt').textContent=L('Position value ','Position value ','ポジション価値 ','仓位价值 ')+pv.main+' ('+pv.alt+')';
+  $('ps-qty-alt').textContent=(coin==='GOLD'?L('1 ounce = lagbhag 31.1 gram · ','1 ounce = about 31.1 grams · ','1オンス = 約31.1グラム · ','1盎司 ≈ 31.1克 · '):'')+L('Position value ','Position value ','ポジション価値 ','仓位价值 ')+pv.main+' ('+pv.alt+')';
   $('ps-posval').textContent=pv.main;$('ps-posval-alt').textContent=pv.alt;
   $('ps-riskamt').textContent=ra.main;$('ps-riskamt-alt').textContent=ra.alt;
   $('ps-stopdist').textContent=r.stopPct.toFixed(2)+'%  ('+fmt(r.stopDist,cur)+')';
@@ -470,13 +504,13 @@ function renderPosition(){
     $('ps-rr').textContent='—';
     $('ps-profit').textContent=num('ps-target')>0?L('Target galat side par hai','Target is on the wrong side','ターゲットが逆側です','目标在错误的一侧'):L('Target bharo to RR dikhega','Fill target to see RR','ターゲットを入れるとRRが表示されます','填写目标即可看到盈亏比');
   }
-  if(num('ps-risk')>2)msgs.push(L('⚠ Risk 2% se zyada hai. Ek-do galat trade aur account ka bada hissa gaya. Risk kam rakho, game lamba khelo.','⚠ Risk is above 2%. One or two wrong trades and a big part of the account is gone. Keep risk low, play the long game.','⚠ リスクが2%を超えています。1〜2回のミストレードで口座の大きな部分が消えます。リスクを低く、長く続けましょう。','⚠ 风险超过2%。一两笔错误交易就会亏掉账户的很大一部分。保持低风险，玩长线。'));
-  if(r.leverage>1)msgs.push(L('⚠ Position value account se zyada hai — lagbhag ','⚠ Position value is more than the account — about ','⚠ ポジション価値が口座より大きいです — 約','⚠ 仓位价值超过账户——约需 ')+r.leverage.toFixed(2)+L('x leverage lagega. Liquidation price entry ke paas aa sakta hai, pehle samajh lo.','x leverage will apply. Liquidation price can come close to entry, understand first.','倍のレバレッジがかかります。清算価格がエントリーに近づくことがあるので、まず理解してください。','x 杠杆。爆仓价可能接近入场价，请先理解。'));
+  if(riskMode==='pct'&&num('ps-risk')>2)msgs.push(L('⚠ Risk 2% se zyada hai. Ek-do galat trade aur account ka bada hissa gaya. Risk kam rakho, game lamba khelo.','⚠ Risk is above 2%. One or two wrong trades and a big part of the account is gone. Keep risk low, play the long game.','⚠ リスクが2%を超えています。1〜2回のミストレードで口座の大きな部分が消えます。リスクを低く、長く続けましょう。','⚠ 风险超过2%。一两笔错误交易就会亏掉账户的很大一部分。保持低风险，玩长线。'));
+  if(r.leverage&&r.leverage>1)msgs.push(L('⚠ Position value account se zyada hai — lagbhag ','⚠ Position value is more than the account — about ','⚠ ポジション価値が口座より大きいです — 約','⚠ 仓位价值超过账户——约需 ')+r.leverage.toFixed(2)+L('x leverage lagega. Liquidation price entry ke paas aa sakta hai, pehle samajh lo.','x leverage will apply. Liquidation price can come close to entry, understand first.','倍のレバレッジがかかります。清算価格がエントリーに近づくことがあるので、まず理解してください。','x 杠杆。爆仓价可能接近入场价，请先理解。'));
   warn.textContent=msgs.join(' ');
   warn.className='warn'+(msgs.length?' show':'');
 }
-['ps-account','ps-risk','ps-entry','ps-sl','ps-target'].forEach(function(id){
-  $(id).addEventListener('input',function(){syncRiskChips();renderPosition();});
+['ps-account','ps-risk','ps-entry','ps-sl','ps-target','ps-risk-direct'].forEach(function(id){
+  $(id).addEventListener('input',function(){if(id==='ps-entry')entryManual=true;syncRiskChips();renderPosition();});
 });
 function syncRiskChips(){
   var v=num('ps-risk');
@@ -489,26 +523,90 @@ document.querySelectorAll('#riskChips button').forEach(function(b){
     $('ps-risk').value=b.getAttribute('data-risk');syncRiskChips();renderPosition();
   });
 });
-$('liveBtn').addEventListener('click',function(){
-  var btn=$('liveBtn'),st=$('liveStatus');
-  btn.disabled=true;btn.textContent=L('Live price la raha hoon…','Fetching live price…','ライブ価格を取得中…','正在获取实时价格…');
+function setLiveChip(){
+  var chip=$('liveChip');
+  if(liveUSD>0){
+    chip.textContent=L('Live ','Live ','ライブ','实时 ')+coinName()+' '+fmt(liveUSD,'USD')+(cur==='INR'?' ≈ '+fmt(convert(liveUSD,'USD','INR'),'INR'):'');
+  }else{
+    chip.textContent=L('Live ','Live ','ライブ','实时 ')+coinName()+L(' price la raha hoon…',' price loading…','価格を取得中…','价格加载中…');
+  }
+}
+function applyLiveToEntry(){
+  if(!(liveUSD>0))return;
+  $('ps-entry').value=roundPrice(convert(liveUSD,'USD',cur));
+  entryManual=false;
+  renderPosition();
+}
+function setSlTargetFromEntry(){
+  var e=num('ps-entry');if(!(e>0))return;
+  $('ps-sl').value=roundPrice(e*0.98);
+  $('ps-target').value=roundPrice(e*1.06);
+}
+function fetchLive(fillEntry){
+  var forCoin=coin;
   var ctrl=('AbortController' in window)?new AbortController():null;
   var timer=ctrl?setTimeout(function(){ctrl.abort();},8000):null;
-  fetch('https://api.gateio.ws/api/v4/spot/tickers?currency_pair=BTC_USDT',ctrl?{signal:ctrl.signal}:{})
+  fetch('https://api.gateio.ws/api/v4/spot/tickers?currency_pair='+COINS[forCoin].pair,ctrl?{signal:ctrl.signal}:{})
     .then(function(res){if(!res.ok)throw new Error(res.status);return res.json();})
     .then(function(data){
       var last=parseFloat(data&&data[0]&&data[0].last);
-      if(!(last>0))throw new Error('no price');
-      var inCur=convert(last,'USD',cur);
-      $('ps-entry').value=Math.round(inCur*100)/100;
-      renderPosition();
-      st.textContent=L('Live BTC price entry me bhar diya: ','Filled live BTC price as entry: ','ライブBTC価格をエントリーに入力しました：','已把BTC实时价格填入入场价：')+fmt(last,'USD')+(cur==='INR'?' ≈ '+fmt(inCur,'INR'):'')+L(' (live market data spot BTC/USDT). exchange par price thoda alag ho sakta hai — order se pehle confirm kar lena.',' (live market data spot BTC/USDT). Price on exchange may differ slightly — confirm before ordering.','（live market data現物BTC/USDT）。取引所の価格は少し違うことがあるので、注文前に確認してください。','（live market data现货BTC/USDT）。交易所的价格可能略有不同——下单前请确认。');
+      if(last>0)return last;
+      throw new Error('no price');
     })
     .catch(function(){
-      st.textContent=L('Live price nahi aaya — net check karke dobara try karo, ya entry price khud bhar do.','Live price did not come — check your net and try again, or fill the entry price yourself.','ライブ価格を取得できませんでした。ネットを確認して再試行するか、エントリープライスを自分で入力してください。','实时价格没获取到——检查网络再试，或自己填写入场价格。');
+      return fetch('https://api.india.delta.exchange/v2/tickers/'+COINS[forCoin].sym,ctrl?{signal:ctrl.signal}:{})
+        .then(function(res){if(!res.ok)throw new Error(res.status);return res.json();})
+        .then(function(data){
+          var r=data&&data.result;
+          var last=parseFloat(r&&(r.mark_price||r.close||r.spot_price));
+          if(!(last>0))throw new Error('no price');
+          return last;
+        });
     })
-    .then(function(){if(timer)clearTimeout(timer);btn.disabled=false;btn.textContent=L('Live BTC price entry me bharo','Fill live BTC price as entry','ライブBTC価格をエントリーに入力','把BTC实时价格填入入场价');});
+    .then(function(last){
+      if(forCoin!==coin)return;
+      liveUSD=last;liveAt=Date.now();setLiveChip();
+      if(fillEntry){applyLiveToEntry();setSlTargetFromEntry();renderPosition();}
+      $('liveStatus').textContent=L('Live price live market data se aata hai. Jahan tum trade karte ho wahan price thoda alag ho sakta hai — order se pehle wahan confirm kar lena.','Live price comes from live market data. Price where you trade may differ slightly — confirm there before ordering.','ライブ価格はlive market dataから来ます。取引する場所では価格が少し違うことがあるので、注文前に確認してください。','实时价格来自live market data。你交易的地方价格可能略有不同——下单前请在那里确认。');
+    })
+    .catch(function(){
+      if(forCoin!==coin)return;
+      liveUSD=null;setLiveChip();
+      $('liveChip').textContent=L('Live price nahi aaya — entry khud bhar do','Live price unavailable — fill entry yourself','ライブ価格を取得できません — エントリーを自分で入力してください','实时价格不可用——请自己填写入场价');
+      $('liveStatus').textContent=L('Live price nahi aaya — net check karke coin tab dobara dabao, ya entry price khud bhar do. Galat price nahi dikhayenge.','Live price did not come — check your net and tap the coin tab again, or fill the entry price yourself. We will not show a wrong price.','ライブ価格を取得できませんでした。ネットを確認してコインタブを再度押すか、エントリープライスを自分で入力してください。間違った価格は表示しません。','实时价格没获取到——检查网络再点一次币种标签，或自己填写入场价格。我们不会显示错误价格。');
+    })
+    .then(function(){if(timer)clearTimeout(timer);});
+}
+document.querySelectorAll('[data-coin]').forEach(function(b){
+  b.addEventListener('click',function(){
+    coin=b.getAttribute('data-coin');
+    document.querySelectorAll('[data-coin]').forEach(function(o){
+      var on=o===b;o.classList.toggle('active',on);o.setAttribute('aria-pressed',on?'true':'false');
+    });
+    liveUSD=null;entryManual=false;
+    $('ps-entry').value=roundPrice(convert(COINS[coin].defEntry,'USD',cur));
+    setSlTargetFromEntry();setLiveChip();renderPosition();
+    fetchLive(true);
+  });
 });
+document.querySelectorAll('[data-risk-mode]').forEach(function(b){
+  b.addEventListener('click',function(){
+    riskMode=b.getAttribute('data-risk-mode');
+    document.querySelectorAll('[data-risk-mode]').forEach(function(o){
+      var on=o===b;o.classList.toggle('active',on);o.setAttribute('aria-pressed',on?'true':'false');
+    });
+    $('ps-pct-account').classList.toggle('hidden',riskMode!=='pct');
+    $('ps-pct-risk').classList.toggle('hidden',riskMode!=='pct');
+    $('ps-direct-risk').classList.toggle('hidden',riskMode!=='direct');
+    renderPosition();
+  });
+});
+$('liveBtn').addEventListener('click',function(){
+  if(liveUSD>0&&Date.now()-liveAt<60000){applyLiveToEntry();}
+  else{fetchLive(true);}
+});
+setInterval(function(){fetchLive(false);},20000);
+fetchLive(true);
 
 /* ---------- Crypto tax ---------- */
 var taxRowCount=0;
@@ -592,7 +690,7 @@ $('cp-years-num').addEventListener('input',function(){
 
 /* ---------- Currency toggle (teeno calculators ek saath) ---------- */
 function moneyInputs(){
-  var list=['ps-account','ps-entry','ps-sl','ps-target','cp-initial','cp-monthly']
+  var list=['ps-account','ps-entry','ps-sl','ps-target','ps-risk-direct','cp-initial','cp-monthly']
     .map(function(id){return $(id);});
   document.querySelectorAll('.tax-cost,.tax-sale').forEach(function(el){list.push(el);});
   return list;
@@ -611,6 +709,7 @@ function setCurrency(next){
     b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false');
   });
   document.querySelectorAll('.cur-sym').forEach(function(s){s.textContent=cur==='USD'?'$':'₹';});
+  setLiveChip();
   renderAll();
 }
 document.querySelectorAll('[data-set-cur]').forEach(function(b){
@@ -664,7 +763,7 @@ window.addEventListener('scroll',function(){
 toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
 
 function renderAll(){renderPosition();renderTax();renderCompound();}
-document.addEventListener('tpt-lang',function(){renderAll();setShare();});
+document.addEventListener('tpt-lang',function(){setLiveChip();renderAll();setShare();});
 renderAll();
 })();
 </script>
@@ -677,7 +776,7 @@ renderAll();
   var TITLE={"hi": "Trading Calculators — BTC Position Size, Crypto Tax India, Compounding | The Payroll Trader", "en": "Trading Calculators — BTC Position Size, Crypto Tax India, Compounding | The Payroll Trader", "ja": "トレーディング計算機 — BTCポジションサイズ、インド暗号資産税、複利 | The Payroll Trader", "zh": "交易计算器 — BTC仓位、印度加密税、复利 | The Payroll Trader"};
   var DESC={"hi": "Free trading calculators simple Hinglish me — BTC position size aur risk, India crypto tax (30% + 1% TDS), aur compounding calculator. Default USD ($), ek tap me INR (₹).", "en": "Free trading calculators in simple words — BTC position size and risk, India crypto tax (30% + 1% TDS), and compounding calculator. Default USD ($), one tap for INR (₹).", "ja": "無料トレーディング計算機をシンプルな言葉で — BTCポジションサイズとリスク、インド暗号資産税（30% + 1% TDS）、複利計算機。デフォルトUSD（$）、ワンタップでINR（₹）。", "zh": "免费交易计算器，简单易懂——BTC仓位与风险、印度加密税（30% + 1% TDS）和复利计算器。默认USD（$），点一下切换INR（₹）。"};
   var IDX={en:0,ja:1,zh:2};
-  var SKIP={"ps-dir": 1, "ps-qty-alt": 1, "ps-profit": 1, "ps-warn": 1, "liveStatus": 1, "tax-net-alt": 1, "tax-excess": 1, "cp-fv-alt": 1, "cp-growth-pct": 1, "cp-table": 1, "copyStatus": 1, "taxRows": 1, "themeBtn": 1};
+  var SKIP={"ps-dir": 1, "ps-qty-alt": 1, "ps-profit": 1, "ps-warn": 1, "liveStatus": 1, "liveChip": 1, "tax-net-alt": 1, "tax-excess": 1, "cp-fv-alt": 1, "cp-growth-pct": 1, "cp-table": 1, "copyStatus": 1, "taxRows": 1, "themeBtn": 1};
   var SKIPSEL=".lang-toggle";
   function skipped(node){
     for(var el=node.parentElement;el;el=el.parentElement){

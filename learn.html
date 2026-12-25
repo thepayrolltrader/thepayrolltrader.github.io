@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="hi" data-lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn SMC: Order Block, Fair Value Gap, BOS, Liquidity, Market Shift, Killzone | The Payroll Trader</title>
+<meta name="description" content="SMC basics simple Hinglish + English me — What is an Order Block, Fair Value Gap (FVG), Break of Structure (BOS), Liquidity sweep, Market Shift (MS) aur Killzone timings IST. Diagram, steps, entry/SL/target soch aur common galti ke saath. Education only.">
+<meta name="keywords" content="what is order block in trading, fair value gap trading, break of structure BOS, liquidity sweep trading, market shift trading, killzone trading IST, SMC basics hindi, smart money concepts, The Payroll Trader">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Noor Bezul Hasan">
+<meta name="theme-color" content="#050505">
+<link rel="canonical" href="https://thepayrolltrader.github.io/learn.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="The Payroll Trader">
+<meta property="og:url" content="https://thepayrolltrader.github.io/learn.html">
+<meta property="og:title" content="Learn SMC — Order Block, FVG, BOS, Liquidity, Market Shift, Killzone">
+<meta property="og:description" content="SMC basics simple Hinglish + English me, diagram aur steps ke saath. Education only, koi profit guarantee nahi.">
+<meta property="og:image" content="https://thepayrolltrader.github.io/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="hi_IN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Learn SMC — The Payroll Trader">
+<meta name="twitter:description" content="Order Block, FVG, BOS, Liquidity, Market Shift, Killzone — simple Hinglish + English.">
+<meta name="twitter:image" content="https://thepayrolltrader.github.io/og-cover.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://thepayrolltrader.github.io/learn.html", "url": "https://thepayrolltrader.github.io/learn.html", "name": "Learn SMC — Order Block, FVG, BOS, Liquidity, Market Shift, Killzone | The Payroll Trader", "inLanguage": ["hi-IN", "en"], "isPartOf": {"@type": "WebSite", "name": "The Payroll Trader", "url": "https://thepayrolltrader.github.io/"}}, {"@type": "Article", "headline": "What is an Order Block in Trading?", "url": "https://thepayrolltrader.github.io/learn.html#order-block", "author": {"@type": "Person", "name": "Noor Bezul Hasan"}, "publisher": {"@type": "Organization", "name": "The Payroll Trader", "url": "https://thepayrolltrader.github.io/"}, "image": "https://thepayrolltrader.github.io/og-cover.jpg", "inLanguage": ["hi-IN", "en"]}, {"@type": "Article", "headline": "What is a Fair Value Gap (FVG) in Trading?", "url": "https://thepayrolltrader.github.io/learn.html#fair-value-gap", "author": {"@type": "Person", "name": "Noor Bezul Hasan"}, "publisher": {"@type": "Organization", "name": "The Payroll Trader", "url": "https://thepayrolltrader.github.io/"}, "image": "https://thepayrolltrader.github.io/og-cover.jpg", "inLanguage": ["hi-IN", "en"]}, {"@type": "Article", "headline": "What is Break of Structure (BOS) in Trading?", "url": "https://thepayrolltrader.github.io/learn.html#break-of-structure", "author": {"@type": "Person", "name": "Noor Bezul Hasan"}, "publisher": {"@type": "Organization", "name": "The Payroll Trader", "url": "https://thepayrolltrader.github.io/"}, "image": "https://thepayrolltrader.github.io/og-cover.jpg", "inLanguage": ["hi-IN", "en"]}, {"@type": "Article", "headline": "What is Liquidity in Trading? (Liquidity Sweep Explained)", "url": "https://thepayrolltrader.github.io/learn.html#liquidity", "author": {"@type": "Person", "name": "Noor Bezul Hasan"}, "publisher": {"@type": "Organization", "name": "The Payroll Trader", "url": "https://thepayrolltrader.github.io/"}, "image": "https://thepayrolltrader.github.io/og-cover.jpg", "inLanguage": ["hi-IN", "en"]}, {"@type": "Article", "headline": "What is a Market Shift (MS) in Trading?", "url": "https://thepayrolltrader.github.io/learn.html#market-shift", "author": {"@type": "Person", "name": "Noor Bezul Hasan"}, "publisher": {"@type": "Organization", "name": "The Payroll Trader", "url": "https://thepayrolltrader.github.io/"}, "image": "https://thepayrolltrader.github.io/og-cover.jpg", "inLanguage": ["hi-IN", "en"]}, {"@type": "Article", "headline": "What are Killzones in Trading? (London & New York Session Times in IST)", "url": "https://thepayrolltrader.github.io/learn.html#killzone", "author": {"@type": "Person", "name": "Noor Bezul Hasan"}, "publisher": {"@type": "Organization", "name": "The Payroll Trader", "url": "https://thepayrolltrader.github.io/"}, "image": "https://thepayrolltrader.github.io/og-cover.jpg", "inLanguage": ["hi-IN", "en"]}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050505;--card:#12100d;--card2:#1c1913;--ink:#f5ecdc;--muted:#b8a888;--line:#2c2519;--gold:#e3b341;--green:#3fae7a;--red:#e06a63}
+body.cream{--bg:#fdf6e9;--card:#fffaf0;--card2:#f3e8d2;--ink:#2a2118;--muted:#7a6a52;--line:#e8dcc4;--gold:#b9821e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.65}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px 64px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--line)}
+.brand{font-weight:800;font-size:19px;color:var(--ink);text-decoration:none}.brand span{color:var(--gold)}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;min-height:44px}
+.tgl{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:700}
+.tgl[aria-pressed="true"]{background:var(--gold);color:#1a1408;border-color:var(--gold)}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.12;margin:34px 0 10px;max-width:900px}
+h1 em{color:var(--gold);font-style:normal}
+.lead{color:var(--muted);font-size:17px;max-width:760px;margin:0 0 20px}
+.chips{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:12px 0;background:var(--bg);scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px;text-decoration:none}
+.chip:hover{border-color:var(--gold)}
+.filters{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin:10px 0 26px}
+.filters h2{margin:0 0 8px;font-size:20px}
+.filters ul{margin:0;padding-left:20px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;margin:22px 0;scroll-margin-top:76px}
+.kicker{margin:0;color:var(--gold);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.card h2{margin:6px 0 18px;font-size:clamp(23px,3.4vw,34px);line-height:1.2}
+.grid{display:grid;gap:26px}
+@media(min-width:900px){.grid{grid-template-columns:420px 1fr;align-items:start}}
+figure{margin:0;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:14px}
+figcaption{color:var(--muted);font-size:13px;margin-top:8px}
+.diag{width:100%;height:auto;display:block}
+.diag .sl{fill:var(--muted);font-size:12px;font-weight:600}
+.diag .zl{fill:var(--gold);font-size:13px;font-weight:800}
+.def{font-size:17px;margin:0 0 6px}
+.card h3{margin:20px 0 6px;font-size:17px}
+.card p{margin:0;color:var(--muted)} .card p.def{color:var(--ink)}
+.steps{margin:0;padding-left:22px;color:var(--muted)} .steps li{margin:5px 0}
+.warn{border:1px solid var(--red);border-radius:14px;padding:14px 16px;margin-top:18px;color:var(--muted)}
+.warn b{color:var(--red)}
+.qa h4{margin:12px 0 2px;font-size:15px}
+.rel{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+.rel a,.rel button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;text-decoration:none;min-height:40px}
+.rel a:hover,.rel button:hover{border-color:var(--gold)}
+.share{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.share a,.share button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 18px;font-weight:700;font-size:14px;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--gold)}
+.disclaimer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:18px;margin-top:30px}
+footer nav{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px}
+footer a{color:var(--gold);font-weight:700;text-decoration:none}
+html[data-lang="hi"] .lang-en{display:none}
+html[data-lang="en"] .lang-hi{display:none}
+@media(max-width:640px){.card{padding:20px 16px} .wrap{padding:0 14px 48px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="brand" href="index.html">The Payroll <span>Trader</span></a>
+  <div class="tools">
+    <button type="button" class="tgl" id="btn-hi" aria-pressed="true">Hinglish</button>
+    <button type="button" class="tgl" id="btn-en" aria-pressed="false">EN</button>
+    <button type="button" class="tgl" id="btn-theme" aria-label="Theme badlo">☀ Cream</button>
+  </div>
+</header>
+
+<h1><span class="lang lang-hi">Chart kholte hi <em>price padh lo</em> — SMC basics, simple bhasha me</span><span class="lang lang-en">Read price the moment you open the chart — <em>SMC basics</em>, in simple words</span></h1>
+<p class="lead"><span class="lang lang-hi">6 concepts, ek page: Order Block, Fair Value Gap, Break of Structure, Liquidity, Market Shift aur Killzone. Har ek ke saath diagram, steps, entry/SL/target ki soch aur woh galti jo sab karte hain.</span><span class="lang lang-en">Six concepts, one page: Order Block, Fair Value Gap, Break of Structure, Liquidity, Market Shift and Killzones — each with a diagram, steps, entry/stop/target thinking and the mistake everyone makes.</span></p>
+
+<nav class="chips" aria-label="Articles"><a class="chip" href="#order-block">Order Block</a><a class="chip" href="#fair-value-gap">Fair Value Gap</a><a class="chip" href="#break-of-structure">Break of Structure</a><a class="chip" href="#liquidity">Liquidity</a><a class="chip" href="#market-shift">Market Shift (MS)</a><a class="chip" href="#killzone">Killzone</a></nav>
+
+<section class="filters">
+  <div class="lang lang-hi"><h2>Har setup se pehle ye 5 filter</h2><ul>
+    <li>Direction HTF trend ke saath ho — against trade sirf strong wajah se.</li>
+    <li>Displacement / BOS zaroori hai — bina uske zone sirf ek candle hai.</li>
+    <li>Zone fresh ho — pehla retest sabse strong hota hai.</li>
+    <li>Location sahi ho — buy discount me, sell premium me.</li>
+    <li>RR ki jagah ho — target tak kam se kam 1:2 room nahi, to trade nahi.</li></ul></div>
+  <div class="lang lang-en"><h2>Run these 5 filters before every setup</h2><ul>
+    <li>Direction with the HTF trend — against it only for a strong reason.</li>
+    <li>Displacement / BOS is a must — without it a zone is just a candle.</li>
+    <li>The zone is fresh — the first retest is the strongest.</li>
+    <li>Location is right — buy in discount, sell in premium.</li>
+    <li>Room for RR — no 1:2 space to target, no trade.</li></ul></div>
+</section>
+
+<div class="share">
+  <a id="share-wa" href="#" target="_blank" rel="noopener">WhatsApp par share</a>
+  <a id="share-x" href="#" target="_blank" rel="noopener">X par share</a>
+  <button type="button" id="share-copy">Link copy karo</button>
+</div>
+
+<article class="card" id="order-block">
+  <p class="kicker">SMC Basics · 1/6</p>
+  <h2>What is an Order Block in Trading?</h2>
+  <div class="grid">
+    <figure><svg viewBox="0 0 360 220" role="img" aria-label="Bullish order block diagram" class="diag"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--gold)"/></marker></defs><line x1="44.0" y1="60" x2="44.0" y2="98" stroke="var(--red)" stroke-width="2"/><rect x="36" y="66" width="16" height="26" rx="2" fill="var(--red)"/><line x1="76.0" y1="84" x2="76.0" y2="116" stroke="var(--red)" stroke-width="2"/><rect x="68" y="90" width="16" height="20" rx="2" fill="var(--red)"/><line x1="108.0" y1="102" x2="108.0" y2="134" stroke="var(--red)" stroke-width="2"/><rect x="100" y="108" width="16" height="20" rx="2" fill="var(--red)"/><rect x="96" y="102" width="158" height="34" fill="var(--gold)" opacity="0.14"/><rect x="96" y="102" width="158" height="34" fill="none" stroke="var(--gold)" stroke-dasharray="5 4" rx="4"/><text x="102" y="96" class="zl"></text><text x="160" y="124" class="zl" text-anchor="start">Order Block</text><line x1="144.0" y1="78" x2="144.0" y2="130" stroke="var(--green)" stroke-width="2"/><rect x="136" y="84" width="16" height="42" rx="2" fill="var(--green)"/><line x1="176.0" y1="44" x2="176.0" y2="88" stroke="var(--green)" stroke-width="2"/><rect x="168" y="50" width="16" height="34" rx="2" fill="var(--green)"/><line x1="208.0" y1="26" x2="208.0" y2="56" stroke="var(--green)" stroke-width="2"/><rect x="200" y="32" width="16" height="18" rx="2" fill="var(--green)"/><text x="196" y="18" class="sl" text-anchor="start">BOS + displacement</text><line x1="242.0" y1="34" x2="242.0" y2="78" stroke="var(--red)" stroke-width="2"/><rect x="234" y="38" width="16" height="34" rx="2" fill="var(--red)"/><line x1="270.0" y1="70" x2="270.0" y2="118" stroke="var(--red)" stroke-width="2"/><rect x="262" y="74" width="16" height="38" rx="2" fill="var(--red)"/><line x1="302" y1="112" x2="326" y2="60" stroke="var(--gold)" stroke-width="2.5" marker-end="url(#ah)"/><text x="352" y="132" class="sl" text-anchor="end">retest → reaction</text><text x="96" y="156" class="sl" text-anchor="start">last down candle</text></svg><figcaption><span class="lang lang-hi">Diagram sirf samjhane ke liye hai — asli chart par khud mark karo.</span><span class="lang lang-en">Diagram is for learning only — mark it yourself on a real chart.</span></figcaption></figure>
+    <div><div class="lang lang-hi">
+<p class="def">Order Block matlab strong move se pehle ki last opposite candle — bullish move se pehle ki last down (red) candle, bearish move se pehle ki last up (green) candle.</p>
+<h3>Kaise pehchanein — step by step</h3><ol class="steps"><li>Pehle strong displacement dekho — badi body wali candles ek direction me.</li><li>Us move se just pehle ki last opposite candle mark karo, wahi Order Block hai.</li><li>Check karo move ne structure toda hai (BOS) — bina BOS ke zone kamzor hai.</li><li>Price ke zone me wapas aane (retest) ka wait karo, pehle se chase mat karo.</li></ol>
+<h3>Entry, SL, Target kaise sochein</h3><p>Entry zone ke retest par, confirmation (chhoti timeframe rejection) ke baad socho. SL zone ke dusri taraf, thoda buffer ke saath. Target pehle ki liquidity ya next swing — RR kam se kam 1:2 ki jagah ho tabhi plan banta hai.</p>
+<div class="warn"><b>Common galti:</b> Har red candle ko Order Block samajh lena. Bina displacement aur BOS ke woh sirf ek candle hai, zone nahi.</div>
+<h3>Kab kaam nahi karta</h3><p>Candle body zone ke paar close ho jaye to block invalid — bias khatam, naya structure dekho. HTF trend ke against wala block bhi aksar fail hota hai.</p>
+<h3>FAQ</h3><div class="qa"><h4>Order Block fresh kab hota hai?</h4><p>Jab price pehli baar wapas aaye. Ek baar use ho gaya to zone kamzor pad jata hai.</p></div><div class="qa"><h4>Kaunsi timeframe best hai?</h4><p>Zone HTF (4H/1H) par mark karo, entry confirmation chhoti timeframe par lo.</p></div>
+</div><div class="lang lang-en">
+<p class="def">An Order Block is the last opposite candle before a strong move — the last down candle before a bullish push, or the last up candle before a bearish drop. It marks the zone where big players likely entered.</p>
+<h3>How to spot it — step by step</h3><ol class="steps"><li>First spot strong displacement — large-bodied candles moving one way.</li><li>Mark the last opposite candle just before that move; that is the Order Block.</li><li>Confirm the move broke structure (BOS) — without BOS the zone is weak.</li><li>Wait for price to return to the zone (retest) instead of chasing the move.</li></ol>
+<h3>Entry, stop-loss & target thinking</h3><p>Think entry on the retest, ideally after lower-timeframe rejection. Stop-loss goes beyond the zone with a small buffer. Target prior liquidity or the next swing, and only plan the trade if there is room for at least 1:2 reward-to-risk.</p>
+<div class="warn"><b>Common mistake:</b> Calling every red candle an Order Block. Without displacement and BOS, it is just a candle, not a zone.</div>
+<h3>When it fails / invalidation</h3><p>A body close through the zone invalidates the block — drop the bias and read the new structure. Blocks against the higher-timeframe trend also fail often.</p>
+<h3>FAQ</h3><div class="qa"><h4>When is an Order Block fresh?</h4><p>On the first return of price. Once used, the zone usually weakens.</p></div><div class="qa"><h4>Which timeframe is best?</h4><p>Mark the zone on HTF (4H/1H), take entry confirmation on a lower timeframe.</p></div>
+</div></div>
+  </div>
+  <nav class="rel" aria-label="Related links">
+    <a href="journal.html">Trading Journal</a>
+    <a href="calculators.html#position-size">Position Size Calculator</a>
+    <a href="market.html">Market</a>
+    <a href="#fair-value-gap">Fair Value Gap</a><a href="#break-of-structure">Break of Structure</a><a href="#liquidity">Liquidity</a><a href="#market-shift">Market Shift (MS)</a><a href="#killzone">Killzone</a>
+    <button type="button" class="copy-anchor" data-anchor="order-block">Copy link</button>
+  </nav>
+</article>
+<article class="card" id="fair-value-gap">
+  <p class="kicker">SMC Basics · 2/6</p>
+  <h2>What is a Fair Value Gap (FVG) in Trading?</h2>
+  <div class="grid">
+    <figure><svg viewBox="0 0 360 220" role="img" aria-label="Bullish fair value gap diagram" class="diag"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--gold)"/></marker></defs><line x1="78.0" y1="110" x2="78.0" y2="156" stroke="var(--green)" stroke-width="2"/><rect x="70" y="118" width="16" height="32" rx="2" fill="var(--green)"/><line x1="128.0" y1="60" x2="128.0" y2="120" stroke="var(--green)" stroke-width="2"/><rect x="120" y="66" width="16" height="50" rx="2" fill="var(--green)"/><line x1="178.0" y1="34" x2="178.0" y2="58" stroke="var(--green)" stroke-width="2"/><rect x="170" y="40" width="16" height="24" rx="2" fill="var(--green)"/><rect x="62" y="58" width="180" height="52" fill="var(--gold)" opacity="0.14"/><rect x="62" y="58" width="180" height="52" fill="none" stroke="var(--gold)" stroke-dasharray="5 4" rx="4"/><text x="68" y="50" class="zl">Fair Value Gap</text><text x="6" y="114" class="sl" text-anchor="start">Candle 1 high →</text><text x="196" y="44" class="sl" text-anchor="start">← Candle 3 low</text><line x1="264.0" y1="40" x2="264.0" y2="92" stroke="var(--red)" stroke-width="2"/><rect x="256" y="44" width="16" height="42" rx="2" fill="var(--red)"/><line x1="296.0" y1="84" x2="296.0" y2="110" stroke="var(--red)" stroke-width="2"/><rect x="288" y="88" width="16" height="16" rx="2" fill="var(--red)"/><line x1="322" y1="104" x2="330" y2="60" stroke="var(--gold)" stroke-width="2.5" marker-end="url(#ah)"/><text x="238" y="140" class="sl" text-anchor="start">price gap me wapas</text><text x="120" y="190" class="sl" text-anchor="middle">beech wali candle = displacement</text></svg><figcaption><span class="lang lang-hi">Diagram sirf samjhane ke liye hai — asli chart par khud mark karo.</span><span class="lang lang-en">Diagram is for learning only — mark it yourself on a real chart.</span></figcaption></figure>
+    <div><div class="lang lang-hi">
+<p class="def">Fair Value Gap ek 3-candle gap hai. Bullish FVG me candle 1 ke high aur candle 3 ke low ke beech khaali jagah reh jati hai, kyunki beech wali candle itni tez gayi ki dono taraf ke wick overlap nahi hue.</p>
+<h3>Kaise pehchanein — step by step</h3><ol class="steps"><li>Teen candles ka group dekho, beech wali badi displacement candle ho.</li><li>Bullish: candle 1 high se candle 3 low tak ka gap mark karo. Bearish me ulta.</li><li>Gap BOS ke saath bana ho aur HTF trend ki direction me ho, tab strong hai.</li><li>Price ke gap me wapas aane ka wait karo — aksar aadha gap (50%) react karta hai.</li></ol>
+<h3>Entry, SL, Target kaise sochein</h3><p>Entry gap ke andar retest par, confirmation ke saath socho. SL gap ke dusri taraf rakho. Target next liquidity ya swing high/low, aur pehle check karo RR ki jagah hai ya nahi.</p>
+<div class="warn"><b>Common galti:</b> Har chhote gap ko FVG bolna. Bina displacement ke bana gap aksar bina reaction ke bhar jata hai.</div>
+<h3>Kab kaam nahi karta</h3><p>Price gap ko poora paar karke body close de de, to FVG fail — woh direction ka bias khatam samjho.</p>
+<h3>FAQ</h3><div class="qa"><h4>FVG hamesha bharta hai kya?</h4><p>Nahi. Strong trend me price bina gap bhare bhi bhaag sakta hai, isliye chase mat karo.</p></div><div class="qa"><h4>50% level kya hai?</h4><p>Gap ka beech wala point. Wahan reaction mile to zone zyada respect ho raha hai.</p></div>
+</div><div class="lang lang-en">
+<p class="def">A Fair Value Gap is a three-candle gap. In a bullish FVG, empty space remains between candle 1&#x27;s high and candle 3&#x27;s low because the middle candle moved so fast that the wicks never overlapped.</p>
+<h3>How to spot it — step by step</h3><ol class="steps"><li>Find three candles where the middle one is a large displacement candle.</li><li>Bullish: mark the gap from candle 1 high to candle 3 low. Bearish is the reverse.</li><li>It is stronger when formed with BOS and in the HTF trend direction.</li><li>Wait for price to return into the gap — the 50% midpoint often reacts.</li></ol>
+<h3>Entry, stop-loss & target thinking</h3><p>Think entry inside the gap on retest, with confirmation. Stop-loss goes beyond the far side of the gap. Target the next liquidity pool or swing, and first check there is enough room for good RR.</p>
+<div class="warn"><b>Common mistake:</b> Calling every tiny gap an FVG. A gap formed without displacement often fills with no reaction at all.</div>
+<h3>When it fails / invalidation</h3><p>If price closes with a body fully through the gap, the FVG has failed — treat that directional bias as over.</p>
+<h3>FAQ</h3><div class="qa"><h4>Does an FVG always fill?</h4><p>No. In a strong trend price can run without filling it, so never chase.</p></div><div class="qa"><h4>What is the 50% level?</h4><p>The midpoint of the gap. A reaction there shows the zone is being respected.</p></div>
+</div></div>
+  </div>
+  <nav class="rel" aria-label="Related links">
+    <a href="journal.html">Trading Journal</a>
+    <a href="calculators.html#position-size">Position Size Calculator</a>
+    <a href="market.html">Market</a>
+    <a href="#order-block">Order Block</a><a href="#break-of-structure">Break of Structure</a><a href="#liquidity">Liquidity</a><a href="#market-shift">Market Shift (MS)</a><a href="#killzone">Killzone</a>
+    <button type="button" class="copy-anchor" data-anchor="fair-value-gap">Copy link</button>
+  </nav>
+</article>
+<article class="card" id="break-of-structure">
+  <p class="kicker">SMC Basics · 3/6</p>
+  <h2>What is Break of Structure (BOS) in Trading?</h2>
+  <div class="grid">
+    <figure><svg viewBox="0 0 360 220" role="img" aria-label="Break of structure diagram" class="diag"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--gold)"/></marker></defs><polyline points="30,180 80,110 120,140 170,80 210,112 280,44" fill="none" stroke="var(--muted)" stroke-width="2"/><line x1="60" y1="80" x2="330" y2="80" stroke="var(--gold)" stroke-dasharray="5 4"/><text x="64" y="72" class="sl" text-anchor="start">previous swing high</text><line x1="240.0" y1="60" x2="240.0" y2="116" stroke="var(--green)" stroke-width="2"/><rect x="232" y="66" width="16" height="46" rx="2" fill="var(--green)"/><line x1="272.0" y1="34" x2="272.0" y2="70" stroke="var(--green)" stroke-width="2"/><rect x="264" y="40" width="16" height="26" rx="2" fill="var(--green)"/><text x="352" y="150" class="sl" text-anchor="end">body close upar = BOS</text><line x1="300" y1="60" x2="326" y2="34" stroke="var(--gold)" stroke-width="2.5" marker-end="url(#ah)"/><text x="30" y="205" class="sl" text-anchor="start">HH → HL → HH : trend up</text></svg><figcaption><span class="lang lang-hi">Diagram sirf samjhane ke liye hai — asli chart par khud mark karo.</span><span class="lang lang-en">Diagram is for learning only — mark it yourself on a real chart.</span></figcaption></figure>
+    <div><div class="lang lang-hi">
+<p class="def">Break of Structure matlab price trend ki direction me pichla swing tod de — uptrend me higher high ke upar, downtrend me lower low ke neeche. Todna body close se count hota hai, sirf wick se nahi.</p>
+<h3>Kaise pehchanein — step by step</h3><ol class="steps"><li>Chart par swing highs aur swing lows saaf mark karo (HH, HL, LH, LL).</li><li>Uptrend me dekho price pichle swing high ke upar body close deta hai kya.</li><li>Wick upar jaakar wapas aaye to woh BOS nahi, woh liquidity sweep ho sakta hai.</li><li>BOS ke baad pullback par Order Block ya FVG jaisa zone dhundho.</li></ol>
+<h3>Entry, SL, Target kaise sochein</h3><p>BOS par turant entry nahi — pullback ka wait karo. Entry zone retest par, SL swing ke peeche, target agli liquidity. BOS displacement ke saath ho to move me dum hota hai.</p>
+<div class="warn"><b>Common galti:</b> Chhote internal swing tootne ko bada BOS samajhna. HTF ka swing toote tabhi bias pakka hota hai.</div>
+<h3>Kab kaam nahi karta</h3><p>BOS ke baad price turant wapas purani range me body close de de, to breakout fail — bias dobara socho.</p>
+<h3>FAQ</h3><div class="qa"><h4>BOS aur Market Shift me farak?</h4><p>BOS trend ki direction me hota hai. MS trend ke against strong swing todta hai, bias badalta hai.</p></div><div class="qa"><h4>Wick break count hota hai?</h4><p>Nahi. Body close chahiye, warna woh aksar sirf stops lene aaya hota hai.</p></div>
+</div><div class="lang lang-en">
+<p class="def">Break of Structure means price breaks the previous swing in the trend direction — above the higher high in an uptrend, below the lower low in a downtrend. The break counts on a body close, not just a wick.</p>
+<h3>How to spot it — step by step</h3><ol class="steps"><li>Mark swing highs and lows clearly (HH, HL, LH, LL).</li><li>In an uptrend, watch for a body close above the previous swing high.</li><li>A wick above that returns is not BOS — it may be a liquidity sweep.</li><li>After BOS, look for a pullback zone such as an Order Block or FVG.</li></ol>
+<h3>Entry, stop-loss & target thinking</h3><p>Do not enter on BOS itself — wait for the pullback. Entry at the zone retest, stop-loss behind the swing, target the next liquidity. BOS with displacement shows real intent behind the move.</p>
+<div class="warn"><b>Common mistake:</b> Treating a small internal swing break as a major BOS. Bias is only confirmed when the HTF swing breaks.</div>
+<h3>When it fails / invalidation</h3><p>If price immediately closes back inside the old range after BOS, the breakout failed — rethink the bias.</p>
+<h3>FAQ</h3><div class="qa"><h4>BOS vs Market Shift?</h4><p>BOS goes with the trend. MS breaks a strong swing against the trend and changes bias.</p></div><div class="qa"><h4>Does a wick break count?</h4><p>No. You need a body close; a wick is often just grabbing stops.</p></div>
+</div></div>
+  </div>
+  <nav class="rel" aria-label="Related links">
+    <a href="journal.html">Trading Journal</a>
+    <a href="calculators.html#position-size">Position Size Calculator</a>
+    <a href="market.html">Market</a>
+    <a href="#order-block">Order Block</a><a href="#fair-value-gap">Fair Value Gap</a><a href="#liquidity">Liquidity</a><a href="#market-shift">Market Shift (MS)</a><a href="#killzone">Killzone</a>
+    <button type="button" class="copy-anchor" data-anchor="break-of-structure">Copy link</button>
+  </nav>
+</article>
+<article class="card" id="liquidity">
+  <p class="kicker">SMC Basics · 4/6</p>
+  <h2>What is Liquidity in Trading? (Liquidity Sweep Explained)</h2>
+  <div class="grid">
+    <figure><svg viewBox="0 0 360 220" role="img" aria-label="Liquidity sweep diagram" class="diag"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--gold)"/></marker></defs><line x1="30" y1="70" x2="330" y2="70" stroke="var(--gold)" stroke-dasharray="5 4"/><text x="34" y="60" class="sl" text-anchor="start">Equal highs / PDH — stops yahan</text><line x1="68.0" y1="70" x2="68.0" y2="136" stroke="var(--green)" stroke-width="2"/><rect x="60" y="84" width="16" height="46" rx="2" fill="var(--green)"/><line x1="118.0" y1="90" x2="118.0" y2="128" stroke="var(--red)" stroke-width="2"/><rect x="110" y="96" width="16" height="26" rx="2" fill="var(--red)"/><line x1="168.0" y1="70" x2="168.0" y2="126" stroke="var(--green)" stroke-width="2"/><rect x="160" y="88" width="16" height="32" rx="2" fill="var(--green)"/><line x1="223.0" y1="44" x2="223.0" y2="114" stroke="var(--green)" stroke-width="2"/><rect x="215" y="96" width="16" height="14" rx="2" fill="var(--green)"/><text x="196" y="36" class="sl" text-anchor="start">sweep (wick)</text><line x1="266.0" y1="94" x2="266.0" y2="146" stroke="var(--red)" stroke-width="2"/><rect x="258" y="98" width="16" height="42" rx="2" fill="var(--red)"/><line x1="300.0" y1="138" x2="300.0" y2="182" stroke="var(--red)" stroke-width="2"/><rect x="292" y="142" width="16" height="34" rx="2" fill="var(--red)"/><line x1="316" y1="150" x2="330" y2="190" stroke="var(--gold)" stroke-width="2.5" marker-end="url(#ah)"/><text x="210" y="205" class="sl" text-anchor="start">sweep ke baad rejection</text></svg><figcaption><span class="lang lang-hi">Diagram sirf samjhane ke liye hai — asli chart par khud mark karo.</span><span class="lang lang-en">Diagram is for learning only — mark it yourself on a real chart.</span></figcaption></figure>
+    <div><div class="lang lang-hi">
+<p class="def">Liquidity matlab woh jagah jahan stop-loss orders pade hain — equal highs ke upar, equal lows ke neeche, aur PDH/PDL (pichle din ke high/low) ke paar. Price aksar wahan jaakar stops leta hai, phir ulta ghoomta hai.</p>
+<h3>Kaise pehchanein — step by step</h3><ol class="steps"><li>Equal highs/lows aur PDH/PDL chart par mark karo — stops wahi hote hain.</li><li>Price wick se level ke paar jaaye aur body wapas andar close ho — yeh sweep hai.</li><li>Sweep ke baad displacement ya Market Shift mile to reversal ka signal strong hai.</li><li>Sweep wali jagah ko target bhi rakho — price liquidity ki taraf khichta hai.</li></ol>
+<h3>Entry, SL, Target kaise sochein</h3><p>Sweep ke baad confirmation par entry socho, sweep ke against kabhi nahi. SL sweep wick ke paar, target dusri taraf ki liquidity. Range ke beech me entry sabse kharab hoti hai.</p>
+<div class="warn"><b>Common galti:</b> Equal highs ke upar breakout samajh kar buy karna — aksar wahi jagah trap hoti hai jahan stops liye jate hain.</div>
+<h3>Kab kaam nahi karta</h3><p>Price level ke paar body close karke wahi accept ho jaye, to woh sweep nahi, asli breakout hai — bias badlo.</p>
+<h3>FAQ</h3><div class="qa"><h4>PDH/PDL kya hai?</h4><p>Previous Day High/Low. Inke paar kal ke traders ke stops pade hote hain.</p></div><div class="qa"><h4>Liquidity target kaise bane?</h4><p>Jahan stops pade hain, price aksar wahan tak jata hai — isliye woh natural target hai.</p></div>
+</div><div class="lang lang-en">
+<p class="def">Liquidity is where stop-loss orders sit — above equal highs, below equal lows, and beyond PDH/PDL (previous day high/low). Price often runs there to take those stops, then reverses.</p>
+<h3>How to spot it — step by step</h3><ol class="steps"><li>Mark equal highs/lows and PDH/PDL — stops cluster at those levels.</li><li>A wick beyond the level with the body closing back inside is a sweep.</li><li>A sweep followed by displacement or a Market Shift is a strong reversal sign.</li><li>Also use liquidity as a target — price is drawn toward resting stops.</li></ol>
+<h3>Entry, stop-loss & target thinking</h3><p>Think entry after the sweep with confirmation, never against the sweep blindly. Stop-loss beyond the sweep wick, target the liquidity on the other side. Entries in the middle of a range are the worst.</p>
+<div class="warn"><b>Common mistake:</b> Buying the break above equal highs as a breakout — that is often the trap where stops get taken.</div>
+<h3>When it fails / invalidation</h3><p>If price body-closes beyond the level and accepts there, it is a real breakout, not a sweep — change bias.</p>
+<h3>FAQ</h3><div class="qa"><h4>What are PDH/PDL?</h4><p>Previous Day High/Low. Yesterday&#x27;s traders&#x27; stops rest beyond them.</p></div><div class="qa"><h4>How is liquidity a target?</h4><p>Price tends to travel where stops rest, so that pool is a natural target.</p></div>
+</div></div>
+  </div>
+  <nav class="rel" aria-label="Related links">
+    <a href="journal.html">Trading Journal</a>
+    <a href="calculators.html#position-size">Position Size Calculator</a>
+    <a href="market.html">Market</a>
+    <a href="#order-block">Order Block</a><a href="#fair-value-gap">Fair Value Gap</a><a href="#break-of-structure">Break of Structure</a><a href="#market-shift">Market Shift (MS)</a><a href="#killzone">Killzone</a>
+    <button type="button" class="copy-anchor" data-anchor="liquidity">Copy link</button>
+  </nav>
+</article>
+<article class="card" id="market-shift">
+  <p class="kicker">SMC Basics · 5/6</p>
+  <h2>What is a Market Shift (MS) in Trading?</h2>
+  <div class="grid">
+    <figure><svg viewBox="0 0 360 220" role="img" aria-label="Market shift diagram" class="diag"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--gold)"/></marker></defs><polyline points="30,170 80,100 120,132 175,64 215,100 265,150 315,196" fill="none" stroke="var(--muted)" stroke-width="2"/><line x1="100" y1="132" x2="330" y2="132" stroke="var(--gold)" stroke-dasharray="5 4"/><text x="30" y="152" class="sl" text-anchor="start">strong swing low (HL)</text><line x1="236.0" y1="100" x2="236.0" y2="156" stroke="var(--red)" stroke-width="2"/><rect x="228" y="104" width="16" height="46" rx="2" fill="var(--red)"/><line x1="270.0" y1="148" x2="270.0" y2="188" stroke="var(--red)" stroke-width="2"/><rect x="262" y="152" width="16" height="30" rx="2" fill="var(--red)"/><text x="352" y="206" class="sl" text-anchor="end">body close neeche = Market Shift (MS)</text><text x="30" y="60" class="sl" text-anchor="start">pehle: HH + HL (up)</text></svg><figcaption><span class="lang lang-hi">Diagram sirf samjhane ke liye hai — asli chart par khud mark karo.</span><span class="lang lang-en">Diagram is for learning only — mark it yourself on a real chart.</span></figcaption></figure>
+    <div><div class="lang lang-hi">
+<p class="def">Market Shift (MS) matlab trend ke against strong swing toot jaye — uptrend me woh higher low toote jisne last higher high banaya tha. Iska matlab bias badal gaya: ab buyers ki jagah sellers control me hain.</p>
+<h3>Kaise pehchanein — step by step</h3><ol class="steps"><li>Pehle trend confirm karo — HH/HL up, LH/LL down.</li><li>Woh strong swing mark karo jisne last bada move banaya.</li><li>Price us swing ke paar body close de, displacement ke saath — yahi MS hai.</li><li>MS ke baad pullback par naya zone (Order Block/FVG) dhundho, nayi direction me.</li></ol>
+<h3>Entry, SL, Target kaise sochein</h3><p>MS ke turant baad chase mat karo. Pullback par entry, SL swing ke peeche, target purani liquidity. HTF par MS mile to woh sabse zyada weight rakhta hai.</p>
+<div class="warn"><b>Common galti:</b> Chhota internal swing tootne par poora bias badal lena. Strong swing toote tabhi MS count karo.</div>
+<h3>Kab kaam nahi karta</h3><p>Price MS wale level ke wapas paar body close de de, to shift fail — purana trend dobara active samjho.</p>
+<h3>FAQ</h3><div class="qa"><h4>MS ke baad turant ulta trade?</h4><p>Nahi. Pehle pullback aur zone ka wait karo, warna entry late aur SL bada hoga.</p></div><div class="qa"><h4>MS kis timeframe par dekhu?</h4><p>Bias HTF (4H/1H) se lo, entry chhoti timeframe par confirm karo.</p></div>
+</div><div class="lang lang-en">
+<p class="def">A Market Shift (MS) is when a strong swing breaks against the trend — in an uptrend, the higher low that created the last higher high breaks. Bias has changed: sellers, not buyers, are now in control.</p>
+<h3>How to spot it — step by step</h3><ol class="steps"><li>First confirm the trend — HH/HL is up, LH/LL is down.</li><li>Mark the strong swing that created the last major move.</li><li>A body close beyond that swing with displacement is the MS.</li><li>After MS, look for a pullback zone (Order Block/FVG) in the new direction.</li></ol>
+<h3>Entry, stop-loss & target thinking</h3><p>Do not chase right after MS. Entry on the pullback, stop-loss behind the swing, target the old liquidity. An MS on the higher timeframe carries the most weight.</p>
+<div class="warn"><b>Common mistake:</b> Flipping your whole bias when a small internal swing breaks. Only count MS when the strong swing breaks.</div>
+<h3>When it fails / invalidation</h3><p>If price body-closes back beyond the MS level, the shift failed — treat the old trend as active again.</p>
+<h3>FAQ</h3><div class="qa"><h4>Trade against trend right after MS?</h4><p>No. Wait for the pullback and a zone, or entry is late with a big stop.</p></div><div class="qa"><h4>Which timeframe for MS?</h4><p>Take bias from HTF (4H/1H), confirm entry on a lower timeframe.</p></div>
+</div></div>
+  </div>
+  <nav class="rel" aria-label="Related links">
+    <a href="journal.html">Trading Journal</a>
+    <a href="calculators.html#position-size">Position Size Calculator</a>
+    <a href="market.html">Market</a>
+    <a href="#order-block">Order Block</a><a href="#fair-value-gap">Fair Value Gap</a><a href="#break-of-structure">Break of Structure</a><a href="#liquidity">Liquidity</a><a href="#killzone">Killzone</a>
+    <button type="button" class="copy-anchor" data-anchor="market-shift">Copy link</button>
+  </nav>
+</article>
+<article class="card" id="killzone">
+  <p class="kicker">SMC Basics · 6/6</p>
+  <h2>What are Killzones in Trading? (London & New York Session Times in IST)</h2>
+  <div class="grid">
+    <figure><svg viewBox="0 0 360 220" role="img" aria-label="London and New York killzone IST timeline" class="diag"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--gold)"/></marker></defs><text x="20" y="34" class="zl" text-anchor="start">Ek din — IST time</text><rect x="20" y="70" width="320" height="34" rx="8" fill="var(--line)"/><rect x="200" y="70" width="113" height="34" fill="var(--gold)" opacity="0.35"/><rect x="267" y="70" width="73" height="34" fill="var(--green)" opacity="0.4"/><text x="352" y="62" class="sl" text-anchor="end">London 1:30 PM – 10 PM</text><text x="352" y="128" class="sl" text-anchor="end">New York 6:30 PM – 2:30 AM</text><rect x="20" y="140" width="320" height="10" rx="5" fill="var(--line)"/><rect x="267" y="140" width="46" height="10" fill="var(--gold)"/><text x="352" y="172" class="sl" text-anchor="end">overlap = sabse zyada movement</text><text x="20" y="200" class="sl" text-anchor="start">12 AM</text><text x="100" y="200" class="sl" text-anchor="start">6 AM</text><text x="172" y="200" class="sl" text-anchor="start">12 PM</text><text x="252" y="200" class="sl" text-anchor="start">6 PM</text><text x="352" y="200" class="sl" text-anchor="end">12 AM</text></svg><figcaption><span class="lang lang-hi">Diagram sirf samjhane ke liye hai — asli chart par khud mark karo.</span><span class="lang lang-en">Diagram is for learning only — mark it yourself on a real chart.</span></figcaption></figure>
+    <div><div class="lang lang-hi">
+<p class="def">Killzone woh time window hai jab market me sabse zyada movement aur volume hota hai — London aur New York session. Sahi setup bhi galat time par fail hota hai.</p>
+<h3>Kaise pehchanein — step by step</h3><ol class="steps"><li>London session: approx 1:30 PM – 10:00 PM IST. Din ka pehla bada move aksar yahi banta hai.</li><li>New York session: approx 6:30 PM – 2:30 AM IST. US news aur sabse tez candles yahi aati hain.</li><li>Dono ka overlap (6:30 PM – 10:00 PM IST) sabse active time hai.</li><li>Winter me daylight saving khatam hone par ye time approx 1 ghanta aage shift ho jata hai.</li></ol>
+<h3>Entry, SL, Target kaise sochein</h3><p>Apna setup killzone ke andar hi plan karo — entry, SL, target pehle se likho. Session ke bahar slow market me range ke beech entry mat lo. News time par spread aur slippage ka dhyan rakho.</p>
+<div class="warn"><b>Common galti:</b> Raat bhar har candle par trade karna. Zyada time chart par matlab zyada galtiyaan, zyada profit nahi.</div>
+<h3>Kab kaam nahi karta</h3><p>Killzone me bhi setup na mile to trade nahi — time sahi hona hi kaafi nahi, structure aur zone bhi chahiye.</p>
+<h3>FAQ</h3><div class="qa"><h4>India se best time kaunsa hai?</h4><p>Shaam 6:30 – 10 PM IST overlap — London bhi hai, New York bhi, movement sabse zyada.</p></div><div class="qa"><h4>Crypto 24x7 hai, killzone kyun?</h4><p>Crypto bhi US/Europe hours me sabse zyada move karta hai, kyunki volume wahi se aata hai.</p></div>
+</div><div class="lang lang-en">
+<p class="def">A killzone is the time window with the most movement and volume — the London and New York sessions. Even a good setup fails at the wrong time, so time itself is a filter.</p>
+<h3>How to spot it — step by step</h3><ol class="steps"><li>London session: approx 1:30 PM – 10:00 PM IST. The first big move of the day often forms here.</li><li>New York session: approx 6:30 PM – 2:30 AM IST. US news and the fastest candles come here.</li><li>The overlap (6:30 PM – 10:00 PM IST) is the most active window.</li><li>In winter, when daylight saving ends, these times shift about 1 hour later.</li></ol>
+<h3>Entry, stop-loss & target thinking</h3><p>Plan your setup inside a killzone — write entry, stop-loss and target in advance. Avoid mid-range entries in slow off-session markets, and mind spread and slippage around news.</p>
+<div class="warn"><b>Common mistake:</b> Trading every candle all night. More hours on the chart means more mistakes, not more profit.</div>
+<h3>When it fails / invalidation</h3><p>If no setup forms inside the killzone, there is no trade — right time alone is not enough without structure and a zone.</p>
+<h3>FAQ</h3><div class="qa"><h4>Best time from India?</h4><p>The 6:30 – 10 PM IST overlap — London and New York together, maximum movement.</p></div><div class="qa"><h4>Crypto is 24x7, why killzones?</h4><p>Crypto also moves most in US/Europe hours, because that is where the volume comes from.</p></div>
+</div></div>
+  </div>
+  <nav class="rel" aria-label="Related links">
+    <a href="journal.html">Trading Journal</a>
+    <a href="calculators.html#position-size">Position Size Calculator</a>
+    <a href="market.html">Market</a>
+    <a href="#order-block">Order Block</a><a href="#fair-value-gap">Fair Value Gap</a><a href="#break-of-structure">Break of Structure</a><a href="#liquidity">Liquidity</a><a href="#market-shift">Market Shift (MS)</a>
+    <button type="button" class="copy-anchor" data-anchor="killzone">Copy link</button>
+  </nav>
+</article>
+<div class="share">
+  <a id="share-wa2" href="#" target="_blank" rel="noopener">WhatsApp par share</a>
+  <a id="share-x2" href="#" target="_blank" rel="noopener">X par share</a>
+  <button type="button" id="share-copy2">Link copy karo</button>
+</div>
+
+<footer>
+  <p class="disclaimer"><span class="lang lang-hi"><b>Disclaimer:</b> Yeh page sirf education ke liye hai. Yeh financial advice, tip ya profit ki guarantee nahi hai. Trading me risk hota hai — apna paisa, apni zimmedari. Pehle seekho, journal me likho, phir chhota risk lo.</span><span class="lang lang-en"><b>Disclaimer:</b> This page is for education only. It is not financial advice, a tip, or any profit guarantee. Trading carries risk — your money, your responsibility. Learn first, journal it, then risk small.</span></p>
+  <nav>
+    <a href="index.html">Home</a><a href="market.html">Market</a><a href="calculators.html#position-size">Calculators</a><a href="journal.html">Trading Journal</a>
+  </nav>
+</footer>
+</div>
+<script>
+(function(){
+  var root=document.documentElement;
+  function setLang(l){
+    root.setAttribute('data-lang',l); root.lang=(l==='en'?'en':'hi');
+    document.getElementById('btn-hi').setAttribute('aria-pressed', l==='hi');
+    document.getElementById('btn-en').setAttribute('aria-pressed', l==='en');
+    try{localStorage.setItem('tpt-lang',l);}catch(e){}
+  }
+  document.getElementById('btn-hi').addEventListener('click',function(){setLang('hi');});
+  document.getElementById('btn-en').addEventListener('click',function(){setLang('en');});
+  try{var saved=localStorage.getItem('tpt-lang');
+    if(saved==='en'||saved==='hi'){setLang(saved);}
+    else{var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
+      var langs=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'en'];
+      var india=(tz==='Asia/Kolkata'||tz==='Asia/Calcutta'||tz==='Asia/Karachi'||tz==='Asia/Dhaka')||langs.some(function(l){l=String(l).toLowerCase();return l.indexOf('hi')===0||l.indexOf('ur')===0||l.indexOf('bn')===0||/-in$/.test(l);});
+      setLang(india?'hi':'en');}
+  }catch(e){}
+
+  var themeBtn=document.getElementById('btn-theme');
+  function applyTheme(cream){
+    document.body.classList.toggle('cream',cream);
+    themeBtn.textContent=cream?'● Dark':'☀ Cream';
+    try{localStorage.setItem('tpt-theme',cream?'cream':'dark');}catch(e){}
+  }
+  var startCream=false;
+  try{startCream=(localStorage.getItem('tpt-theme')||localStorage.getItem('tpt-journal-theme'))==='cream';}catch(e){}
+  applyTheme(startCream);
+  themeBtn.addEventListener('click',function(){applyTheme(!document.body.classList.contains('cream'));});
+
+  var url='https://thepayrolltrader.github.io/learn.html';
+  var text='SMC basics simple Hinglish + English me — Order Block, FVG, BOS, Liquidity, Market Shift, Killzone | The Payroll Trader';
+  ['share-wa','share-wa2'].forEach(function(id){document.getElementById(id).href='https://wa.me/?text='+encodeURIComponent(text+' '+url);});
+  ['share-x','share-x2'].forEach(function(id){document.getElementById(id).href='https://twitter.com/intent/tweet?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(url);});
+  function copyLink(btn,link){
+    function done(){var o=btn.textContent;btn.textContent='Copied ✓';setTimeout(function(){btn.textContent=o;},1600);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(link).then(done).catch(function(){window.prompt('Link copy karo:',link);});}
+    else window.prompt('Link copy karo:',link);
+  }
+  ['share-copy','share-copy2'].forEach(function(id){var b=document.getElementById(id);b.addEventListener('click',function(){copyLink(b,url);});});
+  document.querySelectorAll('.copy-anchor').forEach(function(b){
+    b.addEventListener('click',function(){copyLink(b,url+'#'+b.getAttribute('data-anchor'));});
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="hi" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/* Auto language: saved choice > timezone (India=Hinglish, Japan=Japanese, China=Chinese) > browser language > English */
+(function(){
+  var lang=null;
+  try{var s=localStorage.getItem('tpt-lang');if(s==='hi'||s==='en'||s==='ja'||s==='zh')lang=s;}catch(e){}
+  if(!lang){
+    try{
+      var tz=(Intl.DateTimeFormat().resolvedOptions().timeZone)||'';
+      if(tz==='Asia/Kolkata'||tz==='Asia/Calcutta'||tz==='Asia/Karachi'||tz==='Asia/Dhaka')lang='hi';
+      else if(tz==='Asia/Tokyo')lang='ja';
+      else if(tz==='Asia/Shanghai'||tz==='Asia/Chongqing'||tz==='Asia/Hong_Kong'||tz==='Asia/Taipei')lang='zh';
+    }catch(e){}
+  }
+  if(!lang){
+    var list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'en'];
+    lang='en';
+    for(var i=0;i<list.length;i++){
+      var l=String(list[i]).toLowerCase();
+      if(l.indexOf('hi')===0||l.indexOf('ur')===0||l.indexOf('bn')===0||/-in$/.test(l)){lang='hi';break;}
+      if(l.indexOf('ja')===0){lang='ja';break;}
+      if(l.indexOf('zh')===0){lang='zh';break;}
+      if(l.indexOf('en')===0){lang='en';break;}
+    }
+  }
+  window.__tptLang=lang;
+  document.documentElement.lang=(lang==='zh'?'zh-CN':lang);
+  if(lang!=='hi'){document.documentElement.classList.add('i18n-pending');setTimeout(function(){document.documentElement.classList.remove('i18n-pending');},1500);}
+})();
+</script>
+<style>html.i18n-pending body{visibility:hidden}</style>
+<meta name="color-scheme" content="dark light">
+<script>
+/* Theme pehle se set karo taaki flash na ho — dark default, cream toggle yaad rehta hai */
+(function(){try{var t=localStorage.getItem('tpt-theme');if(t==='cream'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<title>Bitcoin Fear and Greed Index Today, Funding Rate, Open Interest | The Payroll Trader</title>
+<meta name="description" content="Aaj ka Bitcoin Fear and Greed Index, BTC funding rate, open interest, long-short ratio, BTC dominance aur gold price live — har number ke neeche simple Hinglish me matlab. Free, bina login.">
+<meta name="keywords" content="bitcoin fear and greed index today, crypto fear and greed index, btc funding rate, open interest btc, long short ratio, btc dominance, gold price live, xauusd, aaj ka market, The Payroll Trader">
+<link rel="canonical" href="https://thepayrolltrader.github.io/market.html">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Noor Bezul Hasan">
+<meta name="theme-color" content="#050505">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thepayrolltrader.github.io/market.html">
+<meta property="og:site_name" content="The Payroll Trader">
+<meta property="og:title" content="Bitcoin Fear and Greed Index Today, Funding Rate, Open Interest | The Payroll Trader">
+<meta property="og:description" content="Aaj ka market mood simple shabdon me — Fear & Greed, funding rate, open interest, long-short ratio, BTC dominance aur gold price live, Hinglish matlab ke saath.">
+<meta property="og:image" content="https://thepayrolltrader.github.io/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Payroll Trader — Chart kholte hi price padh lo">
+<meta property="og:locale" content="hi_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bitcoin Fear and Greed Index Today | The Payroll Trader">
+<meta name="twitter:description" content="Aaj ka market mood simple shabdon me — Fear & Greed, funding, open interest aur gold price live.">
+<meta name="twitter:image" content="https://thepayrolltrader.github.io/og-cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"Bitcoin Fear and Greed Index Today, Funding Rate, Open Interest","url":"https://thepayrolltrader.github.io/market.html","inLanguage":"hi-IN","isPartOf":{"@type":"WebSite","name":"The Payroll Trader","url":"https://thepayrolltrader.github.io/"},"about":["Bitcoin Fear and Greed Index","BTC funding rate","Bitcoin open interest","Long short ratio","BTC dominance","Gold price live"]}
+</script>
+<style>
+:root{
+  --bg:#050505;--bg2:#111111;--card:#0d0d0d;--ink:#f5efe2;--muted:#a89c85;
+  --line:#26221a;--gold:#e3b341;--gold2:#e3b341;--green:#3ecf8e;--green-soft:#0e2a1e;
+  --red:#ff8a80;--btn:#e3b341;--btn-ink:#111111;--header:rgba(5,5,5,.94);
+  --shadow:0 16px 40px rgba(0,0,0,.55);--track:#1c1a14;
+}
+html[data-theme="cream"]{
+  --bg:#fdf6e9;--bg2:#f7ead2;--card:#fffdf7;--ink:#211a12;--muted:#6f5f47;
+  --line:#e8dcc4;--gold:#b9821e;--gold2:#e3b341;--green:#178a5c;--green-soft:#e2f4ea;
+  --red:#cf4a45;--btn:#211a12;--btn-ink:#fdf6e9;--header:rgba(253,246,233,.94);
+  --shadow:0 16px 40px rgba(120,88,30,.10);--track:#efe3cb;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:var(--header);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.hbar{display:flex;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}
+.brand{font-weight:800;font-size:18px;color:var(--ink);letter-spacing:-.02em}
+.brand span{color:var(--gold)}
+nav{display:flex;gap:16px;flex-wrap:wrap;margin-left:auto;font-size:14px;font-weight:600}
+nav a{color:var(--muted)}
+nav a:hover,nav a.active{color:var(--gold);text-decoration:none}
+.theme-btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:600 13px Inter,sans-serif;cursor:pointer}
+.theme-btn:hover{border-color:var(--gold2)}
+main{padding:34px 0 10px}
+h1{font-size:clamp(28px,4.5vw,44px);line-height:1.12;letter-spacing:-.025em;margin:0 0 8px;font-weight:800}
+.sub{font-size:clamp(16px,2.4vw,20px);color:var(--gold);font-weight:700;margin:0 0 6px}
+.lead{color:var(--muted);margin:0 0 18px;max-width:720px}
+.meta-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 26px;font-size:14px;color:var(--muted)}
+.refresh{border:none;background:var(--btn);color:var(--btn-ink);border-radius:999px;padding:9px 18px;font:700 14px Inter,sans-serif;cursor:pointer}
+.refresh:disabled{opacity:.55;cursor:wait}
+.live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px;vertical-align:1px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow)}
+.card h2{font-size:15px;margin:0 0 4px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.card h2 .en{color:var(--ink)}
+.matlab{margin:14px 0 0;padding-top:14px;border-top:1px dashed var(--line);font-size:15px}
+.matlab b{color:var(--gold)}
+.src{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+.err{color:var(--red);font-weight:600}
+/* Fear & Greed hero */
+.fng{margin-bottom:18px}
+.fng-top{display:flex;align-items:flex-end;gap:26px;flex-wrap:wrap}
+.fng-num{font-size:clamp(76px,14vw,128px);font-weight:800;line-height:.95;letter-spacing:-.04em}
+.fng-zone{font-size:clamp(22px,3.6vw,32px);font-weight:800;line-height:1.15}
+.fng-hindi{color:var(--muted);font-weight:600;margin-top:2px}
+.fng-compare{display:flex;gap:12px;flex-wrap:wrap;margin-left:auto}
+.cmp{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px 16px;min-width:128px;text-align:center}
+.cmp .v{font-size:26px;font-weight:800;line-height:1.1}
+.cmp .l{font-size:12.5px;color:var(--muted);font-weight:600}
+.cmp .z{font-size:12.5px;font-weight:700}
+.gauge{position:relative;height:16px;border-radius:999px;margin:26px 0 8px;background:linear-gradient(90deg,#d64541 0%,#e67e22 25%,#e3b341 50%,#7bc96f 75%,#178a5c 100%)}
+.gauge .marker{position:absolute;top:50%;width:26px;height:26px;border-radius:50%;background:var(--card);border:4px solid var(--ink);transform:translate(-50%,-50%);transition:left .8s ease;left:50%}
+.gauge-labels{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:600}
+.zones{display:grid;gap:8px;margin-top:16px}
+@media(min-width:820px){.zones{grid-template-columns:repeat(5,1fr)}}
+.zone{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--muted)}
+.zone b{display:block;color:var(--ink);font-size:13.5px}
+.zone .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+/* Grid cards */
+.grid{display:grid;gap:18px;margin-bottom:18px}
+@media(min-width:820px){.grid{grid-template-columns:1fr 1fr}}
+.big{font-size:clamp(38px,6vw,54px);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-top:8px}
+.big small{font-size:17px;color:var(--muted);font-weight:600;letter-spacing:0}
+.subrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);font-size:15px}
+.subrow .v{font-weight:800;font-size:20px}
+.pos{color:var(--green)} .neg{color:var(--red)}
+.lsbar{display:flex;height:26px;border-radius:999px;overflow:hidden;margin-top:18px;background:var(--track)}
+.lsbar .long{background:var(--green);transition:width .8s ease;width:50%}
+.lsbar .short{background:var(--red);transition:width .8s ease;width:50%}
+.lslabels{display:flex;justify-content:space-between;margin-top:8px;font-weight:700;font-size:15px}
+/* Gold */
+.gold-sec{margin-bottom:18px;scroll-margin-top:84px}
+.gold-price{font-size:clamp(46px,8vw,72px);font-weight:800;line-height:1;letter-spacing:-.03em;color:var(--gold);margin-top:8px}
+.chg{display:inline-block;font-weight:800;font-size:16px;margin-left:12px;vertical-align:middle}
+.btc-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}
+.btc-row .name{font-weight:700;color:var(--muted)}
+.btc-row .v{font-size:30px;font-weight:800;letter-spacing:-.02em}
+/* Links / share / faq */
+.links{display:grid;gap:14px;margin:26px 0 6px}
+@media(min-width:820px){.links{grid-template-columns:repeat(4,1fr)}}
+.link-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;color:var(--ink);display:block}
+.link-card:hover{border-color:var(--gold2);text-decoration:none}
+.link-card b{display:block;font-size:16px;margin-bottom:4px}
+.link-card span{color:var(--muted);font-size:14px}
+.share-row{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 8px}
+.share-row a,.share-row button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 18px;font:600 14px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.share-row a:hover,.share-row button:hover{border-color:var(--gold2);text-decoration:none}
+.faq{margin:30px 0 10px}
+.faq h2{font-size:24px;letter-spacing:-.02em;margin:0 0 14px}
+.faq .card{margin-bottom:12px;padding:18px 22px}
+.faq h3{margin:0 0 6px;font-size:16.5px}
+.faq p{margin:0;color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:36px;padding:26px 0 40px;color:var(--muted);font-size:14px}
+footer .disc{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:16px}
+footer nav{margin:0 0 14px}
+@media(max-width:560px){
+  .wrap{padding:0 14px}
+  .card{padding:18px}
+  nav{gap:12px;font-size:13.5px}
+  .fng-compare{margin-left:0;width:100%}
+  .cmp{flex:1;min-width:0}
+}
+
+/* Language toggle */
+.lang-toggle{display:inline-flex;background:var(--bg2,var(--card));border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap;align-items:center}
+.lang-toggle button{border:none;background:transparent;color:var(--muted);font-weight:700;font-size:12.5px;padding:8px 11px;border-radius:999px;min-height:40px;white-space:nowrap;cursor:pointer;font-family:inherit}
+.lang-toggle button.active{background:var(--gold);color:#111}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hbar">
+    <a class="brand" href="index.html">The Payroll <span>Trader</span></a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="market.html" class="active" aria-current="page">Aaj ka Market</a>
+      <a href="calculators.html">Calculators</a>
+      <a href="learn.html">Seekho</a>
+      <a href="journal.html">Journal</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Theme badlo">☀ Cream</button>
+    <div class="lang-toggle" role="group" aria-label="Language — Hinglish, English, Japanese, Chinese">
+        <button type="button" data-lang="hi" aria-pressed="true">Hinglish</button>
+        <button type="button" data-lang="en" aria-pressed="false">English</button>
+        <button type="button" data-lang="ja" aria-pressed="false">日本語</button>
+        <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Bitcoin Fear and Greed Index Today</h1>
+  <p class="sub">Aaj ka market mood, simple shabdon me</p>
+  <p class="lead">Har number ke neeche ek line me matlab likha hai — taaki bina finance ki degree ke samajh aa jaye ki market me dar hai ya lalach, bheed kis taraf hai, aur gold-BTC kahan khade hain.</p>
+  <div class="meta-row">
+    <span><span class="live-dot" aria-hidden="true"></span>Last updated: <b id="updatedAt">load ho raha hai…</b></span>
+    <button class="refresh" id="refreshBtn" type="button">↻ Refresh karo</button>
+    <span>Funding, open interest aur prices har 60 second me khud refresh hote hain.</span>
+  </div>
+
+  <!-- 1. Fear & Greed -->
+  <section class="card fng" aria-label="Bitcoin Fear and Greed Index today">
+    <h2><span class="en">Fear &amp; Greed Index</span> · Market ka mood (0–100)</h2>
+    <div class="fng-top">
+      <div class="fng-num" id="fngNum">—</div>
+      <div>
+        <div class="fng-zone" id="fngZone">Load ho raha hai…</div>
+        <div class="fng-hindi" id="fngHindi"></div>
+      </div>
+      <div class="fng-compare">
+        <div class="cmp"><div class="v" id="fngYday">—</div><div class="l">Kal (Yesterday)</div><div class="z" id="fngYdayZone"></div></div>
+        <div class="cmp"><div class="v" id="fngWeek">—</div><div class="l">Pichhla hafta (Last week)</div><div class="z" id="fngWeekZone"></div></div>
+      </div>
+    </div>
+    <div class="gauge" role="img" aria-label="Fear and Greed gauge, 0 matlab extreme fear, 100 matlab extreme greed">
+      <div class="marker" id="fngMarker"></div>
+    </div>
+    <div class="gauge-labels"><span>0 · Extreme Fear</span><span>50 · Neutral</span><span>100 · Extreme Greed</span></div>
+    <p class="matlab" id="fngMatlab"><b>Matlab:</b> data aa raha hai…</p>
+    <div class="zones" aria-label="Zones ka matlab">
+      <div class="zone"><b><span class="dot" style="background:#d64541"></span>0–24 Extreme Fear</b>Bahut zyada dar, bechne ki bheed.</div>
+      <div class="zone"><b><span class="dot" style="background:#e67e22"></span>25–44 Fear</b>Dar hai, kharidne wale kam.</div>
+      <div class="zone"><b><span class="dot" style="background:#e3b341"></span>45–55 Neutral</b>Na dar, na lalach — beech me.</div>
+      <div class="zone"><b><span class="dot" style="background:#7bc96f"></span>56–74 Greed</b>Lalach badh raha hai, bheed upar.</div>
+      <div class="zone"><b><span class="dot" style="background:#178a5c"></span>75–100 Extreme Greed</b>Lalach full — ulta girne ka risk zyada.</div>
+    </div>
+    <p class="src">Source: live sentiment data · <span id="fngDate">roz ek baar update hota hai</span></p>
+  </section>
+
+  <div class="grid">
+    <!-- 2. Funding rate -->
+    <section class="card" aria-label="BTC aur ETH funding rate">
+      <h2><span class="en">Funding Rate</span> · Bheed kis taraf hai</h2>
+      <div class="big" id="fundBtc">—</div>
+      <div style="color:var(--muted);font-weight:600;font-size:14px">BTC funding rate · har 8 ghante</div>
+      <div class="subrow"><span>ETH funding rate</span><span class="v" id="fundEth">—</span></div>
+      <p class="matlab" id="fundMatlab"><b>Matlab:</b> data aa raha hai…</p>
+      <p class="src">Source: live market data (BTC_USDT / ETH_USDT perpetual)</p>
+    </section>
+
+    <!-- 3. Open interest -->
+    <section class="card" aria-label="BTC open interest">
+      <h2><span class="en">Open Interest</span> · BTC futures me kitna paisa khula hai</h2>
+      <div class="big" id="oiVal">—</div>
+      <div style="color:var(--muted);font-weight:600;font-size:14px">BTC open interest · live market me</div>
+      <p class="matlab" id="oiMatlab"><b>Matlab:</b> data aa raha hai…</p>
+      <p class="src">Source: live market data contract stats · pichhle 1 ghante ka data</p>
+    </section>
+
+    <!-- 4. Long-short ratio -->
+    <section class="card" aria-label="BTC long short ratio">
+      <h2><span class="en">Long-Short Ratio</span> · Kitne log upar, kitne neeche</h2>
+      <div class="lslabels"><span class="pos" id="lsLongLabel">Long —%</span><span class="neg" id="lsShortLabel">Short —%</span></div>
+      <div class="lsbar" role="img" aria-label="Long vs short traders ka bar">
+        <div class="long" id="lsLongBar"></div><div class="short" id="lsShortBar"></div>
+      </div>
+      <p class="matlab" id="lsMatlab"><b>Matlab:</b> data aa raha hai…</p>
+      <p class="src">Source: live market data · BTC_USDT accounts ka long-short ratio</p>
+    </section>
+
+    <!-- 5. BTC dominance -->
+    <section class="card" aria-label="BTC dominance">
+      <h2><span class="en">BTC Dominance</span> · Pure crypto me Bitcoin ka hissa</h2>
+      <div class="big" id="domVal">—</div>
+      <div style="color:var(--muted);font-weight:600;font-size:14px">Total crypto market cap ka hissa</div>
+      <p class="matlab" id="domMatlab"><b>Matlab:</b> data aa raha hai…</p>
+      <p class="src">Source: live market data global market data</p>
+    </section>
+  </div>
+
+  <!-- 6. Gold + BTC price -->
+  <section class="card gold-sec" id="gold" aria-label="Gold price live XAUUSD aur BTC price">
+    <h2><span class="en">Gold Price Live</span> · XAUUSD (sona)</h2>
+    <div><span class="gold-price" id="goldPrice">—</span><span class="chg" id="goldChg"></span></div>
+    <div style="color:var(--muted);font-weight:600;font-size:14px">1 troy ounce sone ka bhaav, dollar me</div>
+    <div class="btc-row">
+      <span class="name">Bitcoin (BTC)</span>
+      <span class="v" id="btcPrice">—</span>
+      <span class="chg" id="btcChg" style="margin-left:0"></span>
+    </div>
+    <p class="matlab" id="goldMatlab"><b>Matlab:</b> data aa raha hai…</p>
+    <p class="src" id="goldSrc">Source: live market data · mark price</p>
+  </section>
+
+  <div class="links" aria-label="Aur tools">
+    <a class="link-card" href="calculators.html"><b>Calculators</b><span>Compounding, position size — paisa ka hisaab simple me.</span></a>
+    <a class="link-card" href="learn.html"><b>Seekho (Learn)</b><span>Trading terms aur concepts Hinglish me, zero se.</span></a>
+    <a class="link-card" href="journal.html"><b>Trading Journal</b><span>Apni trades likho, galtiyon se seekho.</span></a>
+    <a class="link-card" href="index.html#liquidation"><b>Liquidation Levels</b><span>BTC/ETH me bheed kahan phansi hai, live map.</span></a>
+  </div>
+  <p style="color:var(--muted);font-size:14.5px">Aur dekho: <a href="index.html#market">live prices</a> · <a href="index.html#calendar">economic calendar</a> · <a href="index.html#sessions">market sessions</a> · <a href="index.html#compounding-calculator">compounding calculator</a></p>
+
+  <div class="share-row" aria-label="Share karo">
+    <a id="shareWa" href="https://wa.me/?text=Aaj%20ka%20market%20mood%20simple%20shabdon%20me%20—%20Fear%20%26%20Greed%2C%20funding%2C%20open%20interest%20aur%20gold%20price%20live%3A%20https%3A%2F%2Fthepayrolltrader.github.io%2Fmarket.html" target="_blank" rel="noopener">WhatsApp par bhejo</a>
+    <a id="shareX" href="https://twitter.com/intent/tweet?text=Aaj%20ka%20market%20mood%20simple%20shabdon%20me%20—%20Bitcoin%20Fear%20and%20Greed%20Index%20today%2C%20funding%20rate%2C%20open%20interest%20live&url=https%3A%2F%2Fthepayrolltrader.github.io%2Fmarket.html" target="_blank" rel="noopener">X par post karo</a>
+    <button id="copyBtn" type="button">Link copy karo</button>
+  </div>
+
+  <section class="faq" aria-label="Aksar puche jaane wale sawaal">
+    <h2>Chhote sawaal, seedha jawab</h2>
+    <div class="card"><h3>Fear and Greed Index kya hota hai?</h3><p>0 se 100 ka ek number jo batata hai ki crypto market me log dare hue hain ya lalach me. 0 ke paas matlab bahut dar, 100 ke paas matlab bahut lalach. Ye mood hai, signal nahi — akele is par trade mat lo.</p></div>
+    <div class="card"><h3>Funding rate positive ho to matlab?</h3><p>Long wale (upar ki bet lagane wale) zyada hain aur wo short walon ko paisa de rahe hain. Bheed ek taraf zyada ho jaye to ulta move tez aa sakta hai, isliye funding dekhna kaam ka hai.</p></div>
+    <div class="card"><h3>Open interest badhne se kya samjhein?</h3><p>Futures me naye positions khul rahe hain, matlab move me paisa aur taakat aa rahi hai. Open interest ghatna matlab positions band ho rahi hain — move kamzor pad sakta hai.</p></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="disc"><b>Disclaimer — pehle ye padho:</b> Ye page sirf <b>education</b> ke liye hai. Ye financial advice nahi hai, buy/sell ki tip nahi hai, aur profit ki koi guarantee nahi hai. Numbers public sources (live sentiment data, live market data, live market data, live market data) se live aate hain aur thoda delay ho sakta hai. Paisa lagane se pehle apni research khud karo.</div>
+    <nav aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="market.html">Aaj ka Market</a>
+      <a href="calculators.html">Calculators</a>
+      <a href="learn.html">Seekho</a>
+      <a href="journal.html">Journal</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <div>The Payroll Trader · Chart kholte hi price padh lo</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+var ERR="data abhi nahi aa raha, thodi der me try karo";
+function L(hi,en,ja,zh){var l=window.__tptLang||"hi";return l==="en"?en:(l==="ja"?ja:(l==="zh"?zh:hi));}
+
+/* ---------- theme ---------- */
+var themeBtn=$("themeBtn");
+function paintThemeBtn(){
+  var cream=document.documentElement.getAttribute("data-theme")==="cream";
+  themeBtn.textContent=cream?"🌙 Dark":"☀ Cream";
+}
+themeBtn.addEventListener("click",function(){
+  var next=document.documentElement.getAttribute("data-theme")==="cream"?"dark":"cream";
+  document.documentElement.setAttribute("data-theme",next);
+  try{localStorage.setItem("tpt-theme",next);}catch(e){}
+  paintThemeBtn();
+});
+paintThemeBtn();
+
+/* ---------- helpers ---------- */
+function fetchJSON(url){
+  var ctl=("AbortController" in window)?new AbortController():null;
+  var timer=ctl?setTimeout(function(){ctl.abort();},12000):null;
+  return fetch(url,{cache:"no-store",signal:ctl?ctl.signal:undefined}).then(function(r){
+    if(timer)clearTimeout(timer);
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    return r.json();
+  },function(e){if(timer)clearTimeout(timer);throw e;});
+}
+function stamp(){
+  $("updatedAt").textContent=new Date().toLocaleString("en-IN",{
+    timeZone:"Asia/Kolkata",day:"numeric",month:"short",
+    hour:"numeric",minute:"2-digit",second:"2-digit",hour12:true})+" IST";
+}
+function setErr(matlabId){
+  $(matlabId).innerHTML='<span class="err">'+ERR+'</span>';
+}
+function usd(n,dec){
+  return "$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec});
+}
+function chgHTML(pct){
+  if(!isFinite(pct))return "";
+  var up=pct>=0;
+  return '<span class="'+(up?"pos":"neg")+'">'+(up?"▲ +":"▼ ")+pct.toFixed(2)+"% · 24h</span>";
+}
+
+/* ---------- 1. Fear & Greed (daily) ---------- */
+var ZONES=[
+  {max:24,label:"Extreme Fear",hindi:"Bahut zyada dar",color:"#d64541",
+   matlab:"Log bahut dare hue hain, bechne ki bheed zyada hai. Aise time me jaldbazi nahi — apne plan se chalo, bheed ke peeche mat bhaago."},
+  {max:44,label:"Fear",hindi:"Dar ka mahaul",color:"#e67e22",
+   matlab:"Log dare hue hain, kharidne wale kam hain. Market kamzor mood me hai — confirmation ka wait karna samajhdari hai."},
+  {max:55,label:"Neutral",hindi:"Na dar, na lalach",color:"#e3b341",
+   matlab:"Na zyada dar hai, na zyada lalach — market beech me khada hai. Saaf direction aane do, phir socho."},
+  {max:74,label:"Greed",hindi:"Lalach badh raha hai",color:"#7bc96f",
+   matlab:"Log lalach me hain, kharidne ki bheed badh rahi hai. Upar ki bheed me ghusne se pehle risk zaroor dekho."},
+  {max:100,label:"Extreme Greed",hindi:"Lalach full hai",color:"#178a5c",
+   matlab:"Lalach full hai, sab kharidna chahte hain. Aise time me ulta girne ka risk sabse zyada hota hai — sambhal ke."}
+];
+function zoneOf(v){for(var i=0;i<ZONES.length;i++){if(v<=ZONES[i].max)return ZONES[i];}return ZONES[ZONES.length-1];}
+function loadFng(){
+  return fetchJSON("https://api.alternative.me/fng/?limit=8").then(function(j){
+    var d=j&&j.data;
+    if(!d||!d.length)throw new Error("empty");
+    var today=parseInt(d[0].value,10),z=zoneOf(today);
+    $("fngNum").textContent=today;
+    $("fngNum").style.color=z.color;
+    $("fngZone").textContent=d[0].value_classification||z.label;
+    $("fngZone").style.color=z.color;
+    $("fngHindi").textContent=z.hindi;
+    $("fngMarker").style.left=today+"%";
+    $("fngMatlab").innerHTML="<b>Matlab:</b> "+z.matlab;
+    if(d[1]){var y=parseInt(d[1].value,10);$("fngYday").textContent=y;$("fngYdayZone").textContent=d[1].value_classification||zoneOf(y).label;$("fngYdayZone").style.color=zoneOf(y).color;}
+    if(d[7]){var w=parseInt(d[7].value,10);$("fngWeek").textContent=w;$("fngWeekZone").textContent=d[7].value_classification||zoneOf(w).label;$("fngWeekZone").style.color=zoneOf(w).color;}
+    var ts=parseInt(d[0].timestamp,10);
+    if(isFinite(ts)){
+      $("fngDate").textContent=L("index date: ","index date: ","インデックス日付：","指数日期：")+new Date(ts*1000).toLocaleDateString("en-IN",{timeZone:"Asia/Kolkata",day:"numeric",month:"short",year:"numeric"})+L(" · roz ek baar update hota hai"," · updates once a day"," · 1日1回更新"," · 每天更新一次");
+    }
+    stamp();
+  }).catch(function(){
+    $("fngNum").textContent="—";$("fngZone").textContent="—";$("fngHindi").textContent="";
+    setErr("fngMatlab");
+  });
+}
+
+/* ---------- 2. Funding rate BTC + ETH ---------- */
+function fmtFunding(decimal){
+  var pct=decimal*100;
+  return (pct>0?"+":"")+pct.toFixed(4)+"%";
+}
+function loadFunding(){
+  var btc=fetchJSON("https://api.gateio.ws/api/v4/futures/usdt/contracts/BTC_USDT");
+  var eth=fetchJSON("https://api.gateio.ws/api/v4/futures/usdt/contracts/ETH_USDT");
+  return Promise.allSettled([btc,eth]).then(function(res){
+    var ok=false;
+    if(res[0].status==="fulfilled"){
+      var f=parseFloat(res[0].value.funding_rate_indicative);
+      if(isFinite(f)){
+        ok=true;
+        var el=$("fundBtc");el.textContent=fmtFunding(f);
+        el.className="big "+(f>0?"pos":(f<0?"neg":""));
+        var m;
+        if(f>0.0001)m="Positive hai — long wale zyada hain, bheed upar ki taraf hai. Bheed zyada badhe to neeche ka squeeze tez aa sakta hai.";
+        else if(f<-0.0001)m="Negative hai — short wale zyada hain, bheed neeche ki taraf hai. Bheed zyada badhe to upar ka squeeze tez aa sakta hai.";
+        else m="Lagbhag zero hai — long aur short ki bheed barabar ke paas hai, koi ek taraf zyada nahi jhuka.";
+        $("fundMatlab").innerHTML="<b>Matlab:</b> "+m;
+      }
+    }
+    if(res[1].status==="fulfilled"){
+      var fe=parseFloat(res[1].value.funding_rate_indicative);
+      if(isFinite(fe)){
+        var ee=$("fundEth");ee.textContent=fmtFunding(fe);
+        ee.className="v "+(fe>0?"pos":(fe<0?"neg":""));
+      }
+    }else{$("fundEth").textContent="—";}
+    if(!ok){$("fundBtc").textContent="—";setErr("fundMatlab");}
+    else stamp();
+  });
+}
+
+/* ---------- 3 + 4. Open interest & long-short ratio (ek hi call) ---------- */
+function loadStats(){
+  return fetchJSON("https://api.gateio.ws/api/v4/futures/usdt/contract_stats?contract=BTC_USDT&interval=1h&limit=1").then(function(j){
+    var r=j&&j[0];
+    if(!r)throw new Error("empty");
+    var oi=parseFloat(r.open_interest_usd);
+    if(isFinite(oi)){
+      $("oiVal").innerHTML="$"+(oi/1e9).toFixed(2)+" <small>billion</small>";
+      $("oiMatlab").innerHTML="<b>Matlab:</b> Itna paisa live market me BTC futures me khula pada hai. OI badhe to move me taakat aati hai, ghate to positions band ho rahi hain.";
+    }else{$("oiVal").textContent="—";setErr("oiMatlab");}
+    var ratio=parseFloat(r.lsr_account);
+    if(isFinite(ratio)&&ratio>0){
+      var longPct=ratio/(1+ratio)*100,shortPct=100-longPct;
+      $("lsLongBar").style.width=longPct+"%";
+      $("lsShortBar").style.width=shortPct+"%";
+      $("lsLongLabel").textContent="Long "+longPct.toFixed(1)+"%";
+      $("lsShortLabel").textContent="Short "+shortPct.toFixed(1)+"%";
+      var m;
+      if(longPct>=58)m="Long wale saaf zyada hain — bheed upar ki taraf hai. Itni bheed ek taraf ho to ulta move me sab ek saath phans sakte hain.";
+      else if(shortPct>=58)m="Short wale saaf zyada hain — bheed neeche ki taraf hai. Itni bheed ek taraf ho to upar ka squeeze tez aa sakta hai.";
+      else m="Long-short lagbhag barabar hain — bheed kisi ek taraf zyada nahi hai, market abhi balance me hai.";
+      $("lsMatlab").innerHTML="<b>Matlab:</b> "+m;
+    }else{setErr("lsMatlab");}
+    stamp();
+  }).catch(function(){
+    $("oiVal").textContent="—";setErr("oiMatlab");setErr("lsMatlab");
+    $("lsLongLabel").textContent="Long —%";$("lsShortLabel").textContent="Short —%";
+  });
+}
+
+/* ---------- 5. BTC dominance ---------- */
+function loadDominance(){
+  return fetchJSON("https://api.coingecko.com/api/v3/global").then(function(j){
+    var btc=j&&j.data&&j.data.market_cap_percentage&&parseFloat(j.data.market_cap_percentage.btc);
+    if(!isFinite(btc))throw new Error("empty");
+    $("domVal").textContent=btc.toFixed(1)+"%";
+    var m="Pure crypto market ka itna hissa sirf Bitcoin hai. ";
+    m+=btc>=55?"Dominance uncha hai — paisa BTC me tika hai, altcoins peeche hain."
+      :(btc<=45?"Dominance neecha hai — paisa altcoins ki taraf zyada ghum raha hai."
+      :"Dominance beech me hai — paisa BTC aur altcoins dono me bata hua hai.");
+    $("domMatlab").innerHTML="<b>Matlab:</b> "+m;
+    stamp();
+  }).catch(function(){$("domVal").textContent="—";setErr("domMatlab");});
+}
+
+/* ---------- 6. Gold (XAUT) + BTC price — exchange, fallback live market data spot ---------- */
+function paintPrices(gold,goldChg,btc,btcChg,source){
+  $("goldPrice").textContent=usd(gold,2);
+  $("goldChg").innerHTML=chgHTML(goldChg);
+  $("btcPrice").textContent=usd(btc,0);
+  $("btcChg").innerHTML=chgHTML(btcChg);
+  $("goldSrc").textContent="Source: "+source;
+  $("goldMatlab").innerHTML="<b>Matlab:</b> Upar sone ka live bhaav hai, neeche Bitcoin ka. Dono ko saath dekho — gold shaant aur BTC tez ho, ya ulta, isse market ka mood samajh aata hai.";
+  stamp();
+}
+function loadPrices(){
+  var gold=fetchJSON("https://api.india.delta.exchange/v2/tickers/XAUTUSD");
+  var btc=fetchJSON("https://api.india.delta.exchange/v2/tickers/BTCUSD");
+  return Promise.all([gold,btc]).then(function(res){
+    var g=res[0].result,b=res[1].result;
+    var gp=parseFloat(g.mark_price||g.close),bp=parseFloat(b.mark_price||b.close);
+    if(!isFinite(gp)||!isFinite(bp))throw new Error("bad price");
+    paintPrices(gp,parseFloat(g.mark_change_24h),bp,parseFloat(b.mark_change_24h),
+      "live market data · mark price (XAUTUSD / BTCUSD)");
+  }).catch(function(){
+    /* exchange fail ho to live market data spot try karo */
+    var g2=fetchJSON("https://api.gateio.ws/api/v4/spot/tickers?currency_pair=XAUT_USDT");
+    var b2=fetchJSON("https://api.gateio.ws/api/v4/spot/tickers?currency_pair=BTC_USDT");
+    return Promise.all([g2,b2]).then(function(res){
+      var g=res[0][0],b=res[1][0];
+      var gp=parseFloat(g.last),bp=parseFloat(b.last);
+      if(!isFinite(gp)||!isFinite(bp))throw new Error("bad price");
+      paintPrices(gp,parseFloat(g.change_percentage),bp,parseFloat(b.change_percentage),
+        "live market data spot (XAUT_USDT / BTC_USDT)");
+    }).catch(function(){
+      $("goldPrice").textContent="—";$("btcPrice").textContent="—";
+      $("goldChg").innerHTML="";$("btcChg").innerHTML="";
+      setErr("goldMatlab");
+    });
+  });
+}
+
+/* ---------- load + refresh ---------- */
+var btn=$("refreshBtn");
+function loadLive(){return Promise.allSettled([loadFunding(),loadStats(),loadPrices()]);}
+function loadAll(){
+  btn.disabled=true;btn.textContent="↻ Load ho raha hai…";
+  return Promise.allSettled([loadFng(),loadLive(),loadDominance()]).then(function(){
+    btn.disabled=false;btn.textContent="↻ Refresh karo";
+  });
+}
+btn.addEventListener("click",loadAll);
+loadAll();
+/* Auto refresh: funding / OI / long-short / prices har 60s. Fear & Greed daily hai, auto nahi. */
+setInterval(function(){if(!document.hidden)loadLive();},60000);
+/* Dominance dheere badalta hai + live market data rate limit — har 5 minute */
+setInterval(function(){if(!document.hidden)loadDominance();},300000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)loadLive();});
+
+/* ---------- share: copy link ---------- */
+$("copyBtn").addEventListener("click",function(){
+  var url="https://thepayrolltrader.github.io/market.html",b=$("copyBtn");
+  function done(){b.textContent="✓ Copy ho gaya";setTimeout(function(){b.textContent="Link copy karo";},2000);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(done,function(){window.prompt(L("Link copy karo:","Copy the link:","リンクをコピー：","复制链接："),url);});
+  }else{window.prompt(L("Link copy karo:","Copy the link:","リンクをコピー：","复制链接："),url);}
+});
+})();
+</script>
+<script>
+/* Language engine — Hinglish source text is the key; numbers/prices/user data never change.
+   Auto-detected in <head> (saved choice > timezone > browser language); toggle saves to localStorage 'tpt-lang'. */
+(function(){
+  var T={"Home": ["Home", "ホーム", "首页"], "Aaj ka Market": ["Today's Market", "今日のマーケット", "今日市场"], "Calculators": ["Calculators", "計算機", "计算器"], "Seekho": ["Learn", "学ぶ", "学习"], "Journal": ["Journal", "ジャーナル", "日志"], "Aaj ka market mood, simple shabdon me": ["Today's market mood, in simple words", "今日のマーケットのムードを、シンプルな言葉で", "今日市场情绪，用简单的话说"], "Har number ke neeche ek line me matlab likha hai — taaki bina finance ki degree ke samajh aa jaye ki market me dar hai ya lalach, bheed kis taraf hai, aur gold-BTC kahan khade hain.": ["Under every number, one line explains what it means — so you can tell without a finance degree whether the market is fearful or greedy, which side the crowd is on, and where gold and BTC stand.", "すべての数字の下に意味を1行で書いています。金融の学位がなくても、市場が恐怖か強欲か、群衆がどちら側か、金とBTCがどこにあるかが分かります。", "每个数字下面都有一行解释——不用金融学位，也能看懂市场是恐惧还是贪婪、人群站在哪边、黄金和BTC在哪里。"], "Last updated:": ["Last updated:", "最終更新：", "最后更新："], "load ho raha hai…": ["loading…", "読み込み中…", "加载中…"], "Load ho raha hai…": ["Loading…", "読み込み中…", "加载中…"], "↻ Refresh karo": ["↻ Refresh", "↻ 更新", "↻ 刷新"], "↻ Load ho raha hai…": ["↻ Loading…", "↻ 読み込み中…", "↻ 加载中…"], "Funding, open interest aur prices har 60 second me khud refresh hote hain.": ["Funding, open interest and prices refresh automatically every 60 seconds.", "資金調達率、建玉、価格は60秒ごとに自動更新されます。", "资金费率、未平仓量和价格每60秒自动刷新。"], "· Market ka mood (0–100)": ["· Market mood (0–100)", "· 市場のムード（0–100）", "· 市场情绪（0–100）"], "Kal (Yesterday)": ["Yesterday", "昨日", "昨天"], "Pichhla hafta (Last week)": ["Last week", "先週", "上周"], "Matlab:": ["Meaning:", "意味：", "意思："], "data aa raha hai…": ["data is coming…", "データ取得中…", "数据加载中…"], "data abhi nahi aa raha, thodi der me try karo": ["data is not available right now, try again in a bit", "データを取得できません。少し待って再試行してください", "数据暂时获取不到，请稍后再试"], "Bahut zyada dar, bechne ki bheed.": ["A lot of fear, a crowd of sellers.", "強い恐怖、売りの群衆。", "非常恐惧，卖出的人很多。"], "Dar hai, kharidne wale kam.": ["There is fear, few buyers.", "恐怖があり、買い手は少ない。", "有恐惧，买家很少。"], "Na dar, na lalach — beech me.": ["No fear, no greed — in the middle.", "恐怖も強欲もなし — 中間。", "不恐惧也不贪婪——在中间。"], "Lalach badh raha hai, bheed upar.": ["Greed is rising, the crowd is on the upside.", "強欲が増え、群衆は上向き。", "贪婪在上升，人群看涨。"], "Lalach full — ulta girne ka risk zyada.": ["Full greed — higher risk of a sharp fall.", "強欲フル — 急落リスクが高い。", "贪婪拉满——反转下跌的风险更高。"], "roz ek baar update hota hai": ["updates once a day", "1日1回更新", "每天更新一次"], "· Bheed kis taraf hai": ["· Which side is the crowd on", "· 群衆はどちら側か", "· 人群站在哪边"], "BTC funding rate · har 8 ghante": ["BTC funding rate · every 8 hours", "BTC資金調達率 · 8時間ごと", "BTC资金费率 · 每8小时"], "· BTC futures me kitna paisa khula hai": ["· How much money is open in BTC futures", "· BTC先物にいくら開いているか", "· BTC期货里有多少资金未平仓"], "BTC open interest · live market me": ["BTC open interest · on live market data", "BTC建玉 · live market data", "BTC未平仓量 · live market data"], "Source: live market data contract stats · pichhle 1 ghante ka data": ["Source: live market data contract stats · last 1 hour data", "出典：live market data contract stats · 直近1時間のデータ", "来源：live market data合约统计 · 最近1小时数据"], "· Kitne log upar, kitne neeche": ["· How many are long, how many short", "· ロングとショートの人数", "· 多少人做多，多少人做空"], "Source: live market data · BTC_USDT accounts ka long-short ratio": ["Source: live market data · BTC_USDT accounts long-short ratio", "出典：live market data · BTC_USDT口座のロング・ショート比率", "来源：live market data · BTC_USDT账户多空比"], "· Pure crypto me Bitcoin ka hissa": ["· Bitcoin's share of all crypto", "· 暗号資産全体に占めるBTCの割合", "· 比特币占整个加密市场的份额"], "Total crypto market cap ka hissa": ["Share of total crypto market cap", "暗号資産時価総額全体の割合", "占加密总市值的份额"], "· XAUUSD (sona)": ["· XAUUSD (gold)", "· XAUUSD（金）", "· XAUUSD（黄金）"], "1 troy ounce sone ka bhaav, dollar me": ["Price of 1 troy ounce of gold, in dollars", "金1トロイオンスの価格（ドル）", "1金衡盎司黄金的价格（美元）"], "Source: live market data · mark price": ["Source: live market data · mark price", "出典：live market data · マーク価格", "来源：live market data · 标记价格"], "Source: live market data · mark price (XAUTUSD / BTCUSD)": ["Source: live market data · mark price (XAUTUSD / BTCUSD)", "出典：live market data · マーク価格（XAUTUSD / BTCUSD）", "来源：live market data · 标记价格（XAUTUSD / BTCUSD）"], "Source: live market data spot (XAUT_USDT / BTC_USDT)": ["Source: live market data spot (XAUT_USDT / BTC_USDT)", "出典：live market data 現物（XAUT_USDT / BTC_USDT）", "来源：live market data现货（XAUT_USDT / BTC_USDT）"], "Compounding, position size — paisa ka hisaab simple me.": ["Compounding, position size — money maths made simple.", "複利、ポジションサイズ — お金の計算をシンプルに。", "复利、仓位大小——把钱的计算变简单。"], "Seekho (Learn)": ["Learn", "学ぶ（Learn）", "学习（Learn）"], "Trading terms aur concepts Hinglish me, zero se.": ["Trading terms and concepts from zero, in simple words.", "トレーディング用語と概念をゼロから、シンプルな言葉で。", "从零开始，用简单的话讲交易术语和概念。"], "Trading Journal": ["Trading Journal", "トレーディングジャーナル", "交易日志"], "Apni trades likho, galtiyon se seekho.": ["Write your trades, learn from mistakes.", "トレードを記録して、ミスから学ぼう。", "记录你的交易，从错误中学习。"], "BTC/ETH me bheed kahan phansi hai, live map.": ["Where the BTC/ETH crowd is trapped, live map.", "BTC/ETHで群衆がどこに捕まっているか、ライブマップ。", "BTC/ETH人群被套在哪里，实时地图。"], "Aur dekho:": ["Also see:", "こちらも：", "另见："], "WhatsApp par bhejo": ["Send on WhatsApp", "WhatsAppで送る", "用WhatsApp发送"], "X par post karo": ["Post on X", "Xに投稿", "发到X"], "Link copy karo": ["Copy link", "リンクをコピー", "复制链接"], "✓ Copy ho gaya": ["✓ Copied", "✓ コピーしました", "✓ 已复制"], "Chhote sawaal, seedha jawab": ["Small questions, straight answers", "小さな質問、まっすぐな答え", "小问题，直接回答"], "Fear and Greed Index kya hota hai?": ["What is the Fear and Greed Index?", "Fear and Greed Indexとは？", "什么是恐惧与贪婪指数？"], "0 se 100 ka ek number jo batata hai ki crypto market me log dare hue hain ya lalach me. 0 ke paas matlab bahut dar, 100 ke paas matlab bahut lalach. Ye mood hai, signal nahi — akele is par trade mat lo.": ["A number from 0 to 100 that shows whether people in crypto are fearful or greedy. Near 0 means a lot of fear, near 100 means a lot of greed. This is mood, not a signal — do not trade on this alone.", "0から100の数字で、暗号資産市場で人々が恐怖か強欲かを示します。0に近いほど恐怖、100に近いほど強欲。これはムードでありシグナルではありません。これだけでトレードしないでください。", "一个0到100的数字，显示加密市场里的人是恐惧还是贪婪。接近0表示非常恐惧，接近100表示非常贪婪。这是情绪，不是信号——不要只靠它交易。"], "Funding rate positive ho to matlab?": ["What does a positive funding rate mean?", "資金調達率がプラスだと何を意味しますか？", "资金费率为正是什么意思？"], "Long wale (upar ki bet lagane wale) zyada hain aur wo short walon ko paisa de rahe hain. Bheed ek taraf zyada ho jaye to ulta move tez aa sakta hai, isliye funding dekhna kaam ka hai.": ["Longs (those betting up) are more in number and they are paying the shorts. When the crowd piles up on one side, a sharp move the other way can come, so watching funding is useful.", "ロング（上方向に賭ける人）が多く、ショートに支払っています。群衆が片側に偏ると逆方向へ急な動きが来ることがあるため、資金調達率を見るのは役立ちます。", "做多的人更多，他们在付钱给做空的人。人群过度挤在一边时，反方向的急速行情可能出现，所以看资金费率很有用。"], "Open interest badhne se kya samjhein?": ["What does rising open interest mean?", "建玉が増えると何が分かりますか？", "未平仓量上升说明什么？"], "Futures me naye positions khul rahe hain, matlab move me paisa aur taakat aa rahi hai. Open interest ghatna matlab positions band ho rahi hain — move kamzor pad sakta hai.": ["New positions are opening in futures, meaning money and strength are coming into the move. Falling open interest means positions are closing — the move can weaken.", "先物で新しいポジションが開かれており、動きにお金と力が入っています。建玉が減るのはポジションが閉じている意味で、動きは弱まることがあります。", "期货里有新仓位开出，说明资金和力量正在进入这波行情。未平仓量下降意味着仓位在平掉——行情可能变弱。"], "Disclaimer — pehle ye padho:": ["Disclaimer — read this first:", "免責事項 — まず読んでください：", "免责声明——请先读这个："], "Ye page sirf": ["This page is only for", "このページは", "本页仅用于"], "education": ["education", "教育", "教育"], "ke liye hai. Ye financial advice nahi hai, buy/sell ki tip nahi hai, aur profit ki koi guarantee nahi hai. Numbers public sources (live sentiment data, live market data, live market data, live market data) se live aate hain aur thoda delay ho sakta hai. Paisa lagane se pehle apni research khud karo.": [". This is not financial advice, not a buy/sell tip, and there is no profit guarantee. Numbers come live from public sources (live sentiment data, live market data, live market data, live market data) and may be slightly delayed. Do your own research before putting money in.", "ためだけのものです。金融アドバイスではなく、売買のヒントでもなく、利益の保証もありません。数字は公開ソース（live sentiment data、live market data、live market data、live market data）からライブで来ており、少し遅れることがあります。お金を入れる前に自分で調べてください。", "。这不是财务建议，不是买卖提示，也不保证盈利。数字来自公开来源（live sentiment data、live market data、live market data、live market data）的实时数据，可能略有延迟。投入资金前请自己做好研究。"], "The Payroll Trader · Chart kholte hi price padh lo": ["The Payroll Trader · Read the price the moment you open the chart", "The Payroll Trader · チャートを開いた瞬間に価格を読もう", "The Payroll Trader · 打开图表就能读懂价格"], "Bahut zyada dar": ["Extreme fear", "とても強い恐怖", "非常恐惧"], "Dar ka mahaul": ["Fearful mood", "恐怖のムード", "恐惧的气氛"], "Na dar, na lalach": ["No fear, no greed", "恐怖も強欲もなし", "不恐惧也不贪婪"], "Lalach badh raha hai": ["Greed is rising", "強欲が増えている", "贪婪在上升"], "Lalach full hai": ["Full greed", "強欲フル", "贪婪拉满"], "Log bahut dare hue hain, bechne ki bheed zyada hai. Aise time me jaldbazi nahi — apne plan se chalo, bheed ke peeche mat bhaago.": ["People are very scared, sellers are crowded. No hurry at such times — follow your plan, do not run behind the crowd.", "人々はとても怯え、売りが混んでいます。こんな時は焦らず、自分のプランに従い、群衆を追わないでください。", "人们非常害怕，卖出的人很多。这种时候不要急——按自己的计划走，不要跟在人群后面跑。"], "Log dare hue hain, kharidne wale kam hain. Market kamzor mood me hai — confirmation ka wait karna samajhdari hai.": ["People are scared, buyers are few. The market is in a weak mood — waiting for confirmation is wise.", "人々は怯え、買い手は少ないです。市場は弱いムードで、確認を待つのが賢明です。", "人们害怕，买家很少。市场情绪偏弱——等确认更明智。"], "Na zyada dar hai, na zyada lalach — market beech me khada hai. Saaf direction aane do, phir socho.": ["No big fear, no big greed — the market stands in the middle. Let a clear direction come, then think.", "大きな恐怖も強欲もなく、市場は真ん中に立っています。はっきりした方向が出てから考えましょう。", "没有大恐惧，也没有大贪婪——市场站在中间。等方向明确了再想。"], "Log lalach me hain, kharidne ki bheed badh rahi hai. Upar ki bheed me ghusne se pehle risk zaroor dekho.": ["People are greedy, the buying crowd is growing. Before joining the upside crowd, always check the risk.", "人々は強欲で、買いの群衆が増えています。上向きの群衆に入る前に、必ずリスクを見てください。", "人们贪婪，买入的人群在变大。加入看涨人群之前，一定要看风险。"], "Lalach full hai, sab kharidna chahte hain. Aise time me ulta girne ka risk sabse zyada hota hai — sambhal ke.": ["Greed is full, everyone wants to buy. At such times the risk of a sharp fall is highest — be careful.", "強欲フルで、みんな買いたがっています。こんな時は急落リスクが最も高いので、注意してください。", "贪婪拉满，人人都想买。这种时候反转下跌的风险最高——小心。"], "Positive hai — long wale zyada hain, bheed upar ki taraf hai. Bheed zyada badhe to neeche ka squeeze tez aa sakta hai.": ["It is positive — longs are more, the crowd is on the upside. If the crowd grows too much, a fast squeeze down can come.", "プラスです — ロングが多く、群衆は上向きです。偏りすぎると下への急なスクイーズが来ることがあります。", "为正——做多的人更多，人群看涨。人群挤得太满时，可能出现快速向下挤压。"], "Negative hai — short wale zyada hain, bheed neeche ki taraf hai. Bheed zyada badhe to upar ka squeeze tez aa sakta hai.": ["It is negative — shorts are more, the crowd is on the downside. If the crowd grows too much, a fast squeeze up can come.", "マイナスです — ショートが多く、群衆は下向きです。偏りすぎると上への急なスクイーズが来ることがあります。", "为负——做空的人更多，人群看跌。人群挤得太满时，可能出现快速向上挤压。"], "Lagbhag zero hai — long aur short ki bheed barabar ke paas hai, koi ek taraf zyada nahi jhuka.": ["It is near zero — long and short crowds are close to equal, neither side is heavily tilted.", "ほぼゼロです — ロングとショートの群衆はほぼ等しく、どちらにも大きく偏っていません。", "接近零——多空人群接近相等，没有一边明显倾斜。"], "Itna paisa live market me BTC futures me khula pada hai. OI badhe to move me taakat aati hai, ghate to positions band ho rahi hain.": ["This much money is open in BTC futures on live market data. Rising OI brings strength to the move; falling OI means positions are closing.", "live market dataのBTC先物にこれだけのお金が開いています。OIが増えると動きに力が入り、減るとポジションが閉じています。", "live market data上BTC期货里有这么多资金未平仓。OI上升给行情带来力量；OI下降说明仓位在平掉。"], "Long wale saaf zyada hain — bheed upar ki taraf hai. Itni bheed ek taraf ho to ulta move me sab ek saath phans sakte hain.": ["Longs are clearly more — the crowd is on the upside. With such a one-sided crowd, everyone can get trapped together in a reverse move.", "ロングが明らかに多く、群衆は上向きです。こんなに偏ると、逆の動きでみんな一緒に捕まることがあります。", "做多的人明显更多——人群看涨。人群这么一边倒时，反向行情里大家可能一起被套。"], "Short wale saaf zyada hain — bheed neeche ki taraf hai. Itni bheed ek taraf ho to upar ka squeeze tez aa sakta hai.": ["Shorts are clearly more — the crowd is on the downside. With such a one-sided crowd, a squeeze up can come fast.", "ショートが明らかに多く、群衆は下向きです。こんなに偏ると、上へのスクイーズが速く来ることがあります。", "做空的人明显更多——人群看跌。人群这么一边倒时，向上挤压可能来得很快。"], "Long-short lagbhag barabar hain — bheed kisi ek taraf zyada nahi hai, market abhi balance me hai.": ["Long-short are almost equal — the crowd is not heavy on any side, the market is in balance right now.", "ロングとショートはほぼ等しく、群衆はどちらにも偏らず、市場は今バランスしています。", "多空接近相等——人群没有明显偏向，市场目前处于平衡。"], "Pure crypto market ka itna hissa sirf Bitcoin hai. Dominance uncha hai — paisa BTC me tika hai, altcoins peeche hain.": ["This share of the whole crypto market is Bitcoin alone. Dominance is high — money is parked in BTC, altcoins are behind.", "暗号資産市場全体のこの割合がBTCだけです。ドミナンスが高く、お金はBTCに留まり、アルトコインは後ろです。", "整个加密市场的这一份额仅是比特币。占比很高——资金停在BTC里，山寨币落后。"], "Pure crypto market ka itna hissa sirf Bitcoin hai. Dominance neecha hai — paisa altcoins ki taraf zyada ghum raha hai.": ["This share of the whole crypto market is Bitcoin alone. Dominance is low — money is rotating more towards altcoins.", "暗号資産市場全体のこの割合がBTCだけです。ドミナンスが低く、お金はアルトコインへ多く回っています。", "整个加密市场的这一份额仅是比特币。占比很低——资金更多转向山寨币。"], "Pure crypto market ka itna hissa sirf Bitcoin hai. Dominance beech me hai — paisa BTC aur altcoins dono me bata hua hai.": ["This share of the whole crypto market is Bitcoin alone. Dominance is in the middle — money is split between BTC and altcoins.", "暗号資産市場全体のこの割合がBTCだけです。ドミナンスは中間で、お金はBTCとアルトコインに分かれています。", "整个加密市场的这一份额仅是比特币。占比在中间——资金分散在BTC和山寨币之间。"], "Upar sone ka live bhaav hai, neeche Bitcoin ka. Dono ko saath dekho — gold shaant aur BTC tez ho, ya ulta, isse market ka mood samajh aata hai.": ["Above is the live gold price, below is Bitcoin's. Watch both together — gold calm and BTC fast, or the reverse, tells you the market mood.", "上は金のライブ価格、下はBTCです。両方を一緒に見てください。金が静かでBTCが速い、またはその逆で、市場のムードが分かります。", "上面是黄金实时价格，下面是比特币。一起看——黄金平静而BTC快速，或反过来，能看出市场情绪。"]};
+  var A={"Main": ["Main", "メイン", "主导航"], "Theme badlo": ["Change theme", "テーマを変更", "切换主题"], "Bitcoin Fear and Greed Index today": ["Bitcoin Fear and Greed Index today", "本日のBitcoin Fear and Greed Index", "今日比特币恐惧与贪婪指数"], "Fear and Greed gauge, 0 matlab extreme fear, 100 matlab extreme greed": ["Fear and Greed gauge, 0 means extreme fear, 100 means extreme greed", "Fear and Greedゲージ、0は極度の恐怖、100は極度の強欲", "恐惧与贪婪仪表，0表示极度恐惧，100表示极度贪婪"], "Zones ka matlab": ["What the zones mean", "ゾーンの意味", "区间含义"], "BTC aur ETH funding rate": ["BTC and ETH funding rate", "BTCとETHの資金調達率", "BTC和ETH资金费率"], "BTC open interest": ["BTC open interest", "BTC建玉", "BTC未平仓量"], "BTC long short ratio": ["BTC long short ratio", "BTCロング・ショート比率", "BTC多空比"], "BTC dominance": ["BTC dominance", "BTCドミナンス", "BTC占比"], "Gold price live XAUUSD aur BTC price": ["Gold price live XAUUSD and BTC price", "金価格ライブ XAUUSDとBTC価格", "黄金实时价格XAUUSD和BTC价格"], "Aur tools": ["More tools", "その他のツール", "更多工具"], "Share karo": ["Share", "シェア", "分享"], "Aksar puche jaane wale sawaal": ["Frequently asked questions", "よくある質問", "常见问题"], "Footer": ["Footer", "フッター", "页脚"]};
+  var TITLE={"hi": "Bitcoin Fear and Greed Index Today, Funding Rate, Open Interest | The Payroll Trader", "en": "Bitcoin Fear and Greed Index Today, Funding Rate, Open Interest | The Payroll Trader", "ja": "本日のBitcoin Fear and Greed Index、資金調達率、建玉 | The Payroll Trader", "zh": "今日比特币恐惧与贪婪指数、资金费率、未平仓量 | The Payroll Trader"};
+  var DESC={"hi": "Aaj ka Bitcoin Fear and Greed Index, BTC funding rate, open interest, long-short ratio, BTC dominance aur gold price live — har number ke neeche simple Hinglish me matlab. Free, bina login.", "en": "Today's Bitcoin Fear and Greed Index, BTC funding rate, open interest, long-short ratio, BTC dominance and live gold price — every number explained in one simple line. Free, no login.", "ja": "本日のBitcoin Fear and Greed Index、BTC資金調達率、建玉、ロング・ショート比率、BTCドミナンス、金価格ライブ — すべての数字をシンプルな1行で説明。無料、ログイン不要。", "zh": "今日比特币恐惧与贪婪指数、BTC资金费率、未平仓量、多空比、BTC占比和黄金实时价格——每个数字都有一行简单解释。免费，无需登录。"};
+  var IDX={en:0,ja:1,zh:2};
+  var SKIP={"updatedAt": 1, "themeBtn": 1, "lsLongLabel": 1, "lsShortLabel": 1};
+  var SKIPSEL=".lang-toggle";
+  function skipped(node){
+    for(var el=node.parentElement;el;el=el.parentElement){
+      if(el.id&&SKIP[el.id])return true;
+      if(el.tagName==='SCRIPT'||el.tagName==='STYLE')return true;
+      if(SKIPSEL&&el.matches&&el.matches(SKIPSEL))return true;
+    }
+    return false;
+  }
+  var orig=new Map();
+  function applyNode(n,lang){
+    if(skipped(n))return;
+    var it=orig.get(n);
+    if(!it||n.nodeValue!==it.applied){
+      var k=n.nodeValue.replace(/\s+/g,' ').trim();
+      if(!k)return;
+      it={orig:n.nodeValue,key:k,applied:n.nodeValue};
+      orig.set(n,it);
+    }
+    var v;
+    if(lang==='hi'||!T[it.key]){v=it.orig;}
+    else{
+      var lead=it.orig.match(/^\s*/)[0],trail=it.orig.match(/\s*$/)[0];
+      v=lead+T[it.key][IDX[lang]]+trail;
+    }
+    it.applied=v;
+    if(n.nodeValue!==v)n.nodeValue=v;
+  }
+  function walk(root,lang){
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+    while(w.nextNode())applyNode(w.currentNode,lang);
+  }
+  var attrs=[];
+  document.querySelectorAll('[aria-label],[placeholder],[title]').forEach(function(el){
+    if(SKIPSEL&&el.closest&&el.closest(SKIPSEL))return;
+    ['aria-label','placeholder','title'].forEach(function(a){
+      if(el.hasAttribute(a))attrs.push({el:el,a:a,orig:el.getAttribute(a)});
+    });
+  });
+  var meta=document.querySelector('meta[name="description"]');
+  var cur=window.__tptLang||'hi';
+  function setLang(lang,save){
+    cur=lang;window.__tptLang=lang;
+    document.documentElement.lang=(lang==='zh'?'zh-CN':lang);
+    if(TITLE[lang])document.title=TITLE[lang];
+    if(meta&&DESC[lang])meta.setAttribute('content',DESC[lang]);
+    walk(document.body,lang);
+    attrs.forEach(function(it){
+      it.el.setAttribute(it.a,(lang!=='hi'&&A[it.orig])?A[it.orig][IDX[lang]]:it.orig);
+    });
+    document.querySelectorAll('.lang-toggle button').forEach(function(b){
+      var on=b.getAttribute('data-lang')===lang;
+      b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    document.documentElement.classList.remove('i18n-pending');
+    if(save){try{localStorage.setItem('tpt-lang',lang);}catch(e){}}
+    document.dispatchEvent(new CustomEvent('tpt-lang',{detail:lang}));
+  }
+  document.querySelectorAll('.lang-toggle button').forEach(function(b){
+    b.addEventListener('click',function(){setLang(b.getAttribute('data-lang'),true);});
+  });
+  /* Dynamic lines (matlab/warnings set by page JS) — translate new text as it appears */
+  if(window.MutationObserver){
+    var obs=new MutationObserver(function(muts){
+      if(cur==='hi')return;
+      muts.forEach(function(m){
+        if(m.type==='characterData')applyNode(m.target,cur);
+        else m.addedNodes.forEach(function(nd){
+          if(nd.nodeType===3)applyNode(nd,cur);
+          else if(nd.nodeType===1)walk(nd,cur);
+        });
+      });
+    });
+    obs.observe(document.body,{childList:true,subtree:true,characterData:true});
+  }
+  setLang(cur,false);
+})();
+</script>
+</body>
+</html>

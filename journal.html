@@ -2,17 +2,47 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free Trading Journal — Win Rate, Total R | The Payroll Trader</title>
-<meta name="keywords" content="trading journal, free trading journal, trade journal, win rate calculator, trading diary, The Payroll Trader">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/* Auto language: saved choice > timezone (India=Hinglish, Japan=Japanese, China=Chinese) > browser language > English */
+(function(){
+  var lang=null;
+  try{var s=localStorage.getItem('tpt-lang');if(s==='hi'||s==='en'||s==='ja'||s==='zh')lang=s;}catch(e){}
+  if(!lang){
+    try{
+      var tz=(Intl.DateTimeFormat().resolvedOptions().timeZone)||'';
+      if(tz==='Asia/Kolkata'||tz==='Asia/Calcutta'||tz==='Asia/Karachi'||tz==='Asia/Dhaka')lang='hi';
+      else if(tz==='Asia/Tokyo')lang='ja';
+      else if(tz==='Asia/Shanghai'||tz==='Asia/Chongqing'||tz==='Asia/Hong_Kong'||tz==='Asia/Taipei')lang='zh';
+    }catch(e){}
+  }
+  if(!lang){
+    var list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'en'];
+    lang='en';
+    for(var i=0;i<list.length;i++){
+      var l=String(list[i]).toLowerCase();
+      if(l.indexOf('hi')===0||l.indexOf('ur')===0||l.indexOf('bn')===0||/-in$/.test(l)){lang='hi';break;}
+      if(l.indexOf('ja')===0){lang='ja';break;}
+      if(l.indexOf('zh')===0){lang='zh';break;}
+      if(l.indexOf('en')===0){lang='en';break;}
+    }
+  }
+  window.__tptLang=lang;
+  document.documentElement.lang=(lang==='zh'?'zh-CN':lang);
+  if(lang!=='hi'){document.documentElement.classList.add('i18n-pending');setTimeout(function(){document.documentElement.classList.remove('i18n-pending');},1500);}
+})();
+</script>
+<style>html.i18n-pending body{visibility:hidden}</style>
+<title>Free Trading Journal — Photo, Rules Checklist, Win Rate | The Payroll Trader</title>
+<meta name="keywords" content="trading journal, free trading journal, trade journal, win rate calculator, trading diary, rules checklist, The Payroll Trader">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Noor Bezul Hasan">
 <link rel="canonical" href="https://thepayrolltrader.github.io/journal.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Payroll Trader">
 <meta property="og:url" content="https://thepayrolltrader.github.io/journal.html">
-<meta property="og:title" content="Free Trading Journal — The Payroll Trader">
-<meta property="og:description" content="Minimalist trading journal — har trade likho, win rate aur total R khud banta hai. Data tumhare browser me save hota hai.">
+<meta property="og:title" content="Free Trading Journal — Photo, Rules Checklist, Win Rate | The Payroll Trader">
+<meta property="og:description" content="Chart photo, rules checklist aur weekly report ke saath simple Hinglish journal. Photo aur data sirf tumhare phone/browser me hai, kahin upload nahi hota.">
 <meta property="og:image" content="https://thepayrolltrader.github.io/og-cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,11 +50,19 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://thepayrolltrader.github.io/og-cover.jpg">
 <meta name="twitter:title" content="Free Trading Journal — The Payroll Trader">
-<meta name="twitter:description" content="Har trade likho, galti pakdo, sudhro. Win rate aur total R khud banta hai.">
+<meta name="twitter:description" content="Har trade likho, chart photo lagao, rules tick karo, galti pakdo. Win rate aur total R khud banta hai.">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Trading Journal — The Payroll Trader","url":"https://thepayrolltrader.github.io/journal.html","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Free minimalist trading journal. Har trade likho, win rate, total R aur expectancy khud banta hai. Data browser me hi save hota hai.","publisher":{"@type":"Organization","name":"The Payroll Trader","url":"https://thepayrolltrader.github.io/"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Trading Journal — The Payroll Trader","url":"https://thepayrolltrader.github.io/journal.html","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Free Hinglish trading journal with chart photo, rules checklist, weekly report, win rate and total R. Photo aur data sirf browser me save hota hai.","publisher":{"@type":"Organization","name":"The Payroll Trader","url":"https://thepayrolltrader.github.io/"}}
 </script>
-<meta name="description" content="Free trading journal, simple Hinglish me — har trade likho, win rate, total R aur expectancy khud banta hai. Data tumhare browser me save hota hai, kahin upload nahi hota.">
+<meta name="description" content="Free trading journal simple Hinglish me — chart photo, rules checklist, weekly report, win rate aur total R. Photo aur data sirf tumhare phone/browser me hai, kahin upload nahi hota.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0c0a08">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Journal">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -35,6 +73,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,
 .wrap{max-width:880px;margin:0 auto;padding:20px 16px 60px}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line)}
 .brand{font-weight:800;font-size:19px}.brand span{color:var(--gold)}
+nav.links{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0 0}
+nav.links a{color:var(--gold2);font-weight:700;text-decoration:none;font-size:14px;padding:6px 2px}
 h1{font-size:clamp(28px,6vw,42px);line-height:1.12;margin:26px 0 8px}
 h1 em{color:var(--gold);font-style:normal}
 .lead{color:var(--muted);line-height:1.65;margin:0 0 22px}
@@ -60,17 +100,43 @@ textarea{min-height:70px;resize:vertical}
 .trade{border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;background:var(--card)}
 .trade-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
 .trade-top b{font-size:17px}
-.pill{border-radius:999px;padding:3px 12px;font-size:12.5px;font-weight:800}
+.pill{border-radius:999px;padding:3px 12px;font-size:12.5px;font-weight:800;display:inline-block}
 .buy{background:rgba(63,174,122,.18);color:var(--green)}.sell{background:rgba(224,106,99,.18);color:var(--red)}
+.tag{border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:700;display:inline-block}
+.tag.rules-ok{color:var(--green);border-color:var(--green)}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
 .r-win{color:var(--green);font-weight:800}.r-loss{color:var(--red);font-weight:800}
 .meta{color:var(--muted);font-size:13.5px;line-height:1.7;margin-top:6px;word-break:break-word}
 .small-btn{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 14px;font-weight:700;min-height:38px}
 .empty{text-align:center;color:var(--muted);padding:34px 10px;line-height:1.7}
-
-/* back-to-top: chhota, 10% opacity, hover/tap par gold highlight */
+.thumb{width:96px;height:72px;object-fit:cover;border-radius:12px;border:1px solid var(--line);cursor:zoom-in;flex:0 0 auto;background:var(--bg)}
+.trade-body{display:flex;gap:14px;margin-top:10px;align-items:flex-start}
+.trade-body .meta{margin-top:0;flex:1;min-width:0}
+@media(max-width:460px){.thumb{width:76px;height:60px}}
+#photoPreviewWrap{display:none;margin-top:12px;align-items:center;gap:12px;flex-wrap:wrap}
+#photoPreview{width:128px;height:96px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.rule-row{display:flex;gap:10px;align-items:center;margin-top:10px}
+.rule-row input[type=checkbox]{width:26px;height:26px;min-height:26px;flex:0 0 auto;accent-color:var(--gold)}
+.rule-row input[type=text]{flex:1}
+.weekly{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+@media(max-width:640px){.weekly{grid-template-columns:repeat(2,1fr)}}
+.wk{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px}
+.wk b{display:block;font-size:21px;line-height:1.25;word-break:break-word}.wk span{color:var(--muted);font-size:12.5px;line-height:1.45;display:block;margin-top:3px}
+#installBanner{display:none;border:1px solid var(--gold);border-radius:16px;padding:16px;margin:18px 0;background:var(--card)}
+#installBanner b{font-size:16px}
+#lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:90;align-items:center;justify-content:center;padding:18px}
+#lightbox.open{display:flex}
+#lightbox img{max-width:100%;max-height:88vh;border-radius:12px}
+#lightbox button{position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px;width:44px;height:44px;border-radius:50%;border:1px solid #555;background:#171310;color:#f5ecdc;font-size:20px}
+footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px}
 #toTop{position:fixed;right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));width:40px;height:40px;border-radius:50%;border:1px solid var(--gold);background:var(--gold);color:#111;font-size:17px;font-weight:800;line-height:1;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .25s ease,transform .25s ease,background .2s ease;z-index:60;-webkit-tap-highlight-color:transparent}
 #toTop.show{opacity:.1;pointer-events:auto;transform:none}
 #toTop:hover,#toTop:focus-visible,#toTop:active{opacity:1}
+
+/* Language toggle */
+.lang-toggle{display:inline-flex;background:var(--bg2,var(--card));border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap;align-items:center}
+.lang-toggle button{border:none;background:transparent;color:var(--muted);font-weight:700;font-size:12.5px;padding:8px 11px;border-radius:999px;min-height:40px;white-space:nowrap;cursor:pointer;font-family:inherit}
+.lang-toggle button.active{background:var(--gold);color:#111}
 </style>
 </head>
 <body>
@@ -80,11 +146,29 @@ textarea{min-height:70px;resize:vertical}
   <div style="display:flex;gap:8px;flex-wrap:wrap">
     <a href="index.html" style="color:var(--gold2);font-weight:700;text-decoration:none;padding:10px 4px">← Website</a>
     <button class="toggle" id="themeBtn" type="button">○ Cream</button>
+    <div class="lang-toggle" role="group" aria-label="Language — Hinglish, English, Japanese, Chinese">
+        <button type="button" data-lang="hi" aria-pressed="true">Hinglish</button>
+        <button type="button" data-lang="en" aria-pressed="false">English</button>
+        <button type="button" data-lang="ja" aria-pressed="false">日本語</button>
+        <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
   </div>
 </header>
+<nav class="links" aria-label="Site links">
+  <a href="index.html">Home</a><a href="market.html">Market</a><a href="calculators.html">Calculators</a><a href="learn.html">Learn</a><a href="journal.html" aria-current="page">Journal</a>
+</nav>
 
 <h1>Trade likho.<br><em>Galti pakdo. Sudhro.</em></h1>
-<p class="lead">Notebook jaisa simple journal — har trade ek page. Win rate, total R aur expectancy khud banta hai. Data sirf <b>tumhare browser</b> me save hota hai, kahin upload nahi hota.</p>
+<p class="lead">Notebook jaisa simple journal — har trade ek page, chart photo aur rules checklist ke saath. Win rate, total R aur expectancy khud banta hai. <b>Photo aur data sirf tumhare phone/browser me hai, kahin upload nahi hota.</b></p>
+
+<div id="installBanner" role="region" aria-label="Home screen par save karo">
+  <b>📲 Home screen par save karo, one tap me khulega</b>
+  <p class="note" id="installSteps" style="margin:8px 0 0">Android (Chrome): upar ⋮ menu → “Add to Home screen / Install app”.<br>iPhone (Safari): Share button → “Add to Home Screen”.</p>
+  <div class="actions" style="margin-top:12px">
+    <button class="btn" type="button" id="installBtn" style="display:none">Home screen par lagao</button>
+    <button class="btn-ghost" type="button" id="installDismiss">Band karo</button>
+  </div>
+</div>
 
 <div class="stats">
   <div class="stat"><b id="stTotal">0</b><span>Total trades</span></div>
@@ -97,6 +181,19 @@ textarea{min-height:70px;resize:vertical}
   <div class="stat"><b id="stBest" style="font-size:19px;padding-top:5px">—</b><span>Best setup</span></div>
 </div>
 
+<div class="card" aria-label="Weekly report">
+  <h2>📅 Is hafte ka report <span style="color:var(--muted);font-size:14px;font-weight:600">(last 7 din)</span></h2>
+  <p class="note">Hafta bhar ka sach, ek nazar me. Rules wale hisaab me sirf wo trades aate hain jisme rules tick kiye the.</p>
+  <div class="weekly">
+    <div class="wk"><b id="wkTrades">0</b><span>Is hafte trades</span></div>
+    <div class="wk"><b id="wkWin">—</b><span>Win rate (hafte ka)</span></div>
+    <div class="wk"><b id="wkR">—</b><span>Total R (hafte ka)</span></div>
+    <div class="wk"><b id="wkMistake" style="font-size:17px">—</b><span>Sabse zyada repeat mistake</span></div>
+    <div class="wk"><b id="wkRulesYes" style="font-size:17px">—</b><span>Rules pure follow (3/3) par result</span></div>
+    <div class="wk"><b id="wkRulesNo" style="font-size:17px">—</b><span>Rules adhoore (&lt;3/3) par result</span></div>
+  </div>
+</div>
+
 <div class="card">
   <h2 id="formTitle">Naya trade likho</h2>
   <p class="note">Entry, exit aur SL bharte hi Result R khud ban jayega. Planned RR = TP tak ka faasla ÷ SL tak ka faasla.</p>
@@ -104,7 +201,13 @@ textarea{min-height:70px;resize:vertical}
     <div class="grid">
       <div><label for="fDate">Date</label><input id="fDate" type="date" required></div>
       <div><label for="fTime">Time (IST)</label><input id="fTime" type="time"></div>
-      <div><label for="fPair">Pair</label><input id="fPair" placeholder="BTCUSD" required></div>
+      <div><label for="fPair">Pair</label><select id="fPair">
+        <option value="BTCUSD">BTCUSD</option>
+        <option value="ETHUSD">ETHUSD</option>
+        <option value="XAUTUSD">XAUTUSD (Gold)</option>
+        <option value="Other">Other…</option>
+      </select></div>
+      <div id="pairOtherWrap" style="display:none"><label for="fPairOther">Pair ka naam likho</label><input id="fPairOther" placeholder="SOLUSD / GOLD…"></div>
       <div><label for="fSide">Buy / Sell</label><select id="fSide"><option>Buy</option><option>Sell</option></select></div>
       <div><label for="fSetup">Setup</label><input id="fSetup" placeholder="Liquidity sweep + MS"></div>
       <div><label for="fTF">Timeframe</label><input id="fTF" placeholder="15m / 4H"></div>
@@ -112,11 +215,29 @@ textarea{min-height:70px;resize:vertical}
       <div><label for="fExit">Exit price</label><input id="fExit" type="number" step="any" inputmode="decimal"></div>
       <div><label for="fSL">Stop Loss (SL)</label><input id="fSL" type="number" step="any" inputmode="decimal"></div>
       <div><label for="fTP">Take Profit (TP)</label><input id="fTP" type="number" step="any" inputmode="decimal"></div>
-      <div><label for="fRisk">Risk (₹)</label><input id="fRisk" type="number" step="any" inputmode="decimal" placeholder="500"></div>
+      <div><label for="fRisk">Risk amount</label><input id="fRisk" type="number" step="any" inputmode="decimal" placeholder="10"></div>
+      <div><label for="fCurrency">Risk currency</label><select id="fCurrency"><option value="USD" selected>USD ($)</option><option value="INR">INR (₹)</option></select></div>
       <div><label for="fEmotion">Emotion</label><select id="fEmotion"><option>Calm</option><option>FOMO</option><option>Fear</option><option>Revenge</option><option>Greed</option><option>Bored</option><option>Confident</option></select></div>
       <div><label for="fPlan">Plan follow kiya?</label><select id="fPlan"><option>Yes</option><option>No</option></select></div>
       <div><label for="fMistake">Mistake</label><input id="fMistake" placeholder="SL move kiya / jaldi exit / none"></div>
-      <div><label for="fShot">Screenshot note / link</label><input id="fShot" placeholder="Chart screenshot ka note ya link"></div>
+      <div><label for="fShot">Screenshot note / link (purana, optional)</label><input id="fShot" placeholder="Chart screenshot ka note ya link"></div>
+      <div class="full">
+        <label for="fPhoto">📷 Chart photo (screenshot)</label>
+        <input id="fPhoto" type="file" accept="image/*">
+        <p class="note" style="margin:8px 0 0">Photo apne aap chhoti (max 1200px) ho kar save hogi taaki jagah kam lage. <b>Photo aur data sirf tumhare phone/browser me hai, kahin upload nahi hota.</b></p>
+        <div id="photoPreviewWrap">
+          <img id="photoPreview" alt="Trade chart photo preview">
+          <span class="note" id="photoInfo"></span>
+          <button class="small-btn" type="button" id="photoRemove">Photo hatao</button>
+        </div>
+      </div>
+      <div class="full">
+        <label>✅ Mere rules — jo rule match hua, tick karo</label>
+        <p class="note" style="margin:0">Rule ka text apne hisaab se badal sakte ho, wo save rahega.</p>
+        <div class="rule-row"><input type="checkbox" id="ruleCheck0" aria-label="Rule 1 match hua"><input type="text" id="ruleText0" aria-label="Rule 1"></div>
+        <div class="rule-row"><input type="checkbox" id="ruleCheck1" aria-label="Rule 2 match hua"><input type="text" id="ruleText1" aria-label="Rule 2"></div>
+        <div class="rule-row"><input type="checkbox" id="ruleCheck2" aria-label="Rule 3 match hua"><input type="text" id="ruleText2" aria-label="Rule 3"></div>
+      </div>
       <div class="full"><label for="fLesson">Lesson — is trade se kya seekha?</label><textarea id="fLesson" placeholder="Ek line me saaf likho…"></textarea></div>
     </div>
     <div class="actions">
@@ -128,18 +249,47 @@ textarea{min-height:70px;resize:vertical}
 </div>
 
 <h2 style="margin:26px 0 4px">Mere trades</h2>
-<p class="note">Sabse naya upar. Edit ya delete kabhi bhi kar sakte ho.</p>
+<p class="note">Sabse naya upar. Photo par tap karne se badi dikhegi. Edit ya delete kabhi bhi kar sakte ho.</p>
 <div id="list"></div>
-<p class="note" style="margin-top:26px">Journal sirf seekhne ke liye hai — ye buy/sell ki salah nahi hai. Browser data clear karne se journal bhi clear ho jayega, isliye time-time par CSV export kar lena.</p>
+<p class="note" style="margin-top:26px">Journal sirf seekhne ke liye hai — ye buy/sell ki salah nahi hai. Browser data clear karne se journal aur photos bhi clear ho jayenge, isliye time-time par CSV export kar lena (CSV me photo nahi aati, sirf “Photo: Yes/No” aata hai).</p>
+
+<footer>
+  <nav class="links" aria-label="Site links neeche" style="margin:0">
+    <a href="index.html">Home</a><a href="market.html">Market</a><a href="calculators.html">Calculators</a><a href="learn.html">Learn</a><a href="journal.html">Journal</a>
+  </nav>
+  <p class="note">The Payroll Trader — crypto education, simple Hinglish me.</p>
+</footer>
+</div>
+
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Chart photo badi">
+  <button type="button" id="lightboxClose" aria-label="Band karo">✕</button>
+  <img id="lightboxImg" alt="Trade chart photo">
 </div>
 
 <script>
 (function(){
-var KEY='tpt-journal-v1',editId=null;
-var F=['Date','Time','Pair','Side','Setup','TF','Entry','Exit','SL','TP','Risk','Emotion','Plan','Mistake','Shot','Lesson'];
+var KEY='tpt-journal-v1',RULES_KEY='tpt-journal-rules-v1',INSTALL_KEY='tpt-journal-install-dismissed',editId=null,pendingPhoto='';
+var DEFAULT_RULES=['4H bias ke saath trade','POI par liquidity sweep hua','Market Shift ke baad entry'];
+var F=['Date','Time','Pair','Side','Setup','TF','Entry','Exit','SL','TP','Risk','Currency','Emotion','Plan','Mistake','Shot','Lesson'];
+var FORMF=['Date','Time','Side','Setup','TF','Entry','Exit','SL','TP','Risk','Currency','Emotion','Plan','Mistake','Shot','Lesson'];
+var PAIRS=['BTCUSD','ETHUSD','XAUTUSD'];
 function $(id){return document.getElementById(id);}
-function load(){try{return JSON.parse(localStorage.getItem(KEY))||[];}catch(e){return[];}}
-function save(a){localStorage.setItem(KEY,JSON.stringify(a));}
+function L(hi,en,ja,zh){var l=window.__tptLang||'hi';return l==='en'?en:(l==='ja'?ja:(l==='zh'?zh:hi));}
+function load(){try{var a=JSON.parse(localStorage.getItem(KEY));return Array.isArray(a)?a:[];}catch(e){return[];}}
+function save(a){
+  try{localStorage.setItem(KEY,JSON.stringify(a));return true;}
+  catch(e){
+    alert(L('⚠️ Save nahi hua — phone/browser ki storage full ho gayi hai (photos zyada jagah le rahi hain).\n\nKuch purane trades ki photo hatao ya purane trades delete karo, phir dobara save karo. Tumhara likha hua form me hi hai, gaya nahi hai.','⚠️ Not saved — phone/browser storage is full (photos take a lot of space).\n\nRemove photos from some old trades or delete old trades, then save again. What you wrote is still in the form, not lost.','⚠️ 保存できませんでした — スマホ/ブラウザの容量がいっぱいです（写真が容量を取っています）。\n\n古いトレードの写真を削除するか古いトレードを消して、再度保存してください。書いた内容はフォームに残っています。','⚠️ 未保存——手机/浏览器存储已满（照片占了很多空间）。\n\n删除一些旧交易的照片或旧交易，然后重新保存。你写的内容还在表单里，没有丢失。'));
+    return false;
+  }
+}
+function loadRules(){
+  try{var r=JSON.parse(localStorage.getItem(RULES_KEY));
+    if(Array.isArray(r)&&r.length===3&&r.every(function(x){return typeof x==='string'&&x.trim();}))return r;
+  }catch(e){}
+  return DEFAULT_RULES.slice();
+}
+function saveRules(r){try{localStorage.setItem(RULES_KEY,JSON.stringify(r));}catch(e){}}
 function num(v){var n=parseFloat(v);return isFinite(n)?n:null;}
 function calcR(t){
   var e=num(t.Entry),x=num(t.Exit),sl=num(t.SL);
@@ -154,8 +304,55 @@ function plannedRR(t){
 }
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function fmtR(r){return r==null?'—':(r>=0?'+':'')+r.toFixed(2)+'R';}
+function rulesCount(t){
+  if(Array.isArray(t.RulesChecked))return t.RulesChecked.filter(Boolean).length;
+  return (typeof t.RulesCount==='number')?t.RulesCount:null;
+}
+function safePhoto(t){return (t&&typeof t.Photo==='string'&&t.Photo.indexOf('data:image/')===0)?t.Photo:'';}
+function riskText(t){
+  if(!t.Risk)return'';
+  /* Purane trades me Currency nahi tha, tab Risk ₹ me tha — waisa hi dikhao. Naye default USD. */
+  var sym=t.Currency==='USD'?'$':(t.Currency==='INR'?'₹':'₹');
+  return 'Risk '+sym+t.Risk;
+}
+function todayIST(){return new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});}
+function weekly(a){
+  var today=new Date(todayIST()+'T00:00:00');
+  var cutoff=new Date(today);cutoff.setDate(cutoff.getDate()-6); /* aaj + pichhle 6 din = last 7 din */
+  var wk=a.filter(function(t){
+    if(!t.Date)return false;
+    var d=new Date(t.Date+'T00:00:00');
+    return isFinite(d)&&d>=cutoff&&d<=today;
+  });
+  var rs=wk.map(calcR).filter(function(r){return r!=null;});
+  var wins=rs.filter(function(r){return r>0;});
+  var totalR=rs.reduce(function(s,r){return s+r;},0);
+  $('wkTrades').textContent=wk.length;
+  $('wkWin').textContent=rs.length?Math.round(wins.length/rs.length*100)+'%':'—';
+  $('wkR').textContent=rs.length?fmtR(totalR):'—';
+  $('wkR').style.color=totalR>=0?'var(--green)':'var(--red)';
+  var counts={},label={};
+  wk.forEach(function(t){
+    var m=String(t.Mistake||'').trim();var k=m.toLowerCase();
+    if(!k||k==='none'||k==='no'||k==='-'||k==='nahi'||k==='koi nahi')return;
+    counts[k]=(counts[k]||0)+1;label[k]=m;
+  });
+  var top=Object.keys(counts).sort(function(x,y){return counts[y]-counts[x];})[0];
+  $('wkMistake').textContent=top?label[top]+' ('+counts[top]+L(' baar)',' times)','回）','次）'):'—';
+  function group(list){
+    var grs=list.map(calcR).filter(function(r){return r!=null;});
+    if(!list.length)return'—';
+    if(!grs.length)return list.length+L(' trades, R nahi',' trades, no R',' トレード、Rなし',' 笔交易，无R');
+    var gw=grs.filter(function(r){return r>0;}).length;
+    var gt=grs.reduce(function(s,r){return s+r;},0);
+    return fmtR(gt)+' · '+Math.round(gw/grs.length*100)+L('% win (','% win (','% 勝ち（','% 胜率（')+list.length+L(' trades)',' trades)',' トレード）',' 笔交易）');
+  }
+  var withRules=wk.filter(function(t){return rulesCount(t)!=null;});
+  $('wkRulesYes').textContent=group(withRules.filter(function(t){return rulesCount(t)>=3;}));
+  $('wkRulesNo').textContent=group(withRules.filter(function(t){return rulesCount(t)<3;}));
+}
 function render(){
-  var a=load().slice().sort(function(x,y){return (y.Date+y.Time).localeCompare(x.Date+x.Time);});
+  var a=load().slice().sort(function(x,y){return ((y.Date||'')+(y.Time||'')).localeCompare((x.Date||'')+(x.Time||''));});
   var rs=a.map(calcR).filter(function(r){return r!=null;});
   var wins=rs.filter(function(r){return r>0;}),losses=rs.filter(function(r){return r<0;});
   var totalR=rs.reduce(function(s,r){return s+r;},0);
@@ -172,53 +369,150 @@ function render(){
   a.forEach(function(t){var r=calcR(t);if(r==null||!t.Setup)return;bySetup[t.Setup]=(bySetup[t.Setup]||0)+r;});
   var best=Object.keys(bySetup).sort(function(x,y){return bySetup[y]-bySetup[x];})[0];
   $('stBest').textContent=best?best+' ('+fmtR(bySetup[best])+')':'—';
-  if(!a.length){$('list').innerHTML='<div class="empty">Abhi koi trade nahi likha.<br>Upar pehla trade likho — journal yahin se shuru hota hai.</div>';return;}
+  weekly(a);
+  if(!a.length){$('list').innerHTML='<div class="empty">'+L('Abhi koi trade nahi likha.','No trade written yet.','まだトレードが記録されていません。','还没有记录交易。')+'<br>'+L('Upar pehla trade likho — journal yahin se shuru hota hai.','Write your first trade above — the journal starts here.','上で最初のトレードを記録しましょう。ジャーナルはここから始まります。','在上面记录第一笔交易——日志从这里开始。')+'</div>';return;}
   $('list').innerHTML=a.map(function(t){
-    var r=calcR(t),rr=plannedRR(t);
+    var r=calcR(t),rr=plannedRR(t),rc=rulesCount(t),photo=safePhoto(t);
     var meta=[t.Date+(t.Time?' · '+t.Time+' IST':''),t.TF?'TF '+t.TF:'',
       t.Entry?'Entry '+t.Entry:'',t.Exit?'Exit '+t.Exit:'',t.SL?'SL '+t.SL:'',t.TP?'TP '+t.TP:'',
-      rr!=null?'Planned RR 1:'+rr.toFixed(2):'',t.Risk?'Risk ₹'+t.Risk:'',
-      'Emotion: '+t.Emotion,'Plan: '+t.Plan,
-      t.Mistake?'Mistake: '+t.Mistake:'',t.Shot?'Screenshot: '+t.Shot:'',t.Lesson?'Lesson: '+t.Lesson:''
+      rr!=null?'Planned RR 1:'+rr.toFixed(2):'',riskText(t),
+      t.Shot?L('Screenshot: ','Screenshot: ','スクリーンショット：','截图：')+t.Shot:'',t.Lesson?L('Lesson: ','Lesson: ','教訓：','教训：')+t.Lesson:''
     ].filter(Boolean).map(esc).join(' · ');
-    return '<div class="trade"><div class="trade-top"><b>'+esc(t.Pair)+' <span class="pill '+(t.Side==='Sell'?'sell':'buy')+'">'+esc(t.Side)+'</span>'+(t.Setup?' · '+esc(t.Setup):'')+'</b>'+
+    var tags='';
+    if(t.Setup)tags+='<span class="tag">'+L('Setup: ','Setup: ','セットアップ：','形态：')+esc(t.Setup)+'</span>';
+    if(rc!=null)tags+='<span class="tag'+(rc>=3?' rules-ok':'')+'">'+L('Rules ','Rules ','ルール ','规则 ')+rc+'/3</span>';
+    if(t.Emotion)tags+='<span class="tag">'+esc(t.Emotion)+'</span>';
+    if(t.Plan)tags+='<span class="tag">'+L('Plan: ','Plan: ','プラン：','计划：')+esc(t.Plan)+'</span>';
+    if(t.Mistake)tags+='<span class="tag">'+L('Mistake: ','Mistake: ','ミス：','错误：')+esc(t.Mistake)+'</span>';
+    return '<div class="trade"><div class="trade-top"><b>'+esc(t.Pair||'—')+' <span class="pill '+(t.Side==='Sell'?'sell':'buy')+'">'+esc(t.Side||'')+'</span></b>'+
       '<span class="'+(r==null?'':r>=0?'r-win':'r-loss')+'">'+fmtR(r)+'</span></div>'+
-      '<div class="meta">'+meta+'</div>'+
-      '<div class="actions" style="margin-top:10px"><button class="small-btn" data-edit="'+t.id+'" type="button">Edit</button>'+
-      '<button class="small-btn" data-del="'+t.id+'" type="button">Delete</button></div></div>';
+      (tags?'<div class="tags">'+tags+'</div>':'')+
+      '<div class="trade-body">'+(photo?'<img class="thumb" data-photo="'+esc(t.id)+'" src="'+photo+'" alt="'+L('Chart photo — badi dekhne ke liye tap karo','Chart photo — tap to see big','チャート写真 — タップで拡大','图表照片——点按放大')+'" loading="lazy">':'')+
+      '<div class="meta">'+meta+'</div></div>'+
+      '<div class="actions" style="margin-top:10px"><button class="small-btn" data-edit="'+esc(t.id)+'" type="button">'+L('Edit','Edit','編集','编辑')+'</button>'+
+      '<button class="small-btn" data-del="'+esc(t.id)+'" type="button">'+L('Delete','Delete','削除','删除')+'</button></div></div>';
   }).join('');
   document.querySelectorAll('[data-edit]').forEach(function(b){b.addEventListener('click',function(){startEdit(b.getAttribute('data-edit'));});});
   document.querySelectorAll('[data-del]').forEach(function(b){b.addEventListener('click',function(){
-    if(!confirm('Ye trade delete kar dein?'))return;
-    save(load().filter(function(t){return t.id!==b.getAttribute('data-del');}));render();
+    if(!confirm(L('Ye trade delete kar dein? Photo bhi chali jayegi.','Delete this trade? The photo will also go.','このトレードを削除しますか？写真も消えます。','删除这笔交易吗？照片也会一起删除。')))return;
+    if(save(load().filter(function(t){return t.id!==b.getAttribute('data-del');})))render();
   });});
+  document.querySelectorAll('[data-photo]').forEach(function(img){img.addEventListener('click',function(){
+    var t=load().filter(function(x){return x.id===img.getAttribute('data-photo');})[0];
+    var p=safePhoto(t);if(!p)return;
+    $('lightboxImg').src=p;$('lightbox').classList.add('open');
+  });});
+}
+function setPhoto(dataUrl,info){
+  pendingPhoto=dataUrl||'';
+  if(pendingPhoto){
+    $('photoPreview').src=pendingPhoto;
+    $('photoInfo').textContent=info||L('Photo ready hai — save karne par trade ke saath lagegi.','Photo is ready — it will attach to the trade on save.','写真の準備ができました。保存するとトレードに付きます。','照片已就绪——保存时会附到交易上。');
+    $('photoPreviewWrap').style.display='flex';
+  }else{
+    $('photoPreview').removeAttribute('src');
+    $('photoInfo').textContent='';
+    $('photoPreviewWrap').style.display='none';
+    $('fPhoto').value='';
+  }
+}
+function compressPhoto(file,done){
+  var reader=new FileReader();
+  reader.onerror=function(){done(null,L('Photo padh nahi paye. Dobara try karo.','Could not read the photo. Try again.','写真を読み取れませんでした。再試行してください。','无法读取照片，请重试。'));};
+  reader.onload=function(){
+    var img=new Image();
+    img.onerror=function(){done(null,L('Ye photo khul nahi rahi. JPG/PNG screenshot try karo.','This photo is not opening. Try a JPG/PNG screenshot.','この写真が開けません。JPG/PNGスクリーンショットを試してください。','这张照片打不开，请试JPG/PNG截图。'));};
+    img.onload=function(){
+      var MAX=1200,w=img.naturalWidth||img.width,h=img.naturalHeight||img.height;
+      if(!w||!h){done(null,L('Photo ka size samajh nahi aaya. Dobara try karo.','Could not understand photo size. Try again.','写真のサイズが分かりませんでした。再試行してください。','无法识别照片大小，请重试。'));return;}
+      var scale=Math.min(1,MAX/Math.max(w,h));
+      var cw=Math.max(1,Math.round(w*scale)),ch=Math.max(1,Math.round(h*scale));
+      var canvas=document.createElement('canvas');canvas.width=cw;canvas.height=ch;
+      canvas.getContext('2d').drawImage(img,0,0,cw,ch);
+      var out;
+      try{out=canvas.toDataURL('image/jpeg',0.8);}catch(e){done(null,L('Photo compress nahi hui. Dobara try karo.','Photo did not compress. Try again.','写真を圧縮できませんでした。再試行してください。','照片压缩失败，请重试。'));return;}
+      done(out,null,cw,ch);
+    };
+    img.src=reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+$('fPhoto').addEventListener('change',function(){
+  var file=this.files&&this.files[0];if(!file)return;
+  if(file.type&&file.type.indexOf('image/')!==0){alert(L('Sirf photo (image) lagao — chart ka screenshot.','Attach only a photo (image) — a chart screenshot.','写真（画像）だけを付けてください。チャートのスクリーンショットです。','只能附照片（图片）——图表截图。'));this.value='';return;}
+  $('photoInfo').textContent=L('Photo chhoti ho rahi hai…','Shrinking photo…','写真を小さくしています…','正在缩小照片…');
+  $('photoPreviewWrap').style.display='flex';
+  compressPhoto(file,function(out,err,cw,ch){
+    if(err){alert(err);setPhoto(pendingPhoto);return;}
+    var kb=Math.round(out.length*3/4/1024);
+    setPhoto(out,L('Photo ready: ','Photo ready: ','写真の準備完了：','照片就绪：')+cw+'×'+ch+'px, '+L('lagbhag ','about ','約','约 ')+kb+L(' KB. Sirf tumhare browser me save hogi.',' KB. It will save only in your browser.',' KB。あなたのブラウザだけに保存されます。',' KB。只会保存在你的浏览器里。'));
+  });
+});
+$('photoRemove').addEventListener('click',function(){setPhoto('');});
+function syncPairOther(){$('pairOtherWrap').style.display=$('fPair').value==='Other'?'':'none';}
+$('fPair').addEventListener('change',syncPairOther);
+function fillRules(checked){
+  var rules=loadRules();
+  for(var i=0;i<3;i++){
+    $('ruleText'+i).value=rules[i];
+    $('ruleCheck'+i).checked=!!(checked&&checked[i]);
+  }
+}
+for(var ri=0;ri<3;ri++){
+  (function(i){
+    $('ruleText'+i).addEventListener('input',function(){
+      var rules=loadRules();rules[i]=$('ruleText'+i).value;saveRules(rules);
+    });
+  })(ri);
 }
 function startEdit(id){
   var t=load().filter(function(x){return x.id===id;})[0];if(!t)return;
-  editId=id;F.forEach(function(f){$('f'+f).value=t[f]||'';});
+  editId=id;
+  FORMF.forEach(function(f){$('f'+f).value=t[f]!=null?t[f]:'';});
+  if(!t.Currency)$('fCurrency').value='INR'; /* purana trade ₹ me tha */
+  if(PAIRS.indexOf(t.Pair)>=0){$('fPair').value=t.Pair;$('fPairOther').value='';}
+  else{$('fPair').value='Other';$('fPairOther').value=t.Pair||'';}
+  syncPairOther();
+  fillRules(Array.isArray(t.RulesChecked)?t.RulesChecked:null);
+  setPhoto(safePhoto(t),safePhoto(t)?L('Photo lagi hui hai. Badalna hai to nayi photo chuno.','Photo is attached. Choose a new photo to change it.','写真が付いています。変えるには新しい写真を選んでください。','已附照片。如需更换，请选择新照片。'):'');
   $('formTitle').textContent='Trade edit karo';$('saveBtn').textContent='Changes save karo';
   $('cancelEdit').style.display='';window.scrollTo({top:0,behavior:'smooth'});
 }
 function resetForm(){
   editId=null;$('jForm').reset();
-  $('fDate').value=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});
+  $('fDate').value=todayIST();
+  $('fPair').value='BTCUSD';$('fPairOther').value='';syncPairOther();
+  $('fCurrency').value='USD';
+  fillRules(null);setPhoto('');
   $('formTitle').textContent='Naya trade likho';$('saveBtn').textContent='Trade save karo';
   $('cancelEdit').style.display='none';
 }
 $('jForm').addEventListener('submit',function(e){
   e.preventDefault();
+  var pair=$('fPair').value==='Other'?$('fPairOther').value.trim():$('fPair').value;
+  if(!pair){alert(L('Pair ka naam likho.','Write the pair name.','ペア名を書いてください。','请写交易对名称。'));$('fPairOther').focus();return;}
+  var rules=loadRules();
+  for(var i=0;i<3;i++){var txt=$('ruleText'+i).value.trim();if(txt)rules[i]=txt;}
+  saveRules(rules);
+  var checked=[$('ruleCheck0').checked,$('ruleCheck1').checked,$('ruleCheck2').checked];
   var t={id:editId||('t'+Date.now())};
-  F.forEach(function(f){t[f]=$('f'+f).value.trim();});
+  FORMF.forEach(function(f){t[f]=$('f'+f).value.trim();});
+  t.Pair=pair;
+  t.RulesChecked=checked;
+  t.RulesCount=checked.filter(Boolean).length;
+  t.RulesText=rules.slice();
+  t.Photo=pendingPhoto||'';
   var a=load();
   if(editId){a=a.map(function(x){return x.id===editId?t:x;});}else{a.push(t);}
-  save(a);resetForm();render();
+  if(!save(a))return; /* storage full: form waisa hi rakho */
+  resetForm();render();
 });
 $('cancelEdit').addEventListener('click',resetForm);
 $('exportBtn').addEventListener('click',function(){
-  var a=load();if(!a.length){alert('Pehle ek trade likho, phir export hoga.');return;}
-  var head=F.concat(['ResultR','PlannedRR']);
+  var a=load();if(!a.length){alert(L('Pehle ek trade likho, phir export hoga.','Write one trade first, then export will work.','まずトレードを1件記録してください。その後エクスポートできます。','先记录一笔交易，然后才能导出。'));return;}
+  var head=F.concat(['RulesCount','Photo','ResultR','PlannedRR']);
   var rows=a.map(function(t){return head.map(function(h){
-    var v=h==='ResultR'?calcR(t):h==='PlannedRR'?plannedRR(t):t[h];
+    var v=h==='ResultR'?calcR(t):h==='PlannedRR'?plannedRR(t):h==='RulesCount'?rulesCount(t):h==='Photo'?(safePhoto(t)?'Yes':'No'):t[h];
     return '"'+String(v==null?'':v).replace(/"/g,'""')+'"';}).join(',');});
   var blob=new Blob([head.join(',')+'\n'+rows.join('\n')],{type:'text/csv'});
   var aEl=document.createElement('a');aEl.href=URL.createObjectURL(blob);
@@ -230,6 +524,48 @@ $('themeBtn').addEventListener('click',function(){
   try{localStorage.setItem('tpt-journal-theme',cream?'cream':'dark');}catch(e){}
 });
 try{if(localStorage.getItem('tpt-journal-theme')==='cream'){document.body.classList.add('cream');$('themeBtn').textContent='● Dark Black';}}catch(e){}
+/* Lightbox */
+function closeLightbox(){$('lightbox').classList.remove('open');$('lightboxImg').removeAttribute('src');}
+$('lightboxClose').addEventListener('click',closeLightbox);
+$('lightbox').addEventListener('click',function(e){if(e.target===this)closeLightbox();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLightbox();});
+/* Home screen / PWA banner */
+var deferredInstall=null;
+function isStandalone(){
+  return (window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;
+}
+function maybeShowInstall(){
+  var dismissed=false;
+  try{dismissed=localStorage.getItem(INSTALL_KEY)==='1';}catch(e){}
+  if(!dismissed&&!isStandalone())$('installBanner').style.display='block';
+}
+window.addEventListener('beforeinstallprompt',function(e){
+  e.preventDefault();deferredInstall=e;
+  $('installBtn').style.display='';
+  $('installSteps').textContent='Ek tap me journal app ki tarah home screen par lag jayega.';
+  maybeShowInstall();
+});
+window.addEventListener('appinstalled',function(){
+  $('installBanner').style.display='none';
+  try{localStorage.setItem(INSTALL_KEY,'1');}catch(e){}
+});
+$('installBtn').addEventListener('click',function(){
+  if(!deferredInstall)return;
+  deferredInstall.prompt();
+  deferredInstall.userChoice.then(function(choice){
+    if(choice&&choice.outcome==='accepted'){
+      $('installBanner').style.display='none';
+      try{localStorage.setItem(INSTALL_KEY,'1');}catch(e){}
+    }
+    deferredInstall=null;$('installBtn').style.display='none';
+  }).catch(function(){});
+});
+$('installDismiss').addEventListener('click',function(){
+  $('installBanner').style.display='none';
+  try{localStorage.setItem(INSTALL_KEY,'1');}catch(e){}
+});
+maybeShowInstall();
+document.addEventListener('tpt-lang',function(){render();});
 resetForm();render();
 })();
 </script>
@@ -245,6 +581,94 @@ b.addEventListener('click',function(){var r=window.matchMedia('(prefers-reduced-
 (function(){try{var k='tpt-counted2-journal-visits';if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
 var go=function(){fetch('https://abacus.jasoncameron.dev/hit/thepayrolltrader-github-io/journal-visits',{mode:'cors',cache:'no-store',keepalive:true}).catch(function(){});};
 if('requestIdleCallback' in window)requestIdleCallback(go,{timeout:3000});else setTimeout(go,1500);}catch(e){}})();
+</script>
+<script>
+/* Language engine — Hinglish source text is the key; numbers/prices/user data never change.
+   Auto-detected in <head> (saved choice > timezone > browser language); toggle saves to localStorage 'tpt-lang'. */
+(function(){
+  var T={"← Website": ["← Website", "← ウェブサイト", "← 网站"], "Home": ["Home", "ホーム", "首页"], "Market": ["Market", "マーケット", "市场"], "Calculators": ["Calculators", "計算機", "计算器"], "Learn": ["Learn", "学ぶ", "学习"], "Journal": ["Journal", "ジャーナル", "日志"], "Trade likho.": ["Write the trade.", "トレードを記録。", "记录交易。"], "Galti pakdo. Sudhro.": ["Catch mistakes. Improve.", "ミスを見つけて、改善。", "发现错误，改进。"], "Notebook jaisa simple journal — har trade ek page, chart photo aur rules checklist ke saath. Win rate, total R aur expectancy khud banta hai.": ["A simple notebook-like journal — every trade one page, with chart photo and rules checklist. Win rate, total R and expectancy build themselves.", "ノートのようなシンプルなジャーナル — トレードごとに1ページ、チャート写真とルールチェックリスト付き。勝率、合計R、期待値は自動で出ます。", "像笔记本一样简单的日志——每笔交易一页，带图表照片和规则清单。胜率、总R和期望值自动生成。"], "Photo aur data sirf tumhare phone/browser me hai, kahin upload nahi hota.": ["Photo and data stay only in your phone/browser, never uploaded anywhere.", "写真とデータはあなたのスマホ/ブラウザだけにあり、どこにもアップロードされません。", "照片和数据只在你的手机/浏览器里，绝不上传到任何地方。"], "📲 Home screen par save karo, one tap me khulega": ["📲 Save to home screen, opens in one tap", "📲 ホーム画面に保存、ワンタップで開きます", "📲 保存到主屏幕，一点就开"], "Android (Chrome): upar ⋮ menu → “Add to Home screen / Install app”.": ["Android (Chrome): top ⋮ menu → “Add to Home screen / Install app”.", "Android（Chrome）：上の⋮メニュー →「ホーム画面に追加 / アプリをインストール」。", "Android（Chrome）：顶部⋮菜单 → “添加到主屏幕 / 安装应用”。"], "iPhone (Safari): Share button → “Add to Home Screen”.": ["iPhone (Safari): Share button → “Add to Home Screen”.", "iPhone（Safari）：共有ボタン →「ホーム画面に追加」。", "iPhone（Safari）：分享按钮 → “添加到主屏幕”。"], "Ek tap me journal app ki tarah home screen par lag jayega.": ["In one tap the journal will sit on your home screen like an app.", "ワンタップでジャーナルがアプリのようにホーム画面に置かれます。", "点一下，日志就会像应用一样出现在主屏幕上。"], "Home screen par lagao": ["Add to home screen", "ホーム画面に追加", "添加到主屏幕"], "Band karo": ["Close", "閉じる", "关闭"], "Total trades": ["Total trades", "トレード総数", "交易总数"], "Win rate": ["Win rate", "勝率", "胜率"], "Total R": ["Total R", "合計R", "总R"], "Expectancy / trade": ["Expectancy / trade", "期待値 / トレード", "期望值 / 每笔"], "Avg win": ["Avg win", "平均勝ち", "平均盈利"], "Avg loss": ["Avg loss", "平均負け", "平均亏损"], "Profit factor (R)": ["Profit factor (R)", "プロフィットファクター（R）", "盈利因子（R）"], "Best setup": ["Best setup", "ベストセットアップ", "最佳形态"], "📅 Is hafte ka report": ["📅 This week's report", "📅 今週のレポート", "📅 本周报告"], "(last 7 din)": ["(last 7 days)", "（直近7日）", "（最近7天）"], "Hafta bhar ka sach, ek nazar me. Rules wale hisaab me sirf wo trades aate hain jisme rules tick kiye the.": ["The week's truth at a glance. Rules calculation includes only trades where rules were ticked.", "1週間の真実を一目で。ルールの計算には、ルールにチェックしたトレードだけが入ります。", "一周的真相，一眼看清。规则计算只包括勾选了规则的交易。"], "Is hafte trades": ["Trades this week", "今週のトレード", "本周交易"], "Win rate (hafte ka)": ["Win rate (this week)", "勝率（今週）", "胜率（本周）"], "Total R (hafte ka)": ["Total R (this week)", "合計R（今週）", "总R（本周）"], "Sabse zyada repeat mistake": ["Most repeated mistake", "最も繰り返したミス", "重复最多的错误"], "Rules pure follow (3/3) par result": ["Result when rules fully followed (3/3)", "ルールを完全に守った（3/3）結果", "完全遵守规则（3/3）的结果"], "Rules adhoore (<3/3) par result": ["Result when rules incomplete (<3/3)", "ルールが不完全（<3/3）な結果", "规则不完整（<3/3）的结果"], "Naya trade likho": ["Write a new trade", "新しいトレードを記録", "记录新交易"], "Trade edit karo": ["Edit trade", "トレードを編集", "编辑交易"], "Entry, exit aur SL bharte hi Result R khud ban jayega. Planned RR = TP tak ka faasla ÷ SL tak ka faasla.": ["Fill entry, exit and SL and Result R builds itself. Planned RR = distance to TP ÷ distance to SL.", "エントリー、エグジット、SLを入れると結果Rが自動で出ます。計画RR = TPまでの距離 ÷ SLまでの距離。", "填写入场、出场和止损，结果R自动生成。计划盈亏比 = 到止盈的距离 ÷ 到止损的距离。"], "Date": ["Date", "日付", "日期"], "Time (IST)": ["Time (IST)", "時間（IST）", "时间（IST）"], "Pair": ["Pair", "ペア", "交易对"], "Pair ka naam likho": ["Write the pair name", "ペア名を書く", "写交易对名称"], "Buy / Sell": ["Buy / Sell", "買い / 売り", "买 / 卖"], "Setup": ["Setup", "セットアップ", "形态"], "Timeframe": ["Timeframe", "時間足", "时间周期"], "Entry price": ["Entry price", "エントリープライス", "入场价格"], "Exit price": ["Exit price", "エグジット価格", "出场价格"], "Stop Loss (SL)": ["Stop Loss (SL)", "ストップロス（SL）", "止损（SL）"], "Take Profit (TP)": ["Take Profit (TP)", "テイクプロフィット（TP）", "止盈（TP）"], "Risk amount": ["Risk amount", "リスク額", "风险金额"], "Risk currency": ["Risk currency", "リスク通貨", "风险货币"], "Emotion": ["Emotion", "感情", "情绪"], "Plan follow kiya?": ["Followed the plan?", "プランを守った？", "遵守计划了吗？"], "Mistake": ["Mistake", "ミス", "错误"], "Screenshot note / link (purana, optional)": ["Screenshot note / link (old, optional)", "スクリーンショットのメモ / リンク（旧、任意）", "截图备注 / 链接（旧，可选）"], "📷 Chart photo (screenshot)": ["📷 Chart photo (screenshot)", "📷 チャート写真（スクリーンショット）", "📷 图表照片（截图）"], "Photo apne aap chhoti (max 1200px) ho kar save hogi taaki jagah kam lage.": ["Photo auto-shrinks (max 1200px) before saving so it takes less space.", "写真は自動で小さく（最大1200px）なって保存され、容量を節約します。", "照片会自动缩小（最大1200px）后保存，节省空间。"], "Photo hatao": ["Remove photo", "写真を削除", "移除照片"], "✅ Mere rules — jo rule match hua, tick karo": ["✅ My rules — tick the rule that matched", "✅ 私のルール — 合ったルールにチェック", "✅ 我的规则——勾选符合的规则"], "Rule ka text apne hisaab se badal sakte ho, wo save rahega.": ["You can change rule text your way, it will stay saved.", "ルールの文は自由に変えられ、保存されます。", "规则文字可以按你的方式修改，会保存下来。"], "Lesson — is trade se kya seekha?": ["Lesson — what did you learn from this trade?", "教訓 — このトレードから何を学んだ？", "教训——这笔交易学到了什么？"], "Trade save karo": ["Save trade", "トレードを保存", "保存交易"], "Changes save karo": ["Save changes", "変更を保存", "保存修改"], "Edit cancel": ["Cancel edit", "編集をキャンセル", "取消编辑"], "CSV export": ["CSV export", "CSVエクスポート", "导出CSV"], "Mere trades": ["My trades", "私のトレード", "我的交易"], "Sabse naya upar. Photo par tap karne se badi dikhegi. Edit ya delete kabhi bhi kar sakte ho.": ["Newest on top. Tap photo to see it big. Edit or delete anytime.", "新しい順。写真をタップすると大きく見えます。編集・削除はいつでも可能。", "最新在最上面。点照片放大查看。随时可编辑或删除。"], "Journal sirf seekhne ke liye hai — ye buy/sell ki salah nahi hai. Browser data clear karne se journal aur photos bhi clear ho jayenge, isliye time-time par CSV export kar lena (CSV me photo nahi aati, sirf “Photo: Yes/No” aata hai).": ["Journal is only for learning — this is not buy/sell advice. Clearing browser data will also clear journal and photos, so export CSV from time to time (CSV has no photo, only “Photo: Yes/No”).", "ジャーナルは学習のためだけです。売買アドバイスではありません。ブラウザデータを消すとジャーナルと写真も消えるので、時々CSVをエクスポートしてください（CSVに写真はなく「Photo: Yes/No」だけです）。", "日志仅用于学习——这不是买卖建议。清除浏览器数据也会清除日志和照片，所以请不时导出CSV（CSV里没有照片，只有“Photo: Yes/No”）。"], "The Payroll Trader — crypto education, simple Hinglish me.": ["The Payroll Trader — crypto education, in simple words.", "The Payroll Trader — 暗号資産教育を、シンプルな言葉で。", "The Payroll Trader — 加密教育，简单易懂。"]};
+  var A={"Site links": ["Site links", "サイトリンク", "站点链接"], "Site links neeche": ["Site links below", "下のサイトリンク", "底部站点链接"], "Weekly report": ["Weekly report", "週間レポート", "周报"], "Home screen par save karo": ["Save to home screen", "ホーム画面に保存", "保存到主屏幕"], "SOLUSD / GOLD…": ["SOLUSD / GOLD…", "SOLUSD / GOLD…", "SOLUSD / GOLD…"], "SL move kiya / jaldi exit / none": ["Moved SL / early exit / none", "SLを動かした / 早いエグジット / なし", "移动止损 / 提前出场 / 无"], "Chart screenshot ka note ya link": ["Chart screenshot note or link", "チャートスクリーンショットのメモやリンク", "图表截图备注或链接"], "Ek line me saaf likho…": ["Write clearly in one line…", "1行で明確に書く…", "用一行写清楚…"], "Rule 1 match hua": ["Rule 1 matched", "ルール1に合った", "规则1符合"], "Rule 2 match hua": ["Rule 2 matched", "ルール2に合った", "规则2符合"], "Rule 3 match hua": ["Rule 3 matched", "ルール3に合った", "规则3符合"], "Rule 1": ["Rule 1", "ルール1", "规则1"], "Rule 2": ["Rule 2", "ルール2", "规则2"], "Rule 3": ["Rule 3", "ルール3", "规则3"], "Trade chart photo preview": ["Trade chart photo preview", "トレードチャート写真プレビュー", "交易图表照片预览"], "Chart photo badi": ["Chart photo large", "チャート写真（大）", "图表照片大图"], "Band karo": ["Close", "閉じる", "关闭"], "Trade chart photo": ["Trade chart photo", "トレードチャート写真", "交易图表照片"], "Upar jao / Back to top": ["Back to top", "トップへ戻る", "回到顶部"], "Upar jao": ["Back to top", "トップへ戻る", "回到顶部"]};
+  var TITLE={"hi": "Free Trading Journal — Photo, Rules Checklist, Win Rate | The Payroll Trader", "en": "Free Trading Journal — Photo, Rules Checklist, Win Rate | The Payroll Trader", "ja": "無料トレーディングジャーナル — 写真、ルールチェックリスト、勝率 | The Payroll Trader", "zh": "免费交易日志 — 照片、规则清单、胜率 | The Payroll Trader"};
+  var DESC={"hi": "Free trading journal simple Hinglish me — chart photo, rules checklist, weekly report, win rate aur total R. Photo aur data sirf tumhare phone/browser me hai, kahin upload nahi hota.", "en": "Free trading journal in simple words — chart photo, rules checklist, weekly report, win rate and total R. Photo and data stay only in your phone/browser, never uploaded.", "ja": "無料トレーディングジャーナルをシンプルな言葉で — チャート写真、ルールチェックリスト、週間レポート、勝率、合計R。写真とデータはスマホ/ブラウザだけにあり、アップロードされません。", "zh": "免费交易日志，简单易懂——图表照片、规则清单、周报、胜率和总R。照片和数据只在你的手机/浏览器里，绝不上传。"};
+  var IDX={en:0,ja:1,zh:2};
+  var SKIP={"list": 1, "stBest": 1, "wkMistake": 1, "wkRulesYes": 1, "wkRulesNo": 1, "photoInfo": 1, "themeBtn": 1};
+  var SKIPSEL=".lang-toggle,select";
+  function skipped(node){
+    for(var el=node.parentElement;el;el=el.parentElement){
+      if(el.id&&SKIP[el.id])return true;
+      if(el.tagName==='SCRIPT'||el.tagName==='STYLE')return true;
+      if(SKIPSEL&&el.matches&&el.matches(SKIPSEL))return true;
+    }
+    return false;
+  }
+  var orig=new Map();
+  function applyNode(n,lang){
+    if(skipped(n))return;
+    var it=orig.get(n);
+    if(!it||n.nodeValue!==it.applied){
+      var k=n.nodeValue.replace(/\s+/g,' ').trim();
+      if(!k)return;
+      it={orig:n.nodeValue,key:k,applied:n.nodeValue};
+      orig.set(n,it);
+    }
+    var v;
+    if(lang==='hi'||!T[it.key]){v=it.orig;}
+    else{
+      var lead=it.orig.match(/^\s*/)[0],trail=it.orig.match(/\s*$/)[0];
+      v=lead+T[it.key][IDX[lang]]+trail;
+    }
+    it.applied=v;
+    if(n.nodeValue!==v)n.nodeValue=v;
+  }
+  function walk(root,lang){
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+    while(w.nextNode())applyNode(w.currentNode,lang);
+  }
+  var attrs=[];
+  document.querySelectorAll('[aria-label],[placeholder],[title]').forEach(function(el){
+    if(SKIPSEL&&el.closest&&el.closest(SKIPSEL))return;
+    ['aria-label','placeholder','title'].forEach(function(a){
+      if(el.hasAttribute(a))attrs.push({el:el,a:a,orig:el.getAttribute(a)});
+    });
+  });
+  var meta=document.querySelector('meta[name="description"]');
+  var cur=window.__tptLang||'hi';
+  function setLang(lang,save){
+    cur=lang;window.__tptLang=lang;
+    document.documentElement.lang=(lang==='zh'?'zh-CN':lang);
+    if(TITLE[lang])document.title=TITLE[lang];
+    if(meta&&DESC[lang])meta.setAttribute('content',DESC[lang]);
+    walk(document.body,lang);
+    attrs.forEach(function(it){
+      it.el.setAttribute(it.a,(lang!=='hi'&&A[it.orig])?A[it.orig][IDX[lang]]:it.orig);
+    });
+    document.querySelectorAll('.lang-toggle button').forEach(function(b){
+      var on=b.getAttribute('data-lang')===lang;
+      b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    document.documentElement.classList.remove('i18n-pending');
+    if(save){try{localStorage.setItem('tpt-lang',lang);}catch(e){}}
+    document.dispatchEvent(new CustomEvent('tpt-lang',{detail:lang}));
+  }
+  document.querySelectorAll('.lang-toggle button').forEach(function(b){
+    b.addEventListener('click',function(){setLang(b.getAttribute('data-lang'),true);});
+  });
+  /* Dynamic lines (matlab/warnings set by page JS) — translate new text as it appears */
+  if(window.MutationObserver){
+    var obs=new MutationObserver(function(muts){
+      if(cur==='hi')return;
+      muts.forEach(function(m){
+        if(m.type==='characterData')applyNode(m.target,cur);
+        else m.addedNodes.forEach(function(nd){
+          if(nd.nodeType===3)applyNode(nd,cur);
+          else if(nd.nodeType===1)walk(nd,cur);
+        });
+      });
+    });
+    obs.observe(document.body,{childList:true,subtree:true,characterData:true});
+  }
+  setLang(cur,false);
+})();
 </script>
 </body>
 </html>

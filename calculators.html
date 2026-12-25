@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Auto language: saved choice > timezone (India=Hinglish, Japan=Japanese, China=Chinese) > browser language > English */
+(function(){
+  var lang=null;
+  try{var s=localStorage.getItem('tpt-lang');if(s==='hi'||s==='en'||s==='ja'||s==='zh')lang=s;}catch(e){}
+  if(!lang){
+    try{
+      var tz=(Intl.DateTimeFormat().resolvedOptions().timeZone)||'';
+      if(tz==='Asia/Kolkata'||tz==='Asia/Calcutta'||tz==='Asia/Karachi'||tz==='Asia/Dhaka')lang='hi';
+      else if(tz==='Asia/Tokyo')lang='ja';
+      else if(tz==='Asia/Shanghai'||tz==='Asia/Chongqing'||tz==='Asia/Hong_Kong'||tz==='Asia/Taipei')lang='zh';
+    }catch(e){}
+  }
+  if(!lang){
+    var list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'en'];
+    lang='en';
+    for(var i=0;i<list.length;i++){
+      var l=String(list[i]).toLowerCase();
+      if(l.indexOf('hi')===0||l.indexOf('ur')===0||l.indexOf('bn')===0||/-in$/.test(l)){lang='hi';break;}
+      if(l.indexOf('ja')===0){lang='ja';break;}
+      if(l.indexOf('zh')===0){lang='zh';break;}
+      if(l.indexOf('en')===0){lang='en';break;}
+    }
+  }
+  window.__tptLang=lang;
+  document.documentElement.lang=(lang==='zh'?'zh-CN':lang);
+  if(lang!=='hi'){document.documentElement.classList.add('i18n-pending');setTimeout(function(){document.documentElement.classList.remove('i18n-pending');},1500);}
+})();
+</script>
+<style>html.i18n-pending body{visibility:hidden}</style>
+<title>Trading Calculators — BTC Position Size, Crypto Tax India, Compounding | The Payroll Trader</title>
+<meta name="description" content="Free trading calculators simple Hinglish me — BTC position size aur risk, India crypto tax (30% + 1% TDS), aur compounding calculator. Default USD ($), ek tap me INR (₹).">
+<meta name="keywords" content="BTC position size calculator, crypto tax calculator India, compounding calculator, risk calculator, position size calculator crypto, The Payroll Trader">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Noor Bezul Hasan">
+<link rel="canonical" href="https://thepayrolltrader.github.io/calculators.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Payroll Trader">
+<meta property="og:url" content="https://thepayrolltrader.github.io/calculators.html">
+<meta property="og:title" content="Trading Calculators — The Payroll Trader">
+<meta property="og:description" content="BTC position size, India crypto tax aur compounding — teenon hisaab ek page par, simple Hinglish me. USD default, ek tap me INR.">
+<meta property="og:image" content="https://thepayrolltrader.github.io/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="hi_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thepayrolltrader.github.io/og-cover.jpg">
+<meta name="twitter:title" content="Trading Calculators — The Payroll Trader">
+<meta name="twitter:description" content="Position size, crypto tax India aur compounding — hisaab simple, galti kam.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Trading Calculators — The Payroll Trader","url":"https://thepayrolltrader.github.io/calculators.html","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"BTC position size calculator, India crypto tax calculator (30% tax + 1% TDS) aur compounding calculator. USD default, INR ek tap me.","publisher":{"@type":"Organization","name":"The Payroll Trader","url":"https://thepayrolltrader.github.io/"}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0a08;--card:#171310;--ink:#f5ecdc;--muted:#b8a888;--line:#33291d;--gold:#e3b341;--gold2:#f0c75e;--green:#3fae7a;--red:#e06a63;--amber:#e8a33d}
+body.cream{--bg:#fdf6e9;--card:#fffaf0;--ink:#2a2118;--muted:#7a6a52;--line:#e8dcc4;--gold:#b9821e;--gold2:#b9821e;--green:#1e7d52;--red:#b23a34;--amber:#9a6408}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums lining-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:20px clamp(16px,4vw,48px) 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line)}
+.brand{font-weight:800;font-size:19px;text-decoration:none;color:var(--ink)}.brand span{color:var(--gold)}
+nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+nav a{color:var(--gold2);font-weight:700;text-decoration:none;padding:10px 8px;font-size:14.5px}
+button{font:inherit;cursor:pointer;min-height:44px}
+.toggle{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:700}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.12;margin:30px 0 10px}
+h1 em{color:var(--gold);font-style:normal}
+.lead{color:var(--muted);line-height:1.65;margin:0 0 20px;max-width:760px;font-size:16.5px}
+.jump{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 8px}
+.jump a{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:11px 20px;font-weight:700;text-decoration:none;font-size:14.5px}
+.jump a:hover{border-color:var(--gold)}
+section.calc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3.5vw,36px);margin:26px 0;scroll-margin-top:16px}
+section.calc h2{font-size:clamp(22px,3.4vw,30px);margin:0 0 6px;line-height:1.25}
+section.calc h2 em{color:var(--gold);font-style:normal}
+.sub{color:var(--muted);line-height:1.65;margin:0 0 20px;max-width:820px}
+.cur-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:0 0 20px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--muted);padding:10px 22px;font-weight:800;min-height:44px}
+.seg button.active{background:var(--gold);color:#211a12}
+.rate{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px;font-weight:700}
+.rate input{width:84px;padding:9px 10px;min-height:44px}
+.cols{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(18px,3vw,36px);align-items:start}
+@media(max-width:860px){.cols{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.full{grid-column:1/-1}
+label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px}
+input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;min-height:44px}
+input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chips button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:7px 16px;font-weight:700;min-height:40px}
+.chips button.active{background:var(--gold);color:#211a12;border-color:var(--gold)}
+.btn{background:var(--gold);color:#211a12;border:0;border-radius:999px;padding:12px 26px;font-weight:800}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:11px 20px;font-weight:700}
+.btn-ghost:hover{border-color:var(--gold)}
+.status{color:var(--muted);font-size:13px;line-height:1.55;margin-top:8px}
+.result{background:var(--bg);border:1px solid var(--gold);border-radius:16px;padding:22px}
+.result .rlabel{color:var(--muted);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.result .big{font-size:clamp(30px,4.6vw,44px);font-weight:800;line-height:1.15;margin:6px 0 2px;word-break:break-word}
+.result .big small{font-size:.45em;color:var(--gold)}
+.result .alt{color:var(--muted);font-size:14px;margin:0 0 14px}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.rgrid div{border-top:1px solid var(--line);padding-top:10px}
+.rgrid b{display:block;font-size:18px;word-break:break-word}
+.rgrid span{color:var(--muted);font-size:12.5px}
+.rgrid .alt2{color:var(--muted);font-size:12.5px;font-weight:400}
+.warn{display:none;border:1px solid var(--amber);color:var(--amber);border-radius:12px;padding:12px 16px;line-height:1.6;font-size:14px;margin-top:16px;font-weight:600}
+.warn.show{display:block}
+details{margin-top:20px;border-top:1px solid var(--line);padding-top:14px}
+summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:6px 0;min-height:32px}
+details p,details li{color:var(--muted);line-height:1.7;font-size:14.5px}
+details ul{margin:8px 0;padding-left:20px}
+.formula{font-weight:800;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 16px;display:inline-block;margin:6px 0}
+.tax-row{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;margin-bottom:12px}
+@media(max-width:620px){.tax-row{grid-template-columns:1fr 1fr}.tax-row .rm{grid-column:1/-1;justify-self:start}}
+.rm{background:transparent;border:1px solid var(--line);color:var(--red);border-radius:999px;padding:10px 18px;font-weight:700}
+.row-note{grid-column:1/-1;color:var(--muted);font-size:13.5px;margin:-4px 0 4px;line-height:1.55}
+.row-note b{color:var(--ink)}
+.sum{margin-top:6px}
+.sum div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.sum div:first-child{border-top:0}
+.sum span{color:var(--muted)}
+.sum b{text-align:right;word-break:break-word}
+.sum .total{font-size:17px}.sum .total b{color:var(--gold)}
+.slider-row{display:flex;gap:14px;align-items:center}
+.slider-row input[type=range]{flex:1;padding:0;accent-color:var(--gold);min-height:44px}
+.slider-row input[type=number]{width:86px;flex:none}
+.table-wrap{overflow-x:auto;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:480px}
+th,td{text-align:right;padding:10px 12px;border-top:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;border-top:0}
+th:first-child,td:first-child{text-align:left}
+.share{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:30px 0 6px}
+.share b{margin-right:4px}
+.share a,.share button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:11px 20px;font-weight:700;text-decoration:none;font-size:14.5px;min-height:44px;display:inline-flex;align-items:center}
+.share a:hover,.share button:hover{border-color:var(--gold)}
+footer{border-top:1px solid var(--line);margin-top:26px;padding-top:20px;color:var(--muted);font-size:13.5px;line-height:1.7}
+footer a{color:var(--gold2);font-weight:700;text-decoration:none}
+#toTop{position:fixed;right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));width:40px;height:40px;border-radius:50%;border:1px solid var(--gold);background:var(--gold);color:#111;font-size:17px;font-weight:800;line-height:1;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .25s ease,transform .25s ease;z-index:60;-webkit-tap-highlight-color:transparent}
+#toTop.show{opacity:.1;pointer-events:auto;transform:none}
+#toTop:hover,#toTop:focus-visible,#toTop:active{opacity:1}
+
+/* Language toggle */
+.lang-toggle{display:inline-flex;background:var(--bg2,var(--card));border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap;align-items:center}
+.lang-toggle button{border:none;background:transparent;color:var(--muted);font-weight:700;font-size:12.5px;padding:8px 11px;border-radius:999px;min-height:40px;white-space:nowrap;cursor:pointer;font-family:inherit}
+.lang-toggle button.active{background:var(--gold);color:#111}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="brand" href="index.html">The Payroll <span>Trader</span></a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="market.html">Market</a>
+    <a href="learn.html">Learn</a>
+    <a href="journal.html">Journal</a>
+    <button class="toggle" id="themeBtn" type="button">○ Cream</button>
+    <div class="lang-toggle" role="group" aria-label="Language — Hinglish, English, Japanese, Chinese">
+        <button type="button" data-lang="hi" aria-pressed="true">Hinglish</button>
+        <button type="button" data-lang="en" aria-pressed="false">English</button>
+        <button type="button" data-lang="ja" aria-pressed="false">日本語</button>
+        <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+  </nav>
+</header>
+
+<h1>Trading calculators.<br><em>Hisaab saaf, galti kam.</em></h1>
+<p class="lead">Teen hisaab jo har trader ko chahiye — kitna BTC lena hai, India me crypto tax kitna lagega, aur salary ki bachat compounding se kahan tak jayegi. Trading dollar me hoti hai, isliye <b>default USD ($)</b> hai — ek tap me <b>INR (₹)</b> ho jata hai, hisaab turant badal jata hai.</p>
+<div class="jump">
+  <a href="#position-size">BTC Position Size</a>
+  <a href="#crypto-tax">Crypto Tax India</a>
+  <a href="#compounding">Compounding</a>
+</div>
+
+<!-- ============ 1. POSITION SIZE ============ -->
+<section class="calc" id="position-size">
+  <h2>BTC Position Size Calculator — <em>kitna BTC lun?</em></h2>
+  <p class="sub">Account aur risk batao, entry aur stop loss batao — quantity khud nikalti hai. Pehle risk fix karo, quantity baad me. Yahi order sahi hai.</p>
+
+  <div class="cur-row">
+    <div class="seg" role="group" aria-label="Currency">
+      <button type="button" data-set-cur="USD" class="active" aria-pressed="true">$ USD</button>
+      <button type="button" data-set-cur="INR" aria-pressed="false">₹ INR</button>
+    </div>
+    <label class="rate" style="margin:0">1 $ = ₹ <input class="rate-input" type="number" step="any" min="1" inputmode="decimal" value="90" aria-label="Dollar to rupee rate"></label>
+  </div>
+
+  <div class="cols">
+    <div>
+      <div class="grid">
+        <div><label for="ps-account">Account size (<span class="cur-sym">$</span>)</label><input id="ps-account" type="number" step="any" min="0" inputmode="decimal" value="1000"></div>
+        <div><label for="ps-risk">Risk per trade (%)</label><input id="ps-risk" type="number" step="any" min="0" inputmode="decimal" value="1">
+          <div class="chips" id="riskChips">
+            <button type="button" data-risk="0.5">0.5%</button>
+            <button type="button" data-risk="1" class="active">1%</button>
+            <button type="button" data-risk="1.5">1.5%</button>
+            <button type="button" data-risk="2">2%</button>
+          </div>
+        </div>
+        <div><label for="ps-entry">Entry price (<span class="cur-sym">$</span>)</label><input id="ps-entry" type="number" step="any" min="0" inputmode="decimal" value="50000"></div>
+        <div><label for="ps-sl">Stop loss (<span class="cur-sym">$</span>)</label><input id="ps-sl" type="number" step="any" min="0" inputmode="decimal" value="49000"></div>
+        <div><label for="ps-target">Target price (<span class="cur-sym">$</span>) — optional, RR ke liye</label><input id="ps-target" type="number" step="any" min="0" inputmode="decimal" value="53000"></div>
+        <div style="align-self:end">
+          <button class="btn-ghost" type="button" id="liveBtn" style="width:100%">Live BTC price entry me bharo</button>
+        </div>
+      </div>
+      <p class="status" id="liveStatus">Live price live market data spot BTC/USDT se aata hai. exchange par price thoda alag ho sakta hai — order se pehle wahan confirm kar lena.</p>
+    </div>
+
+    <div class="result" aria-live="polite">
+      <div class="rlabel">Quantity lo <span id="ps-dir"></span></div>
+      <div class="big"><span id="ps-qty">—</span> <small>BTC</small></div>
+      <p class="alt" id="ps-qty-alt"></p>
+      <div class="rgrid">
+        <div><span>Position value</span><b id="ps-posval">—</b><span class="alt2" id="ps-posval-alt"></span></div>
+        <div><span>Risk amount (SL hit to loss)</span><b id="ps-riskamt">—</b><span class="alt2" id="ps-riskamt-alt"></span></div>
+        <div><span>Stop distance</span><b id="ps-stopdist">—</b></div>
+        <div><span>Risk : Reward (target par)</span><b id="ps-rr">—</b><span class="alt2" id="ps-profit"></span></div>
+      </div>
+      <div class="warn" id="ps-warn"></div>
+    </div>
+  </div>
+
+  <details>
+    <summary>Formula aur example samjho</summary>
+    <p><span class="formula">Quantity = (Account × Risk%) ÷ |Entry − Stop Loss|</span></p>
+    <p><b>Example:</b> Account $1,000, risk 1% matlab ek trade me max $10 ka loss. Entry $50,000, stop loss $49,000 — faasla $1,000. Quantity = $10 ÷ $1,000 = <b>0.01 BTC</b>. Position value $500, aur SL hit hua to loss sirf $10. Target $53,000 ho to reward risk ka 3 guna — RR 1:3.</p>
+    <ul>
+      <li>Stop loss entry se neeche = <b>Long</b>, upar = <b>Short</b>. Calculator khud samajh leta hai.</li>
+      <li>Risk 2% se zyada rakha to warning aayegi — zyada risk matlab account jaldi khatm.</li>
+      <li>Position value account se zyada hai to leverage lagega. Leverage matlab liquidation ka risk bhi — pehle samjho, phir lo.</li>
+      <li>Fees aur funding is hisaab me nahi hain, asal loss thoda zyada ho sakta hai.</li>
+    </ul>
+  </details>
+</section>
+
+<!-- ============ 2. CRYPTO TAX INDIA ============ -->
+<section class="calc" id="crypto-tax">
+  <h2>Crypto Tax Calculator India — <em>30% tax + 1% TDS</em></h2>
+  <p class="sub">Har sale ki cost aur sale value likho. Input dollar me de sakte ho — tax ka hisaab hamesha <b>rupee (₹)</b> me banta hai, isliye result ₹ me dikhta hai.</p>
+
+  <div class="cur-row">
+    <div class="seg" role="group" aria-label="Currency">
+      <button type="button" data-set-cur="USD" class="active" aria-pressed="true">$ USD</button>
+      <button type="button" data-set-cur="INR" aria-pressed="false">₹ INR</button>
+    </div>
+    <label class="rate" style="margin:0">1 $ = ₹ <input class="rate-input" type="number" step="any" min="1" inputmode="decimal" value="90" aria-label="Dollar to rupee rate"></label>
+  </div>
+
+  <div class="cols">
+    <div>
+      <div id="taxRows"></div>
+      <button class="btn-ghost" type="button" id="addRowBtn">+ Ek aur sale add karo</button>
+      <p class="status">Cost = kharidne me laga paisa. Sale value = bechne par mila paisa. Har alag sale ke liye alag row.</p>
+    </div>
+
+    <div class="result" aria-live="polite">
+      <div class="rlabel">TDS credit ke baad bacha tax</div>
+      <div class="big" id="tax-net">—</div>
+      <p class="alt" id="tax-net-alt"></p>
+      <div class="sum">
+        <div><span>Total sale value</span><b id="tax-sale">—</b></div>
+        <div><span>Taxable gains (sirf profit wali sales)</span><b id="tax-gain">—</b></div>
+        <div><span>Tax 30%</span><b id="tax-30">—</b></div>
+        <div><span>Cess 4% (tax par)</span><b id="tax-cess">—</b></div>
+        <div class="total"><span>Total tax 31.2%</span><b id="tax-total">—</b></div>
+        <div><span>TDS 1% (sale value par)</span><b id="tax-tds">—</b></div>
+        <div><span>TDS credit ke baad payable</span><b id="tax-payable">—</b></div>
+      </div>
+      <p class="status" id="tax-excess"></p>
+    </div>
+  </div>
+
+  <details open>
+    <summary>Tax ke rules — simple me</summary>
+    <ul>
+      <li><b>30% tax + 4% cess = 31.2%</b> sirf profit (gain) par lagta hai. Slab ka fayda crypto par nahi milta.</li>
+      <li><b>Loss set-off nahi hota:</b> ek sale ka loss dusri sale ke profit se minus nahi kar sakte, aur loss aage carry forward bhi nahi hota. Isliye upar taxable gains me sirf profit wali sales judi hain.</li>
+      <li><b>Fees deduct nahi hoti:</b> exchange fees, gas fees — sirf kharid ki cost (cost of acquisition) minus hoti hai.</li>
+      <li><b>1% TDS</b> har sale ki total sale value par katata hai, profit ho ya loss. Ye advance tax jaisa hai — ITR me iska credit milta hai, isliye upar total tax se minus karke dikhaya hai.</li>
+      <li>Exchange ne pehle se TDS kaat liya hai to use dobara mat jodo. TDS zyada kata ho aur tax kam bane, to bacha hua refund/credit ITR se milta hai.</li>
+      <li><b>Example:</b> Cost ₹1,00,000, sale ₹1,50,000 — gain ₹50,000, tax ₹15,000 + cess ₹600 = ₹15,600. TDS sale ka 1% = ₹1,500. Credit ke baad bacha tax ₹14,100.</li>
+    </ul>
+    <p>Ye sirf estimate hai, tax advice nahi. ITR bharne se pehle apne CA se confirm zaroor karo — rules aur tumhari situation ke hisaab se hisaab badal sakta hai.</p>
+  </details>
+</section>
+
+<!-- ============ 3. COMPOUNDING ============ -->
+<section class="calc" id="compounding">
+  <h2>Compounding Calculator — <em>salary se wealth</em></h2>
+  <p class="sub">Salary aati hai, kharch ho jati hai. Har mahine ek hissa alag rakh kar lambe time tak badhne do — paisa khud paisa banata hai. Yahi compounding hai.</p>
+
+  <div class="cur-row">
+    <div class="seg" role="group" aria-label="Currency">
+      <button type="button" data-set-cur="USD" class="active" aria-pressed="true">$ USD</button>
+      <button type="button" data-set-cur="INR" aria-pressed="false">₹ INR</button>
+    </div>
+    <label class="rate" style="margin:0">1 $ = ₹ <input class="rate-input" type="number" step="any" min="1" inputmode="decimal" value="90" aria-label="Dollar to rupee rate"></label>
+  </div>
+
+  <div class="cols">
+    <div>
+      <div class="grid">
+        <div><label for="cp-initial">Shuru me kitna hai (<span class="cur-sym">$</span>)</label><input id="cp-initial" type="number" step="any" min="0" inputmode="decimal" value="0"></div>
+        <div><label for="cp-monthly">Har mahine kitna daloge (<span class="cur-sym">$</span>)</label><input id="cp-monthly" type="number" step="any" min="0" inputmode="decimal" value="100"></div>
+        <div><label for="cp-return">Saal ka expected return (%)</label><input id="cp-return" type="number" step="any" min="0" inputmode="decimal" value="12"></div>
+        <div><label for="cp-years-num">Kitne saal tak</label>
+          <div class="slider-row">
+            <input id="cp-years" type="range" min="1" max="40" step="1" value="10" aria-label="Years slider">
+            <input id="cp-years-num" type="number" min="1" max="60" step="1" inputmode="numeric" value="10">
+          </div>
+        </div>
+      </div>
+      <p class="status"><b>Example:</b> Salary se har mahine $100 (lagbhag ₹9,000) alag rakha, 12% saal ka return mila, 10 saal tak — neeche result dekho. INR me ₹10,000 mahina, 12%, 25 saal rakho to hisaab lagbhag ₹1.88 crore tak jata hai, jabki jeb se gaye sirf ₹30 lakh. Time hi sabse bada paisa hai.</p>
+    </div>
+
+    <div class="result" aria-live="polite">
+      <div class="rlabel">Aakhir me kitna hoga</div>
+      <div class="big" id="cp-fv">—</div>
+      <p class="alt" id="cp-fv-alt"></p>
+      <div class="rgrid">
+        <div><span>Total jeb se gaya (invested)</span><b id="cp-invested">—</b></div>
+        <div><span>Growth / interest earned</span><b id="cp-growth">—</b><span class="alt2" id="cp-growth-pct"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <details>
+    <summary>Saal-dar-saal table dekho</summary>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Saal</th><th>Jeb se gaya</th><th>Value</th><th>Growth</th></tr></thead>
+        <tbody id="cp-table"></tbody>
+      </table>
+    </div>
+    <p>Hisaab monthly compounding par hai (saal ka return ÷ 12 har mahine), aur monthly paisa mahine ke aakhir me jata hai.</p>
+  </details>
+  <p class="status" style="margin-top:16px"><b>Dhyan do:</b> Return ki koi guarantee nahi hoti. Trading me return fixed nahi hota — kabhi zyada, kabhi minus bhi. Inflation, tax aur fees is hisaab me shamil nahi hain. Ye calculator sirf samjhane ke liye hai, investment advice nahi.</p>
+</section>
+
+<div class="share">
+  <b>Dost ko bhejo:</b>
+  <a id="shareWa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+  <a id="shareX" href="#" target="_blank" rel="noopener">X par post</a>
+  <button type="button" id="copyBtn">Link copy karo</button>
+  <span class="status" id="copyStatus" style="margin:0"></span>
+</div>
+
+<footer>
+  <p><a href="index.html">Home</a> · <a href="market.html">Market</a> · <a href="learn.html">Learn</a> · <a href="journal.html">Trading Journal</a></p>
+  <p><b>Disclaimer:</b> Ye page sirf education ke liye hai — buy/sell ki salah, tips ya profit ki guarantee bilkul nahi. Crypto aur trading me paisa doob bhi sakta hai. Tax ka hisaab estimate hai, ITR se pehle CA se confirm karo. Apna paisa, apna faisla, apni zimmedari.</p>
+  <p>The Payroll Trader — chart kholte hi price padh lo.</p>
+</footer>
+</div>
+<button id="toTop" type="button" aria-label="Upar jao">↑</button>
+
+<script>
+/*CALC-START*/
+function positionCalc(account,riskPct,entry,sl,target){
+  var out={valid:false};
+  if(!(account>0)||!(riskPct>0)||!(entry>0)||!(sl>0)||entry===sl)return out;
+  var riskAmt=account*riskPct/100;
+  var stopDist=Math.abs(entry-sl);
+  var qty=riskAmt/stopDist;
+  out.valid=true;
+  out.riskAmt=riskAmt;
+  out.stopDist=stopDist;
+  out.stopPct=stopDist/entry*100;
+  out.qty=qty;
+  out.posValue=qty*entry;
+  out.leverage=out.posValue/account;
+  out.direction=sl<entry?'Long':'Short';
+  out.rr=null;out.profit=null;
+  if(target>0&&target!==entry){
+    var rewardDist=(out.direction==='Long')?(target-entry):(entry-target);
+    if(rewardDist>0){out.rr=rewardDist/stopDist;out.profit=qty*rewardDist;}
+  }
+  return out;
+}
+function taxCalc(rows,rate,cur){
+  var factor=(cur==='USD')?rate:1;
+  var perRow=[],taxable=0,saleTotal=0;
+  rows.forEach(function(r){
+    var cost=(r.cost>0?r.cost:0)*factor;
+    var sale=(r.sale>0?r.sale:0)*factor;
+    var gain=sale-cost;
+    var taxGain=gain>0?gain:0;
+    taxable+=taxGain;saleTotal+=sale;
+    perRow.push({cost:cost,sale:sale,gain:gain,taxable:taxGain});
+  });
+  var tax=taxable*0.30;
+  var cess=tax*0.04;
+  var total=tax+cess;
+  var tds=saleTotal*0.01;
+  return{perRow:perRow,saleTotal:saleTotal,taxable:taxable,tax:tax,cess:cess,total:total,tds:tds,
+    net:Math.max(total-tds,0),excess:Math.max(tds-total,0)};
+}
+function compoundCalc(initial,monthly,annualPct,years){
+  initial=initial>0?initial:0;monthly=monthly>0?monthly:0;
+  years=Math.max(0,Math.floor(years)||0);
+  var r=(annualPct>0?annualPct:0)/100/12;
+  var n=years*12;
+  var fv;
+  if(r===0){fv=initial+monthly*n;}
+  else{var g=Math.pow(1+r,n);fv=initial*g+monthly*(g-1)/r;}
+  var invested=initial+monthly*n;
+  var yearly=[],bal=initial;
+  for(var y=1;y<=years;y++){
+    for(var m=0;m<12;m++){bal=bal*(1+r)+monthly;}
+    var inv=initial+monthly*12*y;
+    yearly.push({year:y,invested:inv,value:bal,growth:bal-inv});
+  }
+  return{fv:fv,invested:invested,growth:fv-invested,yearly:yearly};
+}
+/*CALC-END*/
+
+(function(){
+function $(id){return document.getElementById(id);}
+function L(hi,en,ja,zh){var l=window.__tptLang||'hi';return l==='en'?en:(l==='ja'?ja:(l==='zh'?zh:hi));}
+function num(id){var n=parseFloat($(id).value);return isFinite(n)?n:0;}
+var cur='USD';
+function rateVal(){
+  var v=parseFloat(document.querySelector('.rate-input').value);
+  return (isFinite(v)&&v>0)?v:90;
+}
+function fmt(amount,currency,dec){
+  if(!isFinite(amount))return '—';
+  var d=(dec==null)?2:dec;
+  return new Intl.NumberFormat(currency==='INR'?'en-IN':'en-US',
+    {style:'currency',currency:currency,minimumFractionDigits:d,maximumFractionDigits:d}).format(amount);
+}
+function otherCur(){return cur==='USD'?'INR':'USD';}
+function convert(amount,from,to){
+  if(from===to)return amount;
+  return from==='USD'?amount*rateVal():amount/rateVal();
+}
+function fmtBoth(amount){
+  return {main:fmt(amount,cur),alt:'≈ '+fmt(convert(amount,cur,otherCur()),otherCur())};
+}
+
+/* ---------- Position size ---------- */
+function renderPosition(){
+  var r=positionCalc(num('ps-account'),num('ps-risk'),num('ps-entry'),num('ps-sl'),num('ps-target'));
+  var warn=$('ps-warn'),msgs=[];
+  if(!r.valid){
+    $('ps-qty').textContent='—';$('ps-dir').textContent='';$('ps-qty-alt').textContent=L('Account, risk, entry aur stop loss bharo — entry aur SL alag hone chahiye.','Fill account, risk, entry and stop loss — entry and SL must be different.','口座、リスク、エントリー、ストップロスを入力してください。エントリーとSLは別でなければなりません。','请填写账户、风险、入场和止损——入场和止损必须不同。');
+    ['ps-posval','ps-riskamt','ps-stopdist','ps-rr'].forEach(function(id){$(id).textContent='—';});
+    $('ps-posval-alt').textContent='';$('ps-riskamt-alt').textContent='';$('ps-profit').textContent='';
+    warn.className='warn';warn.textContent='';return;
+  }
+  $('ps-qty').textContent=r.qty.toFixed(6);
+  $('ps-dir').textContent='· '+r.direction;
+  var pv=fmtBoth(r.posValue),ra=fmtBoth(r.riskAmt);
+  $('ps-qty-alt').textContent=L('Position value ','Position value ','ポジション価値 ','仓位价值 ')+pv.main+' ('+pv.alt+')';
+  $('ps-posval').textContent=pv.main;$('ps-posval-alt').textContent=pv.alt;
+  $('ps-riskamt').textContent=ra.main;$('ps-riskamt-alt').textContent=ra.alt;
+  $('ps-stopdist').textContent=r.stopPct.toFixed(2)+'%  ('+fmt(r.stopDist,cur)+')';
+  if(r.rr!=null){
+    $('ps-rr').textContent='1 : '+r.rr.toFixed(2);
+    $('ps-profit').textContent=L('Target hit to profit ≈ ','Profit if target hits ≈ ','ターゲット到達時の利益 ≈ ','到达目标时利润 ≈ ')+fmt(r.profit,cur);
+  }else{
+    $('ps-rr').textContent='—';
+    $('ps-profit').textContent=num('ps-target')>0?L('Target galat side par hai','Target is on the wrong side','ターゲットが逆側です','目标在错误的一侧'):L('Target bharo to RR dikhega','Fill target to see RR','ターゲットを入れるとRRが表示されます','填写目标即可看到盈亏比');
+  }
+  if(num('ps-risk')>2)msgs.push(L('⚠ Risk 2% se zyada hai. Ek-do galat trade aur account ka bada hissa gaya. Risk kam rakho, game lamba khelo.','⚠ Risk is above 2%. One or two wrong trades and a big part of the account is gone. Keep risk low, play the long game.','⚠ リスクが2%を超えています。1〜2回のミストレードで口座の大きな部分が消えます。リスクを低く、長く続けましょう。','⚠ 风险超过2%。一两笔错误交易就会亏掉账户的很大一部分。保持低风险，玩长线。'));
+  if(r.leverage>1)msgs.push(L('⚠ Position value account se zyada hai — lagbhag ','⚠ Position value is more than the account — about ','⚠ ポジション価値が口座より大きいです — 約','⚠ 仓位价值超过账户——约需 ')+r.leverage.toFixed(2)+L('x leverage lagega. Liquidation price entry ke paas aa sakta hai, pehle samajh lo.','x leverage will apply. Liquidation price can come close to entry, understand first.','倍のレバレッジがかかります。清算価格がエントリーに近づくことがあるので、まず理解してください。','x 杠杆。爆仓价可能接近入场价，请先理解。'));
+  warn.textContent=msgs.join(' ');
+  warn.className='warn'+(msgs.length?' show':'');
+}
+['ps-account','ps-risk','ps-entry','ps-sl','ps-target'].forEach(function(id){
+  $(id).addEventListener('input',function(){syncRiskChips();renderPosition();});
+});
+function syncRiskChips(){
+  var v=num('ps-risk');
+  document.querySelectorAll('#riskChips button').forEach(function(b){
+    b.classList.toggle('active',parseFloat(b.getAttribute('data-risk'))===v);
+  });
+}
+document.querySelectorAll('#riskChips button').forEach(function(b){
+  b.addEventListener('click',function(){
+    $('ps-risk').value=b.getAttribute('data-risk');syncRiskChips();renderPosition();
+  });
+});
+$('liveBtn').addEventListener('click',function(){
+  var btn=$('liveBtn'),st=$('liveStatus');
+  btn.disabled=true;btn.textContent=L('Live price la raha hoon…','Fetching live price…','ライブ価格を取得中…','正在获取实时价格…');
+  var ctrl=('AbortController' in window)?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort();},8000):null;
+  fetch('https://api.gateio.ws/api/v4/spot/tickers?currency_pair=BTC_USDT',ctrl?{signal:ctrl.signal}:{})
+    .then(function(res){if(!res.ok)throw new Error(res.status);return res.json();})
+    .then(function(data){
+      var last=parseFloat(data&&data[0]&&data[0].last);
+      if(!(last>0))throw new Error('no price');
+      var inCur=convert(last,'USD',cur);
+      $('ps-entry').value=Math.round(inCur*100)/100;
+      renderPosition();
+      st.textContent=L('Live BTC price entry me bhar diya: ','Filled live BTC price as entry: ','ライブBTC価格をエントリーに入力しました：','已把BTC实时价格填入入场价：')+fmt(last,'USD')+(cur==='INR'?' ≈ '+fmt(inCur,'INR'):'')+L(' (live market data spot BTC/USDT). exchange par price thoda alag ho sakta hai — order se pehle confirm kar lena.',' (live market data spot BTC/USDT). Price on exchange may differ slightly — confirm before ordering.','（live market data現物BTC/USDT）。取引所の価格は少し違うことがあるので、注文前に確認してください。','（live market data现货BTC/USDT）。交易所的价格可能略有不同——下单前请确认。');
+    })
+    .catch(function(){
+      st.textContent=L('Live price nahi aaya — net check karke dobara try karo, ya entry price khud bhar do.','Live price did not come — check your net and try again, or fill the entry price yourself.','ライブ価格を取得できませんでした。ネットを確認して再試行するか、エントリープライスを自分で入力してください。','实时价格没获取到——检查网络再试，或自己填写入场价格。');
+    })
+    .then(function(){if(timer)clearTimeout(timer);btn.disabled=false;btn.textContent=L('Live BTC price entry me bharo','Fill live BTC price as entry','ライブBTC価格をエントリーに入力','把BTC实时价格填入入场价');});
+});
+
+/* ---------- Crypto tax ---------- */
+var taxRowCount=0;
+function addTaxRow(cost,sale){
+  taxRowCount++;
+  var n=taxRowCount;
+  var wrap=document.createElement('div');
+  wrap.className='tax-row';
+  wrap.innerHTML=
+    '<div><label>'+L('Sale ','Sale ','売却 ','卖出 ')+n+L(' — Cost (',' — Cost (',' — コスト（',' — 成本（')+'<span class="cur-sym">'+(cur==='USD'?'$':'₹')+'</span>)</label>'+
+    '<input class="tax-cost" type="number" step="any" min="0" inputmode="decimal" value="'+(cost==null?'':cost)+'"></div>'+
+    '<div><label>'+L('Sale ','Sale ','売却 ','卖出 ')+n+L(' — Sale value (',' — Sale value (',' — 売却額（',' — 卖出金额（')+'<span class="cur-sym">'+(cur==='USD'?'$':'₹')+'</span>)</label>'+
+    '<input class="tax-sale" type="number" step="any" min="0" inputmode="decimal" value="'+(sale==null?'':sale)+'"></div>'+
+    '<button type="button" class="rm">'+L('Hatao','Remove','削除','移除')+'</button>'+
+    '<p class="row-note"></p>';
+  $('taxRows').appendChild(wrap);
+  wrap.querySelectorAll('input').forEach(function(inp){inp.addEventListener('input',renderTax);});
+  wrap.querySelector('.rm').addEventListener('click',function(){
+    if(document.querySelectorAll('.tax-row').length<=1){
+      wrap.querySelector('.tax-cost').value='';wrap.querySelector('.tax-sale').value='';
+    }else{wrap.remove();}
+    renderTax();
+  });
+}
+function renderTax(){
+  var rows=[],rowEls=document.querySelectorAll('.tax-row');
+  rowEls.forEach(function(el){
+    rows.push({cost:parseFloat(el.querySelector('.tax-cost').value)||0,
+               sale:parseFloat(el.querySelector('.tax-sale').value)||0});
+  });
+  var r=taxCalc(rows,rateVal(),cur);
+  rowEls.forEach(function(el,i){
+    var labs=el.querySelectorAll('label'),sym=cur==='USD'?'$':'₹';
+    if(labs[0])labs[0].innerHTML=L('Sale ','Sale ','売却 ','卖出 ')+(i+1)+L(' — Cost (',' — Cost (',' — コスト（',' — 成本（')+'<span class="cur-sym">'+sym+'</span>)';
+    if(labs[1])labs[1].innerHTML=L('Sale ','Sale ','売却 ','卖出 ')+(i+1)+L(' — Sale value (',' — Sale value (',' — 売却額（',' — 卖出金额（')+'<span class="cur-sym">'+sym+'</span>)';
+    var rm=el.querySelector('.rm');if(rm)rm.textContent=L('Hatao','Remove','削除','移除');
+    var p=r.perRow[i],note=el.querySelector('.row-note');
+    if(p.sale===0&&p.cost===0){note.textContent='';return;}
+    if(p.gain>0)note.innerHTML=L('Gain ','Gain ','利益 ','收益 ')+'<b>'+fmt(p.gain,'INR')+'</b> · '+L('Taxable ','Taxable ','課税対象 ','应税 ')+'<b>'+fmt(p.taxable,'INR')+'</b>';
+    else if(p.gain<0)note.innerHTML=L('Loss ','Loss ','損失 ','亏损 ')+'<b>'+fmt(Math.abs(p.gain),'INR')+'</b> · '+L('Taxable ','Taxable ','課税対象 ','应税 ')+'<b>₹0</b>'+L(' — loss set-off nahi hota',' — no loss set-off',' — 損失の相殺はできません','——亏损不能抵扣');
+    else note.innerHTML=L('Na profit, na loss · Taxable ','No profit, no loss · Taxable ','利益も損失もなし · 課税対象 ','不盈不亏 · 应税 ')+'<b>₹0</b>';
+  });
+  $('tax-net').textContent=fmt(r.net,'INR');
+  $('tax-net-alt').textContent='≈ '+fmt(r.net/rateVal(),'USD')+'  ·  '+L('Total tax ','Total tax ','税金合計 ','税款总计 ')+fmt(r.total,'INR')+L(' me se TDS credit ',' minus TDS credit ',' からTDS控除 ',' 减去TDS抵扣 ')+fmt(r.tds,'INR')+L(' minus karke','',' を引いた額','');
+  $('tax-sale').textContent=fmt(r.saleTotal,'INR');
+  $('tax-gain').textContent=fmt(r.taxable,'INR');
+  $('tax-30').textContent=fmt(r.tax,'INR');
+  $('tax-cess').textContent=fmt(r.cess,'INR');
+  $('tax-total').textContent=fmt(r.total,'INR');
+  $('tax-tds').textContent=fmt(r.tds,'INR');
+  $('tax-payable').textContent=fmt(r.net,'INR');
+  $('tax-excess').textContent=r.excess>0
+    ? L('TDS tax se ','TDS deducted is ','TDSは税金より','扣除的TDS比税款多 ')+fmt(r.excess,'INR')+L(' zyada kata hai — ye bacha hua credit/refund ITR me claim hoga, CA se confirm karo.',' more than the tax — this leftover credit/refund will be claimed in the ITR, confirm with a CA.','多く引かれています。残りの控除・還付はITRで請求できます。CAに確認してください。','——剩余抵扣/退款将在ITR中申请，请与CA确认。')
+    : '';
+}
+$('addRowBtn').addEventListener('click',function(){addTaxRow();renderTax();});
+addTaxRow(1000,1500);
+
+/* ---------- Compounding ---------- */
+function renderCompound(){
+  var years=Math.min(60,Math.max(0,Math.floor(num('cp-years-num'))||0));
+  var r=compoundCalc(num('cp-initial'),num('cp-monthly'),num('cp-return'),years);
+  var fv=fmtBoth(r.fv);
+  $('cp-fv').textContent=fv.main;
+  $('cp-fv-alt').textContent=fv.alt+'  ·  '+years+L(' saal me',' years','年で','年');
+  $('cp-invested').textContent=fmt(r.invested,cur);
+  $('cp-growth').textContent=fmt(r.growth,cur);
+  $('cp-growth-pct').textContent=r.invested>0
+    ? L('Jeb se gaye paise par +','On money from your pocket +','ポケットから出したお金に対して +','相对自己投入的钱 +')+(r.growth/r.invested*100).toFixed(1)+L('% growth','% growth','% 成長','% 增长')
+    : '';
+  $('cp-table').innerHTML=r.yearly.map(function(y){
+    return '<tr><td>'+L('Saal ','Year ','年 ','第')+y.year+L('','','','年')+'</td><td>'+fmt(y.invested,cur,0)+'</td><td><b>'+fmt(y.value,cur,0)+'</b></td><td>'+fmt(y.growth,cur,0)+'</td></tr>';
+  }).join('');
+}
+['cp-initial','cp-monthly','cp-return'].forEach(function(id){$(id).addEventListener('input',renderCompound);});
+$('cp-years').addEventListener('input',function(){$('cp-years-num').value=$('cp-years').value;renderCompound();});
+$('cp-years-num').addEventListener('input',function(){
+  var v=Math.min(40,Math.max(1,Math.floor(num('cp-years-num'))||1));
+  $('cp-years').value=v;renderCompound();
+});
+
+/* ---------- Currency toggle (teeno calculators ek saath) ---------- */
+function moneyInputs(){
+  var list=['ps-account','ps-entry','ps-sl','ps-target','cp-initial','cp-monthly']
+    .map(function(id){return $(id);});
+  document.querySelectorAll('.tax-cost,.tax-sale').forEach(function(el){list.push(el);});
+  return list;
+}
+function setCurrency(next){
+  if(next===cur)return;
+  moneyInputs().forEach(function(inp){
+    var v=parseFloat(inp.value);
+    if(isFinite(v)&&inp.value!==''){
+      inp.value=Math.round(convert(v,cur,next)*100)/100;
+    }
+  });
+  cur=next;
+  document.querySelectorAll('[data-set-cur]').forEach(function(b){
+    var on=b.getAttribute('data-set-cur')===cur;
+    b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false');
+  });
+  document.querySelectorAll('.cur-sym').forEach(function(s){s.textContent=cur==='USD'?'$':'₹';});
+  renderAll();
+}
+document.querySelectorAll('[data-set-cur]').forEach(function(b){
+  b.addEventListener('click',function(){setCurrency(b.getAttribute('data-set-cur'));});
+});
+document.querySelectorAll('.rate-input').forEach(function(inp){
+  inp.addEventListener('input',function(){
+    document.querySelectorAll('.rate-input').forEach(function(o){if(o!==inp)o.value=inp.value;});
+    renderAll();
+  });
+});
+
+/* ---------- Share ---------- */
+var pageUrl='https://thepayrolltrader.github.io/calculators.html';
+function setShare(){
+var shareText=L('BTC position size, India crypto tax aur compounding calculators — simple Hinglish me, USD/INR dono: ','BTC position size, India crypto tax and compounding calculators — in simple words, USD/INR both: ','BTCポジションサイズ、インド暗号資産税、複利計算機 — シンプルな言葉で、USD/INR両方：','BTC仓位、印度加密税和复利计算器——简单易懂，USD/INR都有：');
+$('shareWa').href='https://wa.me/?text='+encodeURIComponent(shareText+pageUrl);
+$('shareX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText)+'&url='+encodeURIComponent(pageUrl);
+}
+setShare();
+$('copyBtn').addEventListener('click',function(){
+  function done(){$('copyStatus').textContent=L('Link copy ho gaya ✓','Link copied ✓','リンクをコピーしました ✓','链接已复制 ✓');}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(pageUrl).then(done).catch(function(){fallback();});
+  }else fallback();
+  function fallback(){
+    var ta=document.createElement('textarea');ta.value=pageUrl;document.body.appendChild(ta);
+    ta.select();try{document.execCommand('copy');done();}catch(e){$('copyStatus').textContent=pageUrl;}
+    ta.remove();
+  }
+});
+
+/* ---------- Theme ---------- */
+$('themeBtn').addEventListener('click',function(){
+  var cream=document.body.classList.toggle('cream');
+  $('themeBtn').textContent=cream?'● Dark Black':'○ Cream';
+  try{localStorage.setItem('tpt-theme',cream?'cream':'dark');
+      localStorage.setItem('tpt-journal-theme',cream?'cream':'dark');}catch(e){}
+});
+try{
+  if(localStorage.getItem('tpt-theme')==='cream'||localStorage.getItem('tpt-journal-theme')==='cream'){
+    document.body.classList.add('cream');$('themeBtn').textContent='● Dark Black';
+  }
+}catch(e){}
+
+/* ---------- Back to top ---------- */
+var toTop=$('toTop');
+window.addEventListener('scroll',function(){
+  toTop.classList.toggle('show',window.scrollY>600);
+},{passive:true});
+toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+function renderAll(){renderPosition();renderTax();renderCompound();}
+document.addEventListener('tpt-lang',function(){renderAll();setShare();});
+renderAll();
+})();
+</script>
+<script>
+/* Language engine — Hinglish source text is the key; numbers/prices/user data never change.
+   Auto-detected in <head> (saved choice > timezone > browser language); toggle saves to localStorage 'tpt-lang'. */
+(function(){
+  var T={"Home": ["Home", "ホーム", "首页"], "Market": ["Market", "マーケット", "市场"], "Learn": ["Learn", "学ぶ", "学习"], "Journal": ["Journal", "ジャーナル", "日志"], "Trading calculators.": ["Trading calculators.", "トレーディング計算機。", "交易计算器。"], "Hisaab saaf, galti kam.": ["Clear maths, fewer mistakes.", "計算は明確に、ミスは少なく。", "算得清楚，少犯错。"], "Teen hisaab jo har trader ko chahiye — kitna BTC lena hai, India me crypto tax kitna lagega, aur salary ki bachat compounding se kahan tak jayegi. Trading dollar me hoti hai, isliye": ["Three calculations every trader needs — how much BTC to take, how much crypto tax applies in India, and how far salary savings can go with compounding. Trading happens in dollars, so the", "すべてのトレーダーに必要な3つの計算 — BTCをどれだけ買うか、インドの暗号資産税はいくらか、給料の貯蓄が複利でどこまで行くか。トレードはドルで行うため、デフォルトは", "每个交易者需要的三个计算——买多少BTC、印度加密税多少、工资储蓄靠复利能走多远。交易以美元进行，所以默认是"], "default USD ($)": ["default is USD ($)", "USD（$）です", "USD（$）"], "hai — ek tap me": ["— one tap switches to", "— ワンタップで", "——点一下切换到"], "ho jata hai, hisaab turant badal jata hai.": ["and the maths updates instantly.", "になり、計算はすぐ変わります。", "，计算立即更新。"], "BTC Position Size Calculator —": ["BTC Position Size Calculator —", "BTCポジションサイズ計算機 —", "BTC仓位计算器 —"], "kitna BTC lun?": ["how much BTC should I take?", "BTCをどれだけ買う？", "我该买多少BTC？"], "Account aur risk batao, entry aur stop loss batao — quantity khud nikalti hai. Pehle risk fix karo, quantity baad me. Yahi order sahi hai.": ["Enter account and risk, entry and stop loss — quantity comes out on its own. Fix risk first, quantity later. That is the right order.", "口座とリスク、エントリーとストップロスを入れると数量が出ます。まずリスクを決め、数量は後。その順番が正しいです。", "输入账户和风险、入场和止损——数量自动算出。先定风险，再定数量，这个顺序才对。"], "Account size (": ["Account size (", "口座サイズ（", "账户大小（"], "Risk per trade (%)": ["Risk per trade (%)", "1トレードのリスク（%）", "每笔交易风险（%）"], "Entry price (": ["Entry price (", "エントリープライス（", "入场价格（"], "Stop loss (": ["Stop loss (", "ストップロス（", "止损（"], "Target price (": ["Target price (", "ターゲット価格（", "目标价格（"], ") — optional, RR ke liye": [") — optional, for RR", "）— 任意、RR用", "）——可选，用于盈亏比"], "Live BTC price entry me bharo": ["Fill live BTC price as entry", "ライブBTC価格をエントリーに入力", "把BTC实时价格填入入场价"], "Live price live market data spot BTC/USDT se aata hai. exchange par price thoda alag ho sakta hai — order se pehle wahan confirm kar lena.": ["Live price comes from live market data spot BTC/USDT. Price on exchange may differ slightly — confirm there before ordering.", "ライブ価格はlive market data現物BTC/USDTから来ます。取引所の価格は少し違うことがあるので、注文前に確認してください。", "实时价格来自live market data现货BTC/USDT。交易所的价格可能略有不同——下单前请在那里确认。"], "Quantity lo": ["Take quantity", "数量", "买入数量"], "Position value": ["Position value", "ポジション価値", "仓位价值"], "Risk amount (SL hit to loss)": ["Risk amount (loss if SL hits)", "リスク額（SL到達時の損失）", "风险金额（止损触发时的亏损）"], "Stop distance": ["Stop distance", "ストップ距離", "止损距离"], "Risk : Reward (target par)": ["Risk : Reward (at target)", "リスク：リワード（ターゲット時）", "风险：回报（到目标时）"], "Formula aur example samjho": ["Understand the formula and example", "計算式と例を理解する", "看懂公式和例子"], "Account $1,000, risk 1% matlab ek trade me max $10 ka loss. Entry $50,000, stop loss $49,000 — faasla $1,000. Quantity = $10 ÷ $1,000 =": ["Account $1,000, risk 1% means max $10 loss in one trade. Entry $50,000, stop loss $49,000 — distance $1,000. Quantity = $10 ÷ $1,000 =", "口座$1,000、リスク1%は1トレード最大$10の損失。エントリー$50,000、ストップロス$49,000 — 距離$1,000。数量 = $10 ÷ $1,000 =", "账户$1,000，风险1%意味着一笔最多亏$10。入场$50,000，止损$49,000——距离$1,000。数量 = $10 ÷ $1,000 ="], ". Position value $500, aur SL hit hua to loss sirf $10. Target $53,000 ho to reward risk ka 3 guna — RR 1:3.": [". Position value $500, and if SL hits the loss is only $10. If target is $53,000, reward is 3 times the risk — RR 1:3.", "。ポジション価値$500、SL到達でも損失は$10だけ。ターゲット$53,000ならリワードはリスクの3倍 — RR 1:3。", "。仓位价值$500，止损触发也只亏$10。目标$53,000时，回报是风险的3倍——盈亏比1:3。"], "Stop loss entry se neeche =": ["Stop loss below entry =", "ストップロスがエントリーより下 =", "止损在入场下方 ="], ", upar =": [", above =", "、上 =", "，上方 ="], ". Calculator khud samajh leta hai.": [". The calculator understands on its own.", "。計算機が自動で判断します。", "。计算器会自动判断。"], "Risk 2% se zyada rakha to warning aayegi — zyada risk matlab account jaldi khatm.": ["Risk above 2% shows a warning — more risk means the account ends sooner.", "リスク2%超で警告が出ます。リスクが高いほど口座は早く終わります。", "风险超过2%会显示警告——风险越高，账户结束得越快。"], "Position value account se zyada hai to leverage lagega. Leverage matlab liquidation ka risk bhi — pehle samjho, phir lo.": ["If position value is more than the account, leverage applies. Leverage also means liquidation risk — understand first, then take it.", "ポジション価値が口座より大きいとレバレッジがかかります。レバレッジは清算リスクも意味します。まず理解してから使いましょう。", "仓位价值超过账户就需要杠杆。杠杆也意味着爆仓风险——先理解，再使用。"], "Fees aur funding is hisaab me nahi hain, asal loss thoda zyada ho sakta hai.": ["Fees and funding are not in this calculation, the actual loss can be a bit more.", "手数料と資金調達料はこの計算に含まれず、実際の損失は少し多くなることがあります。", "手续费和资金费不在此计算内，实际亏损可能稍多。"], "Crypto Tax Calculator India —": ["Crypto Tax Calculator India —", "インド暗号資産税計算機 —", "印度加密税计算器 —"], "Har sale ki cost aur sale value likho. Input dollar me de sakte ho — tax ka hisaab hamesha": ["Write cost and sale value of every sale. You can input in dollars — tax is always calculated in", "すべての売却のコストと売却額を書いてください。入力はドルでも可能で、税金は常に", "写下每笔卖出的成本和卖出金额。可以用美元输入——税款始终按"], "rupee (₹)": ["rupees (₹)", "ルピー（₹）", "卢比（₹）"], "me banta hai, isliye result ₹ me dikhta hai.": ["so the result shows in ₹.", "で計算されるため、結果は₹で表示されます。", "计算，所以结果以₹显示。"], "+ Ek aur sale add karo": ["+ Add one more sale", "+ 売却をもう1件追加", "+ 再加一笔卖出"], "Cost = kharidne me laga paisa. Sale value = bechne par mila paisa. Har alag sale ke liye alag row.": ["Cost = money spent buying. Sale value = money received on selling. One row for each separate sale.", "コスト = 購入に使ったお金。売却額 = 売却で受け取ったお金。売却ごとに1行。", "成本 = 买入花的钱。卖出金额 = 卖出收到的钱。每笔卖出一行。"], "TDS credit ke baad bacha tax": ["Tax left after TDS credit", "TDS控除後に残る税金", "抵扣TDS后剩余税款"], "Total sale value": ["Total sale value", "売却総額", "卖出总金额"], "Taxable gains (sirf profit wali sales)": ["Taxable gains (only profit sales)", "課税対象利益（利益のある売却のみ）", "应税收益（仅盈利的卖出）"], "Tax 30%": ["Tax 30%", "税金30%", "税款30%"], "Cess 4% (tax par)": ["Cess 4% (on tax)", "セス4%（税金に対して）", "附加税4%（按税款）"], "Total tax 31.2%": ["Total tax 31.2%", "税金合計31.2%", "税款总计31.2%"], "TDS 1% (sale value par)": ["TDS 1% (on sale value)", "TDS 1%（売却額に対して）", "TDS 1%（按卖出金额）"], "TDS credit ke baad payable": ["Payable after TDS credit", "TDS控除後の支払額", "抵扣TDS后应付"], "Tax ke rules — simple me": ["Tax rules — in simple words", "税金のルール — シンプルに", "税务规则——简单说"], "sirf profit (gain) par lagta hai. Slab ka fayda crypto par nahi milta.": ["applies only on profit (gain). Slab benefit does not apply to crypto.", "は利益（ゲイン）にのみかかります。暗号資産にスラブの恩恵はありません。", "仅对利润（收益）征收。加密资产没有税率档位优惠。"], "Loss set-off nahi hota:": ["No loss set-off:", "損失の相殺はできません：", "亏损不能抵扣："], "ek sale ka loss dusri sale ke profit se minus nahi kar sakte, aur loss aage carry forward bhi nahi hota. Isliye upar taxable gains me sirf profit wali sales judi hain.": ["one sale's loss cannot be subtracted from another sale's profit, and loss cannot be carried forward either. That is why taxable gains above include only profit sales.", "ある売却の損失を別の売却の利益から引くことはできず、損失の繰越もできません。そのため上の課税対象利益には利益のある売却だけが入っています。", "一笔卖出的亏损不能从另一笔的利润中扣除，亏损也不能结转。所以上面的应税收益只包括盈利的卖出。"], "Fees deduct nahi hoti:": ["Fees are not deductible:", "手数料は控除できません：", "手续费不能扣除："], "exchange fees, gas fees — sirf kharid ki cost (cost of acquisition) minus hoti hai.": ["exchange fees, gas fees — only the buying cost (cost of acquisition) is subtracted.", "取引所手数料、ガス代 — 引けるのは購入コスト（取得原価）だけです。", "交易所手续费、gas费——只能扣除买入成本（购置成本）。"], "har sale ki total sale value par katata hai, profit ho ya loss. Ye advance tax jaisa hai — ITR me iska credit milta hai, isliye upar total tax se minus karke dikhaya hai.": ["is deducted on the total sale value of every sale, profit or loss. It is like advance tax — you get its credit in the ITR, so above it is shown subtracted from total tax.", "は利益でも損失でも、すべての売却総額から差し引かれます。前払い税のようなもので、ITRで控除されるため、上では税金合計から引いて表示しています。", "按每笔卖出的总金额扣除，无论盈亏。它像预付税——在ITR中可以抵扣，所以上面已从总税款中扣除显示。"], "Exchange ne pehle se TDS kaat liya hai to use dobara mat jodo. TDS zyada kata ho aur tax kam bane, to bacha hua refund/credit ITR se milta hai.": ["If the exchange already deducted TDS, do not add it again. If TDS deducted is more and tax is less, the leftover refund/credit comes through the ITR.", "取引所がすでにTDSを引いている場合、再度加えないでください。TDSが多く税金が少ない場合、残りの還付・控除はITRで受けられます。", "如果交易所已经扣了TDS，不要重复计算。如果扣的TDS多、税款少，剩余的退款/抵扣通过ITR获得。"], "Example:": ["Example:", "例：", "例如："], "Cost ₹1,00,000, sale ₹1,50,000 — gain ₹50,000, tax ₹15,000 + cess ₹600 = ₹15,600. TDS sale ka 1% = ₹1,500. Credit ke baad bacha tax ₹14,100.": ["Cost ₹1,00,000, sale ₹1,50,000 — gain ₹50,000, tax ₹15,000 + cess ₹600 = ₹15,600. TDS is 1% of sale = ₹1,500. Tax left after credit ₹14,100.", "コスト₹1,00,000、売却₹1,50,000 — 利益₹50,000、税金₹15,000 + セス₹600 = ₹15,600。TDSは売却の1% = ₹1,500。控除後に残る税金₹14,100。", "成本₹1,00,000，卖出₹1,50,000——收益₹50,000，税款₹15,000 + 附加税₹600 = ₹15,600。TDS为卖出的1% = ₹1,500。抵扣后剩余税款₹14,100。"], "Ye sirf estimate hai, tax advice nahi. ITR bharne se pehle apne CA se confirm zaroor karo — rules aur tumhari situation ke hisaab se hisaab badal sakta hai.": ["This is only an estimate, not tax advice. Confirm with your CA before filing the ITR — the calculation can change with rules and your situation.", "これは見積もりであり、税務アドバイスではありません。ITR提出前にCAに確認してください。ルールや状況で計算は変わります。", "这只是估算，不是税务建议。提交ITR前请与你的CA确认——计算可能随规则和你的情况变化。"], "Compounding Calculator —": ["Compounding Calculator —", "複利計算機 —", "复利计算器 —"], "salary se wealth": ["wealth from salary", "給料から資産へ", "工资变财富"], "Salary aati hai, kharch ho jati hai. Har mahine ek hissa alag rakh kar lambe time tak badhne do — paisa khud paisa banata hai. Yahi compounding hai.": ["Salary comes, gets spent. Keep a part aside every month and let it grow for a long time — money makes money itself. That is compounding.", "給料が来て、使われてしまいます。毎月一部を分けて長く増やしましょう。お金がお金を作ります。それが複利です。", "工资来了，花掉了。每月留出一部分，长期让它增长——钱生钱。这就是复利。"], "Shuru me kitna hai (": ["How much at the start (", "最初にいくら（", "开始时有多少（"], "Har mahine kitna daloge (": ["How much will you add monthly (", "毎月いくら入れる（", "每月投入多少（"], "Saal ka expected return (%)": ["Expected yearly return (%)", "年間期待リターン（%）", "预期年回报（%）"], "Kitne saal tak": ["For how many years", "何年間", "多少年"], "Salary se har mahine $100 (lagbhag ₹9,000) alag rakha, 12% saal ka return mila, 10 saal tak — neeche result dekho. INR me ₹10,000 mahina, 12%, 25 saal rakho to hisaab lagbhag ₹1.88 crore tak jata hai, jabki jeb se gaye sirf ₹30 lakh. Time hi sabse bada paisa hai.": ["Kept $100 (about ₹9,000) aside from salary every month, got 12% yearly return, for 10 years — see the result below. In INR, ₹10,000 a month at 12% for 25 years reaches about ₹1.88 crore, while only ₹30 lakh went from your pocket. Time is the biggest money.", "給料から毎月$100（約₹9,000）を分け、年12%のリターンで10年 — 結果は下を見てください。INRで月₹10,000、12%、25年なら約₹1.88クローレ（1,880万ルピー）に達し、ポケットからは₹30ラークだけ。時間こそ最大のお金です。", "每月从工资留出$100（约₹9,000），年回报12%，10年——看下面的结果。用INR每月₹10,000、12%、25年，可达约₹1.88 crore，而自己只投入₹30 lakh。时间就是最大的钱。"], "Aakhir me kitna hoga": ["How much at the end", "最後にいくらになるか", "最后会有多少"], "Total jeb se gaya (invested)": ["Total from your pocket (invested)", "ポケットから出した合計（投資額）", "自己投入总计（invested）"], "Growth / interest earned": ["Growth / interest earned", "成長 / 得た利息", "增长 / 获得的利息"], "Saal-dar-saal table dekho": ["See year-by-year table", "年ごとの表を見る", "查看逐年表格"], "Saal": ["Year", "年", "年"], "Jeb se gaya": ["From pocket", "ポケットから", "自己投入"], "Value": ["Value", "価値", "价值"], "Growth": ["Growth", "成長", "增长"], "Hisaab monthly compounding par hai (saal ka return ÷ 12 har mahine), aur monthly paisa mahine ke aakhir me jata hai.": ["Calculation uses monthly compounding (yearly return ÷ 12 every month), and monthly money goes in at month end.", "計算は月次複利（年間リターン÷12を毎月）で、毎月のお金は月末に入ります。", "计算采用按月复利（年回报÷12，每月），每月投入在月末。"], "Dhyan do:": ["Note:", "注意：", "注意："], "Return ki koi guarantee nahi hoti. Trading me return fixed nahi hota — kabhi zyada, kabhi minus bhi. Inflation, tax aur fees is hisaab me shamil nahi hain. Ye calculator sirf samjhane ke liye hai, investment advice nahi.": ["There is no return guarantee. Trading return is not fixed — sometimes more, sometimes minus too. Inflation, tax and fees are not included in this calculation. This calculator is only for understanding, not investment advice.", "リターンの保証はありません。トレードのリターンは固定ではなく、多い時もマイナスの時もあります。インフレ、税金、手数料はこの計算に含まれません。この計算機は理解のためだけであり、投資アドバイスではありません。", "回报没有保证。交易回报不固定——有时更多，有时为负。通胀、税款和费用不包含在此计算中。此计算器仅供理解，不是投资建议。"], "Dost ko bhejo:": ["Send to a friend:", "友達に送る：", "发给朋友："], "X par post": ["Post on X", "Xに投稿", "发到X"], "Link copy karo": ["Copy link", "リンクをコピー", "复制链接"], "Trading Journal": ["Trading Journal", "トレーディングジャーナル", "交易日志"], "Disclaimer:": ["Disclaimer:", "免責事項：", "免责声明："], "Ye page sirf education ke liye hai — buy/sell ki salah, tips ya profit ki guarantee bilkul nahi. Crypto aur trading me paisa doob bhi sakta hai. Tax ka hisaab estimate hai, ITR se pehle CA se confirm karo. Apna paisa, apna faisla, apni zimmedari.": ["This page is only for education — no buy/sell advice, tips or profit guarantee at all. Money can sink in crypto and trading too. Tax calculation is an estimate, confirm with a CA before the ITR. Your money, your decision, your responsibility.", "このページは教育のためだけです。売買アドバイス、ヒント、利益保証は一切ありません。暗号資産やトレードではお金が沈むこともあります。税金計算は見積もりで、ITR前にCAに確認してください。自分のお金、自分の判断、自分の責任。", "本页仅用于教育——完全没有买卖建议、提示或盈利保证。加密和交易也可能亏钱。税务计算是估算，ITR前请与CA确认。你的钱，你的决定，你的责任。"], "The Payroll Trader — chart kholte hi price padh lo.": ["The Payroll Trader — read the price the moment you open the chart.", "The Payroll Trader — チャートを開いた瞬間に価格を読もう。", "The Payroll Trader — 打开图表就能读懂价格。"]};
+  var A={"Currency": ["Currency", "通貨", "货币"], "Dollar to rupee rate": ["Dollar to rupee rate", "ドル・ルピーレート", "美元兑卢比汇率"], "Years slider": ["Years slider", "年スライダー", "年数滑杆"], "Upar jao": ["Back to top", "トップへ戻る", "回到顶部"]};
+  var TITLE={"hi": "Trading Calculators — BTC Position Size, Crypto Tax India, Compounding | The Payroll Trader", "en": "Trading Calculators — BTC Position Size, Crypto Tax India, Compounding | The Payroll Trader", "ja": "トレーディング計算機 — BTCポジションサイズ、インド暗号資産税、複利 | The Payroll Trader", "zh": "交易计算器 — BTC仓位、印度加密税、复利 | The Payroll Trader"};
+  var DESC={"hi": "Free trading calculators simple Hinglish me — BTC position size aur risk, India crypto tax (30% + 1% TDS), aur compounding calculator. Default USD ($), ek tap me INR (₹).", "en": "Free trading calculators in simple words — BTC position size and risk, India crypto tax (30% + 1% TDS), and compounding calculator. Default USD ($), one tap for INR (₹).", "ja": "無料トレーディング計算機をシンプルな言葉で — BTCポジションサイズとリスク、インド暗号資産税（30% + 1% TDS）、複利計算機。デフォルトUSD（$）、ワンタップでINR（₹）。", "zh": "免费交易计算器，简单易懂——BTC仓位与风险、印度加密税（30% + 1% TDS）和复利计算器。默认USD（$），点一下切换INR（₹）。"};
+  var IDX={en:0,ja:1,zh:2};
+  var SKIP={"ps-dir": 1, "ps-qty-alt": 1, "ps-profit": 1, "ps-warn": 1, "liveStatus": 1, "tax-net-alt": 1, "tax-excess": 1, "cp-fv-alt": 1, "cp-growth-pct": 1, "cp-table": 1, "copyStatus": 1, "taxRows": 1, "themeBtn": 1};
+  var SKIPSEL=".lang-toggle";
+  function skipped(node){
+    for(var el=node.parentElement;el;el=el.parentElement){
+      if(el.id&&SKIP[el.id])return true;
+      if(el.tagName==='SCRIPT'||el.tagName==='STYLE')return true;
+      if(SKIPSEL&&el.matches&&el.matches(SKIPSEL))return true;
+    }
+    return false;
+  }
+  var orig=new Map();
+  function applyNode(n,lang){
+    if(skipped(n))return;
+    var it=orig.get(n);
+    if(!it||n.nodeValue!==it.applied){
+      var k=n.nodeValue.replace(/\s+/g,' ').trim();
+      if(!k)return;
+      it={orig:n.nodeValue,key:k,applied:n.nodeValue};
+      orig.set(n,it);
+    }
+    var v;
+    if(lang==='hi'||!T[it.key]){v=it.orig;}
+    else{
+      var lead=it.orig.match(/^\s*/)[0],trail=it.orig.match(/\s*$/)[0];
+      v=lead+T[it.key][IDX[lang]]+trail;
+    }
+    it.applied=v;
+    if(n.nodeValue!==v)n.nodeValue=v;
+  }
+  function walk(root,lang){
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+    while(w.nextNode())applyNode(w.currentNode,lang);
+  }
+  var attrs=[];
+  document.querySelectorAll('[aria-label],[placeholder],[title]').forEach(function(el){
+    if(SKIPSEL&&el.closest&&el.closest(SKIPSEL))return;
+    ['aria-label','placeholder','title'].forEach(function(a){
+      if(el.hasAttribute(a))attrs.push({el:el,a:a,orig:el.getAttribute(a)});
+    });
+  });
+  var meta=document.querySelector('meta[name="description"]');
+  var cur=window.__tptLang||'hi';
+  function setLang(lang,save){
+    cur=lang;window.__tptLang=lang;
+    document.documentElement.lang=(lang==='zh'?'zh-CN':lang);
+    if(TITLE[lang])document.title=TITLE[lang];
+    if(meta&&DESC[lang])meta.setAttribute('content',DESC[lang]);
+    walk(document.body,lang);
+    attrs.forEach(function(it){
+      it.el.setAttribute(it.a,(lang!=='hi'&&A[it.orig])?A[it.orig][IDX[lang]]:it.orig);
+    });
+    document.querySelectorAll('.lang-toggle button').forEach(function(b){
+      var on=b.getAttribute('data-lang')===lang;
+      b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    document.documentElement.classList.remove('i18n-pending');
+    if(save){try{localStorage.setItem('tpt-lang',lang);}catch(e){}}
+    document.dispatchEvent(new CustomEvent('tpt-lang',{detail:lang}));
+  }
+  document.querySelectorAll('.lang-toggle button').forEach(function(b){
+    b.addEventListener('click',function(){setLang(b.getAttribute('data-lang'),true);});
+  });
+  /* Dynamic lines (matlab/warnings set by page JS) — translate new text as it appears */
+  if(window.MutationObserver){
+    var obs=new MutationObserver(function(muts){
+      if(cur==='hi')return;
+      muts.forEach(function(m){
+        if(m.type==='characterData')applyNode(m.target,cur);
+        else m.addedNodes.forEach(function(nd){
+          if(nd.nodeType===3)applyNode(nd,cur);
+          else if(nd.nodeType===1)walk(nd,cur);
+        });
+      });
+    });
+    obs.observe(document.body,{childList:true,subtree:true,characterData:true});
+  }
+  setLang(cur,false);
+})();
+</script>
+</body>
+</html>

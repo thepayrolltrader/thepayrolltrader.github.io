@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ur" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gold Rate in Pakistan Today, Dollar Rate, USDT Rate, Bitcoin Price in PKR</title>
+<meta name="description" content="Gold rate in Pakistan per tola, dollar rate interbank vs open market, USDT P2P rate aur Bitcoin price in PKR — teen rate kyun ghumte hain, Roman Urdu me simple samjhaya gaya hai.">
+<link rel="canonical" href="https://thepayrolltrader.github.io/pakistan-gold-dollar-rate.html">
+<meta name="robots" content="index, follow"><meta name="theme-color" content="#050505">
+<meta property="og:type" content="website"><meta property="og:title" content="Gold Rate in Pakistan Today, Dollar Rate, USDT Rate, Bitcoin Price in PKR">
+<meta property="og:description" content="Gold rate in Pakistan per tola, dollar rate interbank vs open market, USDT P2P rate aur Bitcoin price in PKR — teen rate kyun ghumte hain, Roman Urdu me simple samjhaya gaya hai.">
+<meta property="og:image" content="https://thepayrolltrader.github.io/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#fdf6e9;--bg2:#f7ead2;--card:#fffdf7;--ink:#211a12;--muted:#6f5f47;--line:#e8dcc4;--gold:#b9821e;--gold2:#e3b341;--green:#178a5c;--red:#c0392b;--shadow:0 10px 30px rgba(60,40,0,.08)}
+[data-theme=dark]{--bg:#050505;--bg2:#111;--card:#0d0d0d;--ink:#f5efe2;--muted:#a89c85;--line:#26221a;--gold:#e3b341;--gold2:#e3b341;--green:#3ecf8e;--red:#ff7a6b;--shadow:none}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;line-height:1.6}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 18px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0}
+.brand{font-weight:800;text-decoration:none;color:var(--ink);font-size:18px}.brand span{color:var(--gold)}
+.toggle{border:1px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;min-height:44px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.15;letter-spacing:-.02em;margin:18px 0 8px}h1 em{color:var(--gold);font-style:normal}
+.sub{color:var(--muted);font-size:17px;max-width:720px}
+.grid{display:grid;gap:16px;margin-top:24px}@media(min-width:820px){.grid{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr 1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--shadow)}
+.label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.big{font-size:clamp(34px,6vw,52px);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:6px 0}
+.big.gold{color:var(--gold)}.note{color:var(--muted);font-size:15px}
+h2{font-size:24px;margin:36px 0 10px;letter-spacing:-.01em}h3{margin:0 0 8px}
+p{max-width:760px}.warn{border:1px solid var(--gold);background:var(--bg2);border-radius:18px;padding:16px 20px;margin-top:20px}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input,select{width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font-size:18px;font-weight:700}
+input:focus{outline:none;border-color:var(--gold)}
+.result{font-size:26px;font-weight:800;margin-top:16px}.result span{color:var(--gold)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.links a{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 18px;font-weight:600;text-decoration:none}
+.links a:hover{border-color:var(--gold)}
+footer{margin-top:44px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:18px}
+.date{font-size:13px;color:var(--muted)}
+ul{padding-left:20px}li{margin:6px 0}
+</style>
+</head>
+<body><div class="wrap">
+<header><a class="brand" href="./">The Payroll <span>Trader</span></a>
+<button class="toggle" onclick="tptTheme()">Dark / Cream</button></header>
+<h1>Pakistan me <em>asli rate</em> kaun sa hai?</h1><p class="sub">Gold, dollar aur USDT — teen number ghumte hain. Kaun sa rate tumhe asal me padega, ye page saaf batata hai.</p>
+
+<div class="grid">
+<div class="card"><div class="label">Gold rate — per tola (andaaza)</div>
+<div class="big gold" id="goldTola">Rs 3,87,136</div>
+<p class="note">Ye elan kiya gaya rate hai. Dukaan ke board par isse zyada likha hota hai, aksar Rs 3,98,500 ke aas-paas.</p>
+<p class="date" id="goldDate">Andaaza — 25 Dec 2026</p></div>
+<div class="card"><div class="label">Dollar rate</div>
+<div class="big" id="usdPkr">Rs 276.5</div>
+<p class="note">Ye bank wala (interbank) rate hai. Bazaar me dollar isse thoda zyada milta hai, aur USDT usse bhi zyada.</p>
+<p class="date" id="usdDate">Andaaza — 25 Dec 2026</p></div>
+<div class="card"><div class="label">USDT rate (P2P, andaaza)</div>
+<div class="big gold">Rs 291.9</div>
+<p class="note">Log aapas me jis rate par USDT kharid rahe hain. Bank wale dollar se lagbhag 5.5% zyada.</p>
+<p class="date">Andaaza — 25 Dec 2026</p></div>
+<div class="card"><div class="label">Bitcoin price PKR me</div>
+<div class="big" id="btcPkr">—</div>
+<p class="note" id="btcNote">Bank rate par hisaab. USDT se kharido to premium ki wajah se asal me zyada padega.</p>
+<p class="date" id="btcDate">Live price mile to yahan dikhega</p></div>
+</div>
+<h2>Teen rate kyun ghumte hain?</h2>
+<ul>
+<li><b>Elan wala rate:</b> jo roz subah bataya jata hai. Khabar me yahi aata hai.</li>
+<li><b>Dukaan wala rate:</b> dukaan apna kharcha aur munafa jod kar board par likhti hai. Kharidne wale ko yahi padta hai.</li>
+<li><b>Duniya wala rate:</b> bahar ke bazaar se bana hisaab. Website par aksar yahi dikhta hai, isliye number alag lagta hai.</li>
+</ul>
+<p>Galti yahan hoti hai: aadmi khabar wala rate dekh kar dukaan jata hai, wahan zyada sun kar samajhta hai dukaan wala loot raha hai. Asal me dono rate alag cheez hain. Kharidne se pehle dukaan ka kul rate poochho, banwai (making charge) ke saath.</p>
+<h2>Calculator — Rs 10,000 me kitna Bitcoin?</h2>
+<div class="card">
+<label>Tumhare paas kitne rupaye hain? (Rs)</label>
+<input id="amt" type="number" value="10000" min="0">
+<div class="result">Milega lagbhag: <span id="got">—</span></div>
+<p class="note">Ye hisaab upar wale Bitcoin rate par hai. Asal me rate aur fees se thoda kam milega.</p>
+</div>
+<div class="warn"><b>Dhokhe se bacho:</b> anjaan aadmi ko pehle paisa mat bhejo. Jo zyada rate ya dugna munafa bole, woh dhokha hai.</div>
+
+<div class="links">
+<a href="./">Home</a><a href="market.html">Aaj ka Market</a><a href="calculators.html">Calculators</a><a href="journal.html">Trading Journal</a><a href="learn.html">Seekho</a>
+</div>
+<footer>Ye page sirf jaankari aur seekhne ke liye hai. Ye koi tip, salah ya munafe ki guarantee nahi hai. Rate har minute badalta hai, koi bhi faisla lene se pehle khud check karo. — The Payroll Trader</footer>
+</div>
+<script>
+(function(){try{var t=localStorage.getItem('tpt-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
+window.tptTheme=function(){var d=document.documentElement;d.dataset.theme=d.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('tpt-theme',d.dataset.theme)}catch(e){}};})();
+function fmt(n,d){return Number(n).toLocaleString('en-IN',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
+</script>
+<script>
+var btcPkr=0;
+function calc(){var a=+document.getElementById('amt').value||0;
+if(btcPkr>0){var b=a/btcPkr;document.getElementById('got').textContent=fmt(b*100000000,0)+' satoshi ('+b.toFixed(6)+' BTC)';}}
+document.getElementById('amt').oninput=calc;
+var usdPkr=276.5,btcUsd=0;
+function showBtc(){if(btcUsd>0){btcPkr=btcUsd*usdPkr;
+document.getElementById('btcPkr').textContent='Rs '+fmt(btcPkr,0);
+document.getElementById('btcDate').textContent='Live price — public market data';calc();}}
+fetch('https://open.er-api.com/v6/latest/USD').then(function(r){return r.json()}).then(function(j){
+if(j&&j.rates&&j.rates.PKR){usdPkr=j.rates.PKR;
+document.getElementById('usdPkr').textContent='Rs '+usdPkr.toFixed(1);
+document.getElementById('usdDate').textContent='Live bank rate — public market data';showBtc();}}).catch(function(){});
+fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd').then(function(r){return r.json()}).then(function(j){
+if(j&&j.bitcoin&&j.bitcoin.usd){btcUsd=j.bitcoin.usd;showBtc();}}).catch(function(){});
+fetch('https://api.gold-api.com/price/XAU').then(function(r){return r.json()}).then(function(j){
+if(j&&j.price){var tola=j.price/31.1035*11.664*usdPkr;
+document.getElementById('goldTola').textContent='Rs '+fmt(tola,0);
+document.getElementById('goldDate').textContent='Duniya wale rate se bana hisaab — dukaan par isse zyada padega';}}).catch(function(){});
+</script></body></html>

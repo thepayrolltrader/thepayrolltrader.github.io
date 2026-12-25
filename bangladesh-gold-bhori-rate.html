@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gold Price in Bangladesh Today — Bhori Rate, Dukaan Rate vs Website Rate</title>
+<meta name="description" content="Gold price in Bangladesh per bhori: dukaan wala rate aur website wala rate alag kyun hota hai, VAT aur making charge ke saath kul kitna lagega — simple jaankari.">
+<link rel="canonical" href="https://thepayrolltrader.github.io/bangladesh-gold-bhori-rate.html">
+<meta name="robots" content="index, follow"><meta name="theme-color" content="#050505">
+<meta property="og:type" content="website"><meta property="og:title" content="Gold Price in Bangladesh Today — Bhori Rate, Dukaan Rate vs Website Rate">
+<meta property="og:description" content="Gold price in Bangladesh per bhori: dukaan wala rate aur website wala rate alag kyun hota hai, VAT aur making charge ke saath kul kitna lagega — simple jaankari.">
+<meta property="og:image" content="https://thepayrolltrader.github.io/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#fdf6e9;--bg2:#f7ead2;--card:#fffdf7;--ink:#211a12;--muted:#6f5f47;--line:#e8dcc4;--gold:#b9821e;--gold2:#e3b341;--green:#178a5c;--red:#c0392b;--shadow:0 10px 30px rgba(60,40,0,.08)}
+[data-theme=dark]{--bg:#050505;--bg2:#111;--card:#0d0d0d;--ink:#f5efe2;--muted:#a89c85;--line:#26221a;--gold:#e3b341;--gold2:#e3b341;--green:#3ecf8e;--red:#ff7a6b;--shadow:none}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;line-height:1.6}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 18px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0}
+.brand{font-weight:800;text-decoration:none;color:var(--ink);font-size:18px}.brand span{color:var(--gold)}
+.toggle{border:1px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;min-height:44px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.15;letter-spacing:-.02em;margin:18px 0 8px}h1 em{color:var(--gold);font-style:normal}
+.sub{color:var(--muted);font-size:17px;max-width:720px}
+.grid{display:grid;gap:16px;margin-top:24px}@media(min-width:820px){.grid{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr 1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--shadow)}
+.label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.big{font-size:clamp(34px,6vw,52px);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:6px 0}
+.big.gold{color:var(--gold)}.note{color:var(--muted);font-size:15px}
+h2{font-size:24px;margin:36px 0 10px;letter-spacing:-.01em}h3{margin:0 0 8px}
+p{max-width:760px}.warn{border:1px solid var(--gold);background:var(--bg2);border-radius:18px;padding:16px 20px;margin-top:20px}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input,select{width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font-size:18px;font-weight:700}
+input:focus{outline:none;border-color:var(--gold)}
+.result{font-size:26px;font-weight:800;margin-top:16px}.result span{color:var(--gold)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.links a{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 18px;font-weight:600;text-decoration:none}
+.links a:hover{border-color:var(--gold)}
+footer{margin-top:44px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:18px}
+.date{font-size:13px;color:var(--muted)}
+ul{padding-left:20px}li{margin:6px 0}
+</style>
+</head>
+<body><div class="wrap">
+<header><a class="brand" href="./">The Payroll <span>Trader</span></a>
+<button class="toggle" onclick="tptTheme()">Dark / Cream</button></header>
+<h1>Bangladesh me gold ka <em>bhori rate</em> alag kyun dikhta hai?</h1><p class="sub">Dukaan par ek rate, website par dusra. Jeweller loot raha hai ya hisaab alag hai? Ye page saaf batata hai. Sirf jaankari ke liye hai.</p>
+
+<div class="grid">
+<div class="card"><div class="label">Dukaan wala rate — 22K, per bhori (andaaza)</div>
+<div class="big gold">Tk 2,02,079</div>
+<p class="note">Jeweller association ka elan kiya gaya rate. Dukaan par asal me yahi ke aas-paas padta hai.</p>
+<p class="date">Andaaza — 25 Dec 2026</p></div>
+<div class="card"><div class="label">Website wala rate — per bhori (andaaza)</div>
+<div class="big" id="spotBhori">Tk 1,56,259</div>
+<p class="note">Bahar ke bazaar ke rate ko seedha badal kar banaya gaya hisaab. Is rate par dukaan me sona nahi milta.</p>
+<p class="date" id="spotDate">Andaaza — 25 Dec 2026</p></div>
+</div>
+<div class="warn"><b>Farak lagbhag 29% hai.</b> Iska matlab ye nahi ki har jeweller loot raha hai. Dukaan wale rate me tax, laane ka kharcha aur dukaan ka munafa juda hota hai. Website wala rate sirf kagaz ka hisaab hai.</div>
+<h2>Dukaan par kul kitna lagega?</h2>
+<div class="card">
+<label>Sona kitna bhori lena hai?</label>
+<input id="bhori" type="number" value="1" step="0.1" min="0">
+<label>Dukaan wala rate per bhori (Tk)</label>
+<input id="rate" type="number" value="202079" min="0">
+<div class="result">Sone ki keemat: <span id="goldCost">Tk 2,02,079</span></div>
+<p class="note" id="extra"></p>
+</div>
+<h2>Upar se aur kya judta hai?</h2>
+<ul>
+<li><b>Banwai (making charge):</b> design banane ka kharcha, aksar keemat ka 8% ya zyada.</li>
+<li><b>VAT:</b> sarkari tax, bill par alag dikhta hai.</li>
+<li><b>Purana sona bechne par katauti:</b> purana sona wapas do to poora rate nahi milta, kuch kat jata hai.</li>
+</ul>
+<p>Kharidne se pehle dukaan se kul rakam likh kar lo: sona + banwai + VAT. Sirf bhori rate sun kar faisla mat karo.</p>
+
+<div class="links">
+<a href="./">Home</a><a href="market.html">Aaj ka Market</a><a href="calculators.html">Calculators</a><a href="journal.html">Trading Journal</a><a href="learn.html">Seekho</a>
+</div>
+<footer>Ye page sirf jaankari aur seekhne ke liye hai. Ye koi tip, salah ya munafe ki guarantee nahi hai. Rate har minute badalta hai, koi bhi faisla lene se pehle khud check karo. — The Payroll Trader</footer>
+</div>
+<script>
+(function(){try{var t=localStorage.getItem('tpt-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
+window.tptTheme=function(){var d=document.documentElement;d.dataset.theme=d.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('tpt-theme',d.dataset.theme)}catch(e){}};})();
+function fmt(n,d){return Number(n).toLocaleString('en-IN',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
+</script>
+<script>
+function calc(){var b=+document.getElementById('bhori').value||0,r=+document.getElementById('rate').value||0;
+var c=b*r;document.getElementById('goldCost').textContent='Tk '+fmt(c,0);
+document.getElementById('extra').textContent='Iske upar banwai (andaaza 8% = Tk '+fmt(c*0.08,0)+') aur VAT alag lagega. Kul andaaza: Tk '+fmt(c*1.08,0)+' se zyada.';}
+document.getElementById('bhori').oninput=calc;document.getElementById('rate').oninput=calc;calc();
+var bdt=124.97;
+fetch('https://open.er-api.com/v6/latest/USD').then(function(r){return r.json()}).then(function(j){
+if(j&&j.rates&&j.rates.BDT)bdt=j.rates.BDT;}).catch(function(){});
+fetch('https://api.gold-api.com/price/XAU').then(function(r){return r.json()}).then(function(j){
+if(j&&j.price){var bhori=j.price/31.1035*11.664*bdt;
+document.getElementById('spotBhori').textContent='Tk '+fmt(bhori,0);
+document.getElementById('spotDate').textContent='Duniya wale rate se bana hisaab — dukaan par isse zyada padega';}}).catch(function(){});
+</script></body></html>
